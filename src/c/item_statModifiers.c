@@ -1,4 +1,5 @@
 #include "item.h"
+#include "item_helpers.h"
 #include "player.h"
 #include "variables.h"
 
@@ -190,16 +191,6 @@ void item_affix_applyToPlayer(const ItemStatRecord *table, u8 inventorySlot, u8 
     }
 }
 
-static inline void clampCurrentHpSpiritForItem(u8 playerIndex, u8 inventorySlot, Item backpackItem)
-{
-    // TODO: Determine why applying stats for a knife in backpack slot 0
-    //       suppresses HP/spirit clamping. Legolas skill?
-    if (inventorySlot != INVENTORY_SLOT_BACKPACK_0 || ITEM_TYPE(backpackItem) != ITEM_TYPE_KNIFE)
-    {
-        player_clampCurrentHpSpirit(playerIndex);
-    }
-}
-
 /**
  * Apply an inventory item's stat modifier, preserving independent HP and spirit bonuses.
  * Offhand slash and impale damage modifiers are halved.
@@ -224,7 +215,7 @@ void player_addStat(u8 inventorySlot, u8 statIndex, u8 playerIndex, s8 value)
         PLAYER_STAT(playerIndex, statIndex) += value;
         PLAYER_RECOMPUTE_BASE_STATS(playerIndex, baseStats, hpBonus, spiritBonus);
 
-        clampCurrentHpSpiritForItem(playerIndex, inventorySlot, backpackItem);
+        item_clampCurrentHpSpiritForItem(playerIndex, inventorySlot, backpackItem);
         break;
 
     case STAT_ALL_PRIMARY_STATS:
@@ -238,7 +229,7 @@ void player_addStat(u8 inventorySlot, u8 statIndex, u8 playerIndex, s8 value)
         PLAYER_STAT(playerIndex, STAT_COURAGE) += value;
         PLAYER_RECOMPUTE_BASE_STATS(playerIndex, baseStats, hpBonus, spiritBonus);
 
-        clampCurrentHpSpiritForItem(playerIndex, inventorySlot, backpackItem);
+        item_clampCurrentHpSpiritForItem(playerIndex, inventorySlot, backpackItem);
         break;
 
     default:
@@ -255,7 +246,7 @@ void player_addStat(u8 inventorySlot, u8 statIndex, u8 playerIndex, s8 value)
             PLAYER(playerIndex).combatFlags.p |= PLAYER_COMBAT_FLAG_MOVE_SPEED_DIRTY;
         }
 
-        clampCurrentHpSpiritForItem(playerIndex, inventorySlot, backpackItem);
+        item_clampCurrentHpSpiritForItem(playerIndex, inventorySlot, backpackItem);
         break;
     }
 }

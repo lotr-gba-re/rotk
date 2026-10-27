@@ -10,6 +10,9 @@ However, try to follow the guidelines and glossary defined here if possible, and
 ## Headers
 
 Each module has its own header, with scenes and actors having one header per scene/actor type.
+Inline helper definitions live in a sibling `<module>_helpers.h` header and use module-prefixed names.
+Callers include helper headers explicitly, not through the public module header.
+Helper headers are excluded from the generated `variables.h` and Ghidra's type importer.
 
 ### Generated Headers
 
@@ -79,7 +82,8 @@ mission_script_runStream      middle segment: a submodule (the script VM inside 
 
 A function that returns a boolean value and has no side effects should start with a verb (`isPresent`, `canContinue`).
 
-A `static` file-local helper should be a simple camelCase name with no module prefix (`applyFlinch`, `rowColor`).
+A non-inline `static` file-local helper uses a simple camelCase name with no module prefix.
+Inline helpers use the module prefix (`combat_applyFlinch`, `scene_optionsMenu_rowColor`).
 
 ### File Names
 

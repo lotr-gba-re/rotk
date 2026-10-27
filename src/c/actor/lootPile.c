@@ -1,5 +1,7 @@
 #include "actor/lootPile.h"
 #include "actor.h"
+#include "actor/lootPile_helpers.h"
+#include "actor_helpers.h"
 #include "combat.h"
 #include "font.h"
 #include "gba_io.h"
@@ -204,39 +206,6 @@ Actor *actor_lootPile_create(Vector2Fp16 pos, u32 lootType, Item item, s32 despa
     return actor;
 }
 
-/** Decode textId into the player's HUD text buffer. */
-static inline void setHudText(s32 textId, u32 playerIndex)
-{
-    g_PlayerHuds[playerIndex].text =
-        text_decodeString(textId, g_PlayerHuds[playerIndex].textBuffer);
-}
-
-/**
- * HUD text of a gem or food/herb drop (LOOT_TYPE_GEM_STACK_MIN <= variant <
- * LOOT_TYPE_ITEM_MIN): the band name. A full gem stack first formats its total into
- * "A Pile of @1 Gems".
- */
-static inline void setHudTextGemsOrFood(Actor *drop, Item item, u32 playerIndex)
-{
-    if (drop->variant == LOOT_TYPE_GEM_STACK)
-    {
-        char numberBuffer[16];
-        g_PlayerHuds[playerIndex].text =
-            text_formatInt(item.gem.value0 + item.gem.value1 + item.gem.value2, numberBuffer);
-        font_setTemplateArg0(g_PlayerHuds[playerIndex].text);
-    }
-    setHudText(drop->variant + TEXT_ID_LOOT_NAME_BASE, playerIndex);
-}
-
-/** HUD text of an item drop (variant >= LOOT_TYPE_ITEM_MIN): the item's affixed name. */
-static inline void setHudTextItem(Item item, u32 playerIndex)
-{
-    memory_memset(g_PlayerHuds[playerIndex].textBuffer, 0,
-                  sizeof(g_PlayerHuds[playerIndex].textBuffer));
-    g_PlayerHuds[playerIndex].text =
-        item_affix_formatName(g_PlayerHuds[playerIndex].textBuffer, item, 0xbf);
-}
-
 /**
  * Per-frame update of a ground drop: sets the per-player standing flags, shows the
  * HUD text ("A Pile of @1 Gems", the item name, ...) for the active player standing
@@ -264,27 +233,29 @@ void actor_lootPile_tick(Actor *drop)
                     {
                         if (drop->variant < LOOT_TYPE_GEM_STACK_MIN)
                         {
-                            setHudText(drop->variant + TEXT_ID_LOOT_NAME_BASE, playerIndex);
+                            actor_lootPile_setHudText(drop->variant + TEXT_ID_LOOT_NAME_BASE,
+                                                      playerIndex);
                             g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_RED;
                         }
                         else if (drop->variant < LOOT_TYPE_ITEM_MIN)
                         {
-                            setHudTextGemsOrFood(drop, item, playerIndex);
+                            actor_lootPile_setHudTextGemsOrFood(drop, item, playerIndex);
                             g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_YELLOW;
                         }
                         else if (drop->variant == LOOT_TYPE_ENT_WATER)
                         {
-                            setHudText(TEXT_ID_ENT_WATER, playerIndex);
+                            actor_lootPile_setHudText(TEXT_ID_ENT_WATER, playerIndex);
                             g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_GREEN;
                         }
                         else if (drop->variant == LOOT_TYPE_RUNE)
                         {
-                            setHudText(item.d.baseIndex + TEXT_ID_RUNE_NAME_BASE, playerIndex);
+                            actor_lootPile_setHudText(item.d.baseIndex + TEXT_ID_RUNE_NAME_BASE,
+                                                      playerIndex);
                             g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_RED;
                         }
                         else
                         {
-                            setHudTextItem(item, playerIndex);
+                            actor_lootPile_setHudTextItem(item, playerIndex);
                         }
                     }
                     g_PlayerHuds[playerIndex].flags.p |= PLAYERHUD_FLAG_1;

@@ -3,6 +3,7 @@
 #include "enemy.h"
 #include "game.h"
 #include "item.h"
+#include "loot_helpers.h"
 #include "math.h"
 #include "mission.h"
 #include "player.h"
@@ -10,22 +11,6 @@
 #include "save.h"
 #include "scene.h"
 #include "variables.h"
-
-/** Inlined twin of loot_rollDropChance, which the ROM also keeps as its own function. */
-static inline bool rollDropChance(u8 unitType)
-{
-    s32 roll = rng_rollRange(1, 100);
-
-    if (unitType < LOOT_UNIT_TYPE_CONTAINER)
-    {
-        roll += EnemyLootInfos[unitType].dropChanceBonus;
-    }
-    if (roll > LOOT_DROP_THRESHOLD)
-    {
-        return TRUE;
-    }
-    return FALSE;
-}
 
 /**
  * Quality-roll upper bound for a health drop; above it the drop is an equippable item
@@ -100,7 +85,7 @@ void loot_rollDrop(Actor *actor)
     }
     if (playerIndex < 2)
     {
-        if (rollDropChance(actor->unitType))
+        if (loot_rollDropChanceInline(actor->unitType))
         {
             u8 kind = loot_generateDrop(&item, playerIndex,
                                         PLAYER_STAT(playerIndex, STAT_EXTRA_TREASURE_PERCENT),
@@ -174,24 +159,6 @@ u8 loot_generateDrop(Item *itemOut, u8 playerIndex, s16 extraTreasurePercent, u8
 }
 
 /**
- * A rolled item with ITEM_FLAG_ANCIENT is locked unless UNLOCK_FLAG_ANCIENT_ITEMS is set in
- * the given unlock-flag word; locked picks downgrade to the previous base item (clamped at 0).
- * The per-caller ITEM_FLAG_ANCIENT test stays at the call site; this shared tail merges.
- */
-static inline void downgradeLockedBase(Item *item, UnlockFlags unlockFlags)
-{
-    if (!(unlockFlags.p & UNLOCK_FLAG_ANCIENT_ITEMS))
-    {
-        s32 dec = item->d.baseIndex - 1;
-        item->d.baseIndex = (u8)dec;
-        if ((u8)dec == 0xff)
-        {
-            item->d.baseIndex = 0;
-        }
-    }
-}
-
-/**
  * Pick the base item (item->d.baseIndex) for an item handle whose itemType is already set,
  * filtered to base-item tiers the current loot tier allows, and apply unlock-flag and
  * special gem-stack (itemType 0xe) handling.
@@ -239,14 +206,14 @@ u32 loot_rollBaseItem(Item *item, u8 playerIndex)
     {
         if (ITEM_BASE_METADATA(*item).flags.p & ITEM_FLAG_ANCIENT)
         {
-            downgradeLockedBase(item, g_SaveGlobals.d.unlockFlags);
+            loot_downgradeLockedBase(item, g_SaveGlobals.d.unlockFlags);
         }
     }
     else
     {
         if (ITEM_BASE_METADATA(*item).flags.p & ITEM_FLAG_ANCIENT)
         {
-            downgradeLockedBase(item, g_CoopUnlockFlags);
+            loot_downgradeLockedBase(item, g_CoopUnlockFlags);
         }
     }
 

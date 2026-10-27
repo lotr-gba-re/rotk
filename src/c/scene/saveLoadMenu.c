@@ -13,6 +13,7 @@
 #include "rng.h"
 #include "save.h"
 #include "scene.h"
+#include "scene/saveLoadMenu_helpers.h"
 #include "sfx.h"
 #include "sprite.h"
 #include "text.h"
@@ -503,16 +504,6 @@ void scene_saveLoadMenu_onBack(void)
     sfx_play(SFX_MENU_BACK);
 }
 
-/** Draw a yes/no prompt: its text at the left, then the pair via drawYesNo. */
-static inline void drawConfirmPrompt(s32 promptId)
-{
-    char *str = text_getString(promptId);
-
-    g_SceneCurrent.args[SCENE_ARG_SAVE_LOAD_FREE_SLOT_INDEX] =
-        font_drawString(0x1f, 8, 0x8a, str, 0);
-    scene_saveLoadMenu_drawYesNo();
-}
-
 /**
  * Redraw the bottom action row for the current state (Load/Save + Delete, a yes/no
  * prompt, or the result text) and show the button sprites only in slot select.
@@ -545,11 +536,11 @@ void scene_saveLoadMenu_drawActionPanel(void)
         break;
 
     case SAVE_LOAD_STATE_CONFIRM_OVERWRITE:
-        drawConfirmPrompt(TEXT_ID_OVERWRITE_THIS_SAVED_GAME);
+        scene_saveLoadMenu_drawConfirmPrompt(TEXT_ID_OVERWRITE_THIS_SAVED_GAME);
         break;
 
     case SAVE_LOAD_STATE_CONFIRM_ERASE:
-        drawConfirmPrompt(TEXT_ID_DELETE_THIS_SAVED_GAME);
+        scene_saveLoadMenu_drawConfirmPrompt(TEXT_ID_DELETE_THIS_SAVED_GAME);
         break;
 
     case SAVE_LOAD_STATE_RESULT:

@@ -43,6 +43,9 @@ def test_ghidra_imports_arm_layout_attributes(tmp_path: Path) -> None:
     headers = tmp_path / "include"
     headers.mkdir()
     (headers / "types.h").write_text("// Minimal base header for the importer.\n")
+    (headers / "layout_helpers.h").write_text(
+        "#error Helper implementations must not be imported.\n"
+    )
     (headers / "layout.h").write_text(
         """
 typedef union PackedWord {

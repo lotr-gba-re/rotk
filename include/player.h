@@ -584,23 +584,11 @@ enum HudTextColorMenu
  */
 void player_addHp(u8 playerIndex, s16 delta, bool flinchOnDamage);
 
-/** Subtract HP for damage application: negates damage and forwards to player_addHp. */
-static inline void player_subtractHp(u8 playerIndex, s32 damage, bool flinchOnDamage)
-{
-    player_addHp(playerIndex, -damage, flinchOnDamage);
-}
-
 /**
  * Add delta to a player's current spirit (clamped to [0, STAT_MAX_SPIRIT]) and mark the HUD spirit
  * display dirty.
  */
 void player_addSpirit(u8 playerIndex, s16 delta);
-
-/** Subtract spirit cost from a player's current spirit. */
-static inline void player_subtractSpirit(u8 playerIndex, s32 cost)
-{
-    player_addSpirit(playerIndex, -cost);
-}
 
 /**
  * Add delta to a player's corruption meter (clamped to [0, 100]) and re-evaluate the global

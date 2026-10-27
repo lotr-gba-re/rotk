@@ -35,7 +35,7 @@ def parse_into(dtm: Any, monitor: Any, debug: bool = False) -> dict[str, Any]:
         p
         for root in (INCLUDE, CARVED_INCLUDE)
         for p in root.rglob("*.h")
-        if os.path.basename(p) != "types.h"
+        if os.path.basename(p) != "types.h" and not p.name.endswith("_helpers.h")
     )
     filenames = [str(INCLUDE / h) for h in HEADERS] + [str(p) for p in manual]
     # Ghidra's preprocessor searches only these -I paths, so the toolchain include dir

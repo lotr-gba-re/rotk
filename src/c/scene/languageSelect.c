@@ -6,6 +6,7 @@
 #include "menu.h"
 #include "save.h"
 #include "scene.h"
+#include "scene/languageSelect_helpers.h"
 #include "sfx.h"
 #include "sprite.h"
 #include "text.h"
@@ -154,48 +155,13 @@ void scene_languageSelect_moveCursor(void)
 }
 
 /**
- * Create the text object for one language row, centered at x 0x78 in rows of 16 px from
- * y 0x20; the cursor row uses the bold style and sits one pixel higher.
- */
-static inline void drawEntryInline(s32 entryIndex)
-{
-    FontStyle styleIndex;
-    s32 color;
-    u16 yOffset;
-    char *str;
-    Actor *obj;
-    s32 y;
-
-    if (entryIndex == (s32)SCENE_ARG_LANGUAGE_SELECT_CURSOR)
-    {
-        styleIndex = FONT_STYLE_11PX_A;
-        color = 0;
-        yOffset = -1;
-    }
-    else
-    {
-        styleIndex = FONT_STYLE_11PX_B;
-        color = 3;
-        yOffset = 0;
-    }
-    font_setStyle(styleIndex, color, 0);
-    str = text_getString(TEXT_ID_LANGUAGE_NAME_BASE + entryIndex);
-    text_objCreateInSlot(&str, entryIndex);
-    obj = g_TextObjSlots[entryIndex];
-    y = entryIndex * 16 + 0x20;
-    // a u16 -1 adds 0xffff; the s16 cast folds it back to y - 1
-    y += yOffset;
-    text_objSetPos(obj, 0x78, (s16)y);
-}
-
-/**
  * Draw language row entryIndex into a fresh text object slot.
  *
  * @romaddress 0x0802fce0
  */
 void scene_languageSelect_drawEntry(s32 entryIndex)
 {
-    drawEntryInline(entryIndex);
+    scene_languageSelect_drawEntryInline(entryIndex);
 }
 
 /**
@@ -207,5 +173,5 @@ void scene_languageSelect_redrawEntry(s32 entryIndex)
 {
     g_TextObjSlots[entryIndex]->flags.p |=
         ACTOR_FLAG_PENDING_REMOVE | ACTOR_FLAG_ANIMATION_FRAME_CHANGED;
-    drawEntryInline(entryIndex);
+    scene_languageSelect_drawEntryInline(entryIndex);
 }

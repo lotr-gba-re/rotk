@@ -1,13 +1,8 @@
 #include "player.h"
 #include "skill.h"
+#include "skill_helpers.h"
 #include "stats.h"
 #include "variables.h"
-
-// HACK: The inline boundary keeps count-up loops from becoming down-counters.
-static inline void removeTemporaryActiveLevel(u8 playerIndex, s32 row)
-{
-    PLAYER(playerIndex).activeSkillLevels[row]--;
-}
 
 /**
  * Slot of passiveSkillId in the player's skill tree, or PASSIVE_SKILL_SLOT_NONE.
@@ -233,7 +228,7 @@ void skill_removeTemporaryLevels(u8 playerIndex, u8 count)
         {
             if (PLAYER_ACTIVE_SKILL(playerIndex, i).callback != NULL)
             {
-                removeTemporaryActiveLevel(playerIndex, i);
+                skill_removeTemporaryActiveLevel(playerIndex, i);
             }
         }
     }

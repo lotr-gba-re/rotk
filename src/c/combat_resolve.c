@@ -1,43 +1,16 @@
 #include "combat.h"
+#include "combat_helpers.h"
 #include "enemy.h"
 #include "fx.h"
+#include "fx_helpers.h"
 #include "item.h"
 #include "match_hacks.h"
 #include "math.h"
+#include "player_helpers.h"
 #include "rng.h"
 #include "sfx.h"
 #include "skill.h"
 #include "variables.h"
-
-/**
- * Apply the stun active skill to an already-stunned victim: flag the stun bit on field_0x64, run
- * the stun active skill for its leveled duration, and attach the status-effect FX. The callers
- * store ACTOR_STATE_STUNNED first; the compiler cross-jump-merges the two inlined call sites
- * into the ROM's shared stun tail (0x0800f554).
- */
-static inline void applyStun(Actor *attacker, Actor *victim, u32 playerIndex, u8 fxArg5)
-{
-    victim->field_0x64[0] |= 2;
-    {
-        s32 duration = skill_active_getLeveledValue(playerIndex, ACTIVE_SKILL_UNKNOWN_3, 1,
-                                                    PLAYER(playerIndex).activeSkillLevels[3]);
-        s32 stunDuration = (s16)duration;
-        victim->actionStateTimer = stunDuration;
-        fx_attachStatusEffect(attacker, victim, (u16)stunDuration, 0xc, 8, fxArg5, 8);
-    }
-}
-
-/**
- * Apply a normal flinch to the victim: seed the hit-stun timer from the enemy type, enter the
- * hurt state, and set the hurt-state timer.
- */
-static inline void applyFlinch(Actor *victim, u32 playerIndex, u32 unitType)
-{
-    victim->hitStunTimer = EnemyTypeInfos[unitType].hitStun;
-    victim->actionState = ACTOR_STATE_HURT;
-    victim->field_0x64[0] |= 2;
-    victim->actionStateTimer = PLAYER_STAT(playerIndex, STAT_FOE_STUN_TIME) + 5;
-}
 
 /**
  * Resolve a player's melee hit on an enemy: backstab, accuracy, victim evade, shield-bubble
@@ -59,7 +32,7 @@ bool combat_resolvePveAttack(Actor *attacker, Actor *victim)
     u32 damage;
     u8 *unitTypePtr;
     Vector2Fp16 out;
-    // ACTOR_FLAG_NO_FLINCH bits; the two stun arms reuse it as applyStun's fx argument,
+    // ACTOR_FLAG_NO_FLINCH bits; the two stun arms reuse it as combat_applyStun's fx argument,
     // where it is 0
     u32 noFlinchFlags;
     Vector2Int diff;
@@ -197,7 +170,7 @@ bool combat_resolvePveAttack(Actor *attacker, Actor *victim)
                         victim->currentHp > 0 && actor_isStunnable(victim))
                     {
                         victim->actionState = ACTOR_STATE_STUNNED;
-                        applyStun(attacker, victim, playerIndex, noFlinchFlags);
+                        combat_applyStun(attacker, victim, playerIndex, noFlinchFlags);
                     }
                     else if (PLAYER_STAT(playerIndex, STAT_KNOCKBACK) != 0 && victim->currentHp > 0)
                     {
@@ -226,10 +199,10 @@ bool combat_resolvePveAttack(Actor *attacker, Actor *victim)
                             // separate address statement: the zeroing must land inside the
                             // store expansion
                             ActorActionState *actionAddr = &victim->actionState;
-                            noFlinchFlags = 0; // applyStun's fx argument
+                            noFlinchFlags = 0; // combat_applyStun's fx argument
                             *actionAddr = ACTOR_STATE_STUNNED;
                         }
-                        applyStun(attacker, victim, playerIndex, noFlinchFlags);
+                        combat_applyStun(attacker, victim, playerIndex, noFlinchFlags);
                     }
                     else if (unitType >= ENEMY_TYPE_ORC_WARRIOR_AXE &&
                              unitType <= ENEMY_TYPE_ORC_WARRIOR_ELITE_LONGSWORD &&
@@ -250,7 +223,7 @@ bool combat_resolvePveAttack(Actor *attacker, Actor *victim)
                         // normal flinch, once the hitstun ran out or on the killing blow
                         if (victim->hitStunTimer <= 0 || victim->currentHp <= 0)
                         {
-                            applyFlinch(victim, playerIndex, unitType);
+                            combat_applyFlinch(victim, playerIndex, unitType);
                         }
                     }
                 }
@@ -260,7 +233,7 @@ bool combat_resolvePveAttack(Actor *attacker, Actor *victim)
                 {
                     if (victim->hitStunTimer <= 0 || victim->currentHp <= 0)
                     {
-                        applyFlinch(victim, playerIndex, unitType);
+                        combat_applyFlinch(victim, playerIndex, unitType);
                     }
                 }
             }

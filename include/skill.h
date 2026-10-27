@@ -106,13 +106,6 @@ bool skill_passive_removeAppliedLevels(u8 playerIndex, u8 passiveSkillId, u8 cou
 
 void skill_passive_addStat(u8 playerIndex, u8 statIndex, s16 delta);
 
-/** Remove a passive skill's stat contribution. */
-static inline void skill_passive_subtractStat(u8 playerIndex, u8 statIndex, s32 value)
-{
-    s16 delta = -value;
-    skill_passive_addStat(playerIndex, statIndex, delta);
-}
-
 // Active skill rows per hero.
 #define HERO_ACTIVE_SKILL_COUNT 6
 

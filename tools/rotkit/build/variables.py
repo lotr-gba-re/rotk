@@ -53,12 +53,13 @@ def run() -> None:
         fh.write("#pragma once\n")
         # types.h + module headers: a global may be typed with a struct from a subsystem
         # header (e.g. EnemyTypeInfo in enemy.h, ShopCursorPos in scene/shop.h), from any
-        # subdirectory. Sorted for clang-format SortIncludes order, so the generated file
-        # is format-clean as written.
+        # subdirectory. Private implementation headers depend on these externs.
+        # Sorted for clang-format SortIncludes order.
         headers = [
             p.relative_to(root).as_posix()
             for root in (INCLUDE, CARVED_INCLUDE)
             for p in root.rglob("*.h")
+            if not p.name.endswith("_helpers.h")
         ]
         for header in sorted(headers):
             fh.write(f'#include "{header}"\n')

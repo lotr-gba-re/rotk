@@ -1,52 +1,13 @@
 #include "font.h"
 #include "game.h"
 #include "item.h"
+#include "item_affix_helpers.h"
 #include "player.h"
 #include "save.h"
 #include "scene.h"
 #include "text.h"
 #include "text_ids.h"
 #include "variables.h"
-
-// Select the gameplay or menu font-color bias for the given player.
-static inline void setItemNameColor(u8 playerIndex, u8 gameplayColor, u8 menuColor)
-{
-    if (g_SceneCurrent.id == SCENE_ID_GAMEPLAY)
-    {
-        g_PlayerHuds[playerIndex].textColor = gameplayColor;
-    }
-    else
-    {
-        g_PlayerHuds[playerIndex].textColor = menuColor;
-    }
-}
-
-// Replace trailing words with " ..." when the name exceeds the current font's width threshold.
-static inline void truncateNameWithEllipsis(char *dst, char *nameStart, u16 maxWidth)
-{
-    if (font_getStringWidth(nameStart) > maxWidth)
-    {
-        do
-        {
-            *--dst = '\0';
-        } while (font_getStringWidth(nameStart) > maxWidth);
-
-        {
-            char *end = dst;
-            // Reserve four source bytes, then backtrack to a space or the name's start.
-            // BUG: A fitted prefix shorter than four bytes backtracks before nameStart.
-            while (dst > end - 4 || (*dst != ' ' && dst != nameStart))
-            {
-                *dst-- = '\0';
-            }
-        }
-        // BUG: Reserving four bytes does not guarantee enough pixel width for " ...".
-        *dst++ = ' ';
-        *dst++ = '.';
-        *dst++ = '.';
-        *dst = '.';
-    }
-}
 
 /**
  * Build an item's localized display name and set the active player's HUD text color.
@@ -94,7 +55,8 @@ char *item_affix_formatName(char *dst, Item item, u16 maxWidth)
                     return nameStart;
                 }
             }
-            setItemNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_BLUE, HUD_TEXT_COLOR_MENU_BLUE);
+            item_affix_setNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_BLUE,
+                                    HUD_TEXT_COLOR_MENU_BLUE);
             return nameStart;
         }
     }
@@ -103,15 +65,16 @@ char *item_affix_formatName(char *dst, Item item, u16 maxWidth)
         if ((ITEM_HAS_PREFIX(item) && item.d.itemType != ITEM_TYPE_ARROW) ||
             (item.d.itemType == ITEM_TYPE_UNIQUE && item.d.baseIndex < UNIQUE_ITEM_COUNT))
         {
-            setItemNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_GREEN, HUD_TEXT_COLOR_MENU_GREEN);
+            item_affix_setNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_GREEN,
+                                    HUD_TEXT_COLOR_MENU_GREEN);
 
             if (item.d.itemType == ITEM_TYPE_UNIQUE && item.d.baseIndex < UNIQUE_ITEM_COUNT)
             {
                 if (item.d.baseIndex < UNIQUE_WEAPON_BAND_END ||
                     item.d.baseIndex >= UNIQUE_CARRIED_PASSIVE_BAND_END)
                 {
-                    setItemNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_BLUE,
-                                     HUD_TEXT_COLOR_MENU_BLUE);
+                    item_affix_setNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_BLUE,
+                                            HUD_TEXT_COLOR_MENU_BLUE);
                 }
                 text_appendString(dst, ITEM_BASE(item).nameId);
                 return nameStart;
@@ -121,13 +84,13 @@ char *item_affix_formatName(char *dst, Item item, u16 maxWidth)
         {
             if (ITEM_BASE_METADATA(item).flags.p & ITEM_FLAG_ANCIENT)
             {
-                setItemNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_BLUE,
-                                 HUD_TEXT_COLOR_MENU_BLUE);
+                item_affix_setNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_BLUE,
+                                        HUD_TEXT_COLOR_MENU_BLUE);
             }
             else
             {
-                setItemNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_YELLOW,
-                                 HUD_TEXT_COLOR_MENU_YELLOW);
+                item_affix_setNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_YELLOW,
+                                        HUD_TEXT_COLOR_MENU_YELLOW);
             }
         }
     }
@@ -226,11 +189,12 @@ char *item_affix_formatName(char *dst, Item item, u16 maxWidth)
         }
     }
 
-    truncateNameWithEllipsis(dst, nameStart, maxWidth);
+    item_affix_truncateNameWithEllipsis(dst, nameStart, maxWidth);
 
     if (ITEM_BASE_METADATA(item).flags.p & ITEM_FLAG_ANCIENT)
     {
-        setItemNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_BLUE, HUD_TEXT_COLOR_MENU_BLUE);
+        item_affix_setNameColor(playerIndex, HUD_TEXT_COLOR_GAMEPLAY_BLUE,
+                                HUD_TEXT_COLOR_MENU_BLUE);
     }
     return nameStart;
 }

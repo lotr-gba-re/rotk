@@ -2,37 +2,10 @@
 #include "game.h"
 #include "input.h"
 #include "player.h"
+#include "player_helpers.h"
+#include "skill_helpers.h"
 #include "stats.h"
 #include "variables.h"
-
-static inline void revealSkillPanel(u8 playerIndex)
-{
-    g_PlayerHuds[playerIndex].skillPanelTimer = 0;
-    g_PlayerHuds[playerIndex].skillPanelFrame = 0;
-    g_PlayerHuds[playerIndex].skillPanelState = PLAYERHUD_SKILL_PANEL_REVEALING;
-}
-
-// HACK: The inline boundary keeps count-up loops from becoming down-counters.
-static inline void addTemporaryActiveLevel(u8 playerIndex, s32 row)
-{
-    PLAYER(playerIndex).activeSkillLevels[row]++;
-}
-
-// Search the player's nine passive-skill slots for an id.
-static inline u8 findSlot(u8 playerIndex, u8 passiveSkillId)
-{
-    s32 slot;
-
-    for (slot = 0; slot < HERO_PASSIVE_SKILL_COUNT; slot++)
-    {
-        if (PLAYER(playerIndex).passiveSkillIds[slot] == passiveSkillId)
-        {
-            return slot;
-        }
-    }
-
-    return PASSIVE_SKILL_SLOT_NONE;
-}
 
 /**
  * Buy count levels of passiveSkillId for the player: raises Player.passiveSkillLevelsPurchased and
@@ -46,7 +19,7 @@ static inline u8 findSlot(u8 playerIndex, u8 passiveSkillId)
  */
 bool skill_passive_addLevels(u8 playerIndex, u8 passiveSkillId, u8 count)
 {
-    u8 slot = findSlot(playerIndex, passiveSkillId);
+    u8 slot = skill_findSlot(playerIndex, passiveSkillId);
 
     if (slot == PASSIVE_SKILL_SLOT_NONE || PLAYER(playerIndex).passiveSkillLevelsPurchased[slot] >=
                                                PassiveSkills[passiveSkillId].maxLevel)
@@ -80,7 +53,7 @@ bool skill_passive_addLevels(u8 playerIndex, u8 passiveSkillId, u8 count)
 bool skill_passive_applyLevels(u8 playerIndex, u8 passiveSkillId, u8 count)
 {
     s32 levels;
-    u8 slot = findSlot(playerIndex, passiveSkillId);
+    u8 slot = skill_findSlot(playerIndex, passiveSkillId);
 
     if (slot == PASSIVE_SKILL_SLOT_NONE)
     {
@@ -110,7 +83,7 @@ bool skill_passive_applyLevels(u8 playerIndex, u8 passiveSkillId, u8 count)
  */
 bool skill_passive_removeLevels(u8 playerIndex, u8 passiveSkillId, u8 count)
 {
-    u8 slot = findSlot(playerIndex, passiveSkillId);
+    u8 slot = skill_findSlot(playerIndex, passiveSkillId);
 
     if (slot == PASSIVE_SKILL_SLOT_NONE)
     {
@@ -141,7 +114,7 @@ bool skill_passive_removeLevels(u8 playerIndex, u8 passiveSkillId, u8 count)
  */
 bool skill_passive_removeAppliedLevels(u8 playerIndex, u8 passiveSkillId, u8 count)
 {
-    u8 slot = findSlot(playerIndex, passiveSkillId);
+    u8 slot = skill_findSlot(playerIndex, passiveSkillId);
     s32 i;
 
     if (slot == PASSIVE_SKILL_SLOT_NONE)
@@ -230,7 +203,7 @@ void skill_addTemporaryLevels(u8 playerIndex, u8 count)
         {
             if (PLAYER_ACTIVE_SKILL(playerIndex, activeRow).callback != NULL)
             {
-                addTemporaryActiveLevel(playerIndex, activeRow);
+                skill_addTemporaryActiveLevel(playerIndex, activeRow);
             }
         }
     }
@@ -325,35 +298,6 @@ void skill_active_cast(u8 playerIndex, u8 activeSkillIndex)
     }
 }
 
-static inline u32 findEnabledSkill(u8 playerIndex, u32 selected, u32 maxAttempts)
-{
-    u32 attempts;
-    u32 lastSkill = ACTIVE_SKILL_HERBAL_HEALING;
-
-    for (attempts = 0; attempts < maxAttempts; attempts++)
-    {
-        if ((s8)PLAYER(playerIndex).activeSkillLevels[selected] != 0 &&
-            skill_active_hasLevels(playerIndex, selected) &&
-            PLAYER(playerIndex).activeSkillCycleEnabled[selected] != 0)
-        {
-            break;
-        }
-        if (selected >= lastSkill)
-        {
-            selected = 0;
-        }
-        else
-        {
-            selected++;
-        }
-    }
-    if (attempts == maxAttempts)
-    {
-        selected = ACTIVE_SKILL_NONE;
-    }
-    return selected;
-}
-
 /**
  * Cycle the selected active skill with L and cast it with A.
  *
@@ -398,7 +342,7 @@ void skill_active_handleCycleCastModeInput(u8 playerIndex, bool fromHudInit)
             selected++;
         }
 
-        selected = findEnabledSkill(playerIndex, selected, skillCount);
+        selected = skill_findEnabledSkill(playerIndex, selected, skillCount);
         PLAYER(playerIndex).selectedActiveSkill.cycleSkillIndex = selected;
         if (selected != ACTIVE_SKILL_NONE)
         {
@@ -406,7 +350,7 @@ void skill_active_handleCycleCastModeInput(u8 playerIndex, bool fromHudInit)
 
             if (hudState == PLAYERHUD_SKILL_PANEL_IDLE)
             {
-                revealSkillPanel(playerIndex);
+                skill_revealSkillPanel(playerIndex);
             }
             else if (hudState == PLAYERHUD_SKILL_PANEL_SHOWING)
             {
@@ -476,7 +420,7 @@ void skill_active_handleQuickCastModeInput(u8 playerIndex)
     if (slot != ACTIVE_SKILL_NONE &&
         g_PlayerHuds[playerIndex].skillPanelState == PLAYERHUD_SKILL_PANEL_IDLE)
     {
-        revealSkillPanel(playerIndex);
+        skill_revealSkillPanel(playerIndex);
         return;
     }
     if (slot != QUICK_CAST_SLOT_NONE && slot != ACTIVE_SKILL_NONE &&

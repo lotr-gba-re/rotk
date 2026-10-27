@@ -1,6 +1,7 @@
 #include "math.h"
 #include "gba.h"
 #include "libc.h"
+#include "math_helpers.h"
 #include "variables.h"
 
 // Octagonal length approximation of a component pair: the longer one plus 3/8 of the shorter.

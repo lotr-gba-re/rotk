@@ -10,6 +10,7 @@
 #include "player.h"
 #include "save.h"
 #include "scene.h"
+#include "scene/optionsMenu_helpers.h"
 #include "sfx.h"
 #include "text.h"
 #include "variables.h"
@@ -123,31 +124,6 @@ void scene_optionsMenu_tick(void)
 }
 
 /**
- * Row text color: highlighted on the cursor row; the Difficulty row is greyed out
- * when difficulty selection is unavailable (the menu was not entered from the main
- * menu, or co-op is active).
- */
-static inline s32 rowColor(s32 row, s32 cursor)
-{
-    s32 color;
-
-    if ((row == OPTIONS_ROW_DIFFICULTY || cursor == OPTIONS_ROW_DIFFICULTY) &&
-        (g_MenuReturnScene != SCENE_ID_MAIN_MENU || (g_GameFlags.p & GAME_FLAG_COOP_ACTIVE) != 0))
-    {
-        color = 6;
-    }
-    else
-    {
-        color = 3;
-        if (row == cursor)
-        {
-            color = 0;
-        }
-    }
-    return color;
-}
-
-/**
  * Draw one options-menu row: the row label in the left column and its current
  * value in the right column, then clear the tiles past the value text.
  *
@@ -164,7 +140,7 @@ void scene_optionsMenu_drawRow(s32 row, s32 cursor)
     s32 width;
     char buf[16];
 
-    color = rowColor(row, cursor);
+    color = scene_optionsMenu_rowColor(row, cursor);
     tileBase = row * 0x19 + 0xf6;
     rowY = row * 0x10;
     y = rowY + 0x20;

@@ -1,38 +1,8 @@
 #include "font.h"
+#include "font_helpers.h"
 #include "gba_io.h"
 #include "memory.h"
 #include "variables.h"
-
-static inline u32 getStringWidth(char *str)
-{
-    FontDesc *fontDesc = g_FontRenderCtx.fontDesc;
-    s32 width = 0;
-
-    for (; *str != '\0'; str++)
-    {
-        if (*str == '@')
-        {
-            str++;
-            width += font_getStringWidth(g_FontTemplateArgs[FONT_TEMPLATE_ARG_INDEX(*str)]);
-        }
-        else
-        {
-            width += font_getGlyphWidth(fontDesc, *str);
-        }
-    }
-    return width;
-}
-
-static inline u32 getStringHeight(char *str)
-{
-    u32 height = 0;
-
-    if (*str != '\0')
-    {
-        height = g_FontRenderCtx.fontDesc->height;
-    }
-    return height;
-}
 
 /**
  * Draw one word-wrapped line and advance *pstr past it, a newline, and following spaces.
@@ -69,7 +39,7 @@ s32 font_drawLine(s32 charbaseTileIndex, s32 x, s32 y, s32 maxWidth, char **pstr
         {
             // Measure the template argument, not the two-character placeholder.
             str++;
-            width += getStringWidth(g_FontTemplateArgs[FONT_TEMPLATE_ARG_INDEX(*str)]);
+            width += font_getStringWidthInline(g_FontTemplateArgs[FONT_TEMPLATE_ARG_INDEX(*str)]);
         }
         else
         {
@@ -117,7 +87,7 @@ s32 font_drawLine(s32 charbaseTileIndex, s32 x, s32 y, s32 maxWidth, char **pstr
 
     // Render the selected line and report its pixel width.
     charbaseTileIndex = font_drawString(charbaseTileIndex, x, y, line, alignment);
-    *widthOut = getStringWidth(line);
+    *widthOut = font_getStringWidthInline(line);
 
     // Advance past the newline and spaces before the next line.
     if (**pstr == '\n')
@@ -149,63 +119,23 @@ s32 font_drawString(s32 charbaseTileIndex, s32 x, s32 y, char *str, s32 alignmen
 
     if (alignment == 1)
     {
-        drawX -= ((s32)getStringWidth(str) + 1) / 2;
+        drawX -= ((s32)font_getStringWidthInline(str) + 1) / 2;
     }
     else if (alignment == 2)
     {
-        drawX -= getStringWidth(str);
+        drawX -= font_getStringWidthInline(str);
     }
 
     if (alignment == 4)
     {
-        drawY -= ((s32)getStringHeight(str) + 1) >> 1;
+        drawY -= ((s32)font_getStringHeightInline(str) + 1) >> 1;
     }
     else if (alignment == 8)
     {
-        drawY -= getStringHeight(str);
+        drawY -= font_getStringHeightInline(str);
     }
 
     return font_rasterizeString(charbaseTileIndex, drawX, drawY, str);
-}
-
-static inline s32 readGlyphSample(const u8 *glyphCursor, s32 glyphBitShift)
-{
-    return (*glyphCursor >> glyphBitShift) & 3;
-}
-
-static inline void write4bppPixel(u8 *pixelDestination, s32 x, s32 sample, s32 colorIndex)
-{
-    if ((x & 1) == 0)
-    {
-        *pixelDestination = (*pixelDestination & 0xf0) | (sample + colorIndex);
-    }
-    else
-    {
-        *pixelDestination = (*pixelDestination & 0xf) | ((sample + colorIndex) << 4);
-    }
-}
-
-static inline s32 getGlyphIndex(const FontDesc *fontDesc, u8 character)
-{
-    s32 index = character - fontDesc->firstChar;
-
-    if (index < 0 || index > fontDesc->lastChar - fontDesc->firstChar)
-    {
-        index = 1;
-    }
-    return index;
-}
-
-static inline void prepareTileColumn(u32 *tiles, s32 tileRows, u16 *screenEntry, u8 *charbase)
-{
-    if (g_FontRenderCtx.backgroundColor == -1)
-    {
-        font_readCellColumn(tiles, tileRows, screenEntry, charbase);
-    }
-    else
-    {
-        font_fillTiles(tiles, tileRows, g_FontRenderCtx.backgroundColor);
-    }
 }
 
 /**
@@ -244,7 +174,7 @@ s32 font_rasterizeString(s32 charbaseTileIndex, s32 x, s32 y, char *str)
     y &= TILE_HEIGHT - 1;
     tileRows = (y + fontDesc->height + TILE_HEIGHT - 1) >> 3;
     columnWords = tileColumn.words;
-    prepareTileColumn(tileColumn.words, tileRows, screenEntry, charbase);
+    font_prepareTileColumn(tileColumn.words, tileRows, screenEntry, charbase);
 
     textCursor = str;
     resumeCursor = textCursor;
@@ -277,7 +207,7 @@ s32 font_rasterizeString(s32 charbaseTileIndex, s32 x, s32 y, char *str)
         }
 
         // BUG: An empty template argument rasterizes its NUL and advances past it.
-        glyphIndex = getGlyphIndex(fontDesc, *textCursor);
+        glyphIndex = font_getGlyphIndex(fontDesc, *textCursor);
         // Glyph data is a continuous stream of column-major 2bpp samples.
         glyphCursor = fontDesc->glyphBitmaps + fontDesc->glyphOffsets[glyphIndex];
         glyphBitShift = 0;
@@ -300,7 +230,7 @@ s32 font_rasterizeString(s32 charbaseTileIndex, s32 x, s32 y, char *str)
                         glyphBitShift = 0;
                         glyphCursor++;
                     }
-                    sample = readGlyphSample(glyphCursor, glyphBitShift);
+                    sample = font_readGlyphSample(glyphCursor, glyphBitShift);
                     if (sample != 0)
                     {
                         *pixelDestination = sample + colorIndex;
@@ -320,10 +250,10 @@ s32 font_rasterizeString(s32 charbaseTileIndex, s32 x, s32 y, char *str)
                         glyphBitShift = 0;
                         glyphCursor++;
                     }
-                    sample = readGlyphSample(glyphCursor, glyphBitShift);
+                    sample = font_readGlyphSample(glyphCursor, glyphBitShift);
                     if (sample != 0)
                     {
-                        write4bppPixel(pixelDestination, x, sample, colorIndex);
+                        font_write4bppPixel(pixelDestination, x, sample, colorIndex);
                     }
                     pixelDestination += TILE_WIDTH / 2;
                     glyphBitShift += 2;
@@ -337,7 +267,7 @@ s32 font_rasterizeString(s32 charbaseTileIndex, s32 x, s32 y, char *str)
                 font_writeCellColumn(columnWords, tileRows, screenEntry, charbase, tileIndex);
                 tileIndex += tileRows;
                 screenEntry++;
-                prepareTileColumn(columnWords, tileRows, screenEntry, charbase);
+                font_prepareTileColumn(columnWords, tileRows, screenEntry, charbase);
             }
         }
         textCursor++;
@@ -525,7 +455,7 @@ void font_setLineHeight(s32 lineHeight)
  */
 u32 font_getStringWidth(char *str)
 {
-    return getStringWidth(str);
+    return font_getStringWidthInline(str);
 }
 
 /**
@@ -535,7 +465,7 @@ u32 font_getStringWidth(char *str)
  */
 u32 font_getStringHeight(char *str)
 {
-    return getStringHeight(str);
+    return font_getStringHeightInline(str);
 }
 
 /**
@@ -622,17 +552,6 @@ void font_clearScreenRow(s32 colStart, s32 row, s32 colEnd)
     }
 }
 
-static inline void setTemplateArgInline(char *src, s32 argIndex)
-{
-    char *dst = g_FontTemplateArgs[argIndex];
-
-    while (*src != '\0')
-    {
-        *dst++ = *src++;
-    }
-    *dst = '\0';
-}
-
 /**
  * Set a template argument by copying src (NUL-terminated).
  *
@@ -642,7 +561,7 @@ static inline void setTemplateArgInline(char *src, s32 argIndex)
  */
 void font_setTemplateArg(char *src, s32 argIndex)
 {
-    setTemplateArgInline(src, argIndex);
+    font_setTemplateArgInline(src, argIndex);
 }
 
 /**
@@ -652,7 +571,7 @@ void font_setTemplateArg(char *src, s32 argIndex)
  */
 void font_setTemplateArg0(char *src)
 {
-    setTemplateArgInline(src, 0);
+    font_setTemplateArgInline(src, 0);
 }
 
 /**
@@ -662,7 +581,7 @@ void font_setTemplateArg0(char *src)
  */
 void font_setTemplateArg1(char *src)
 {
-    setTemplateArgInline(src, 1);
+    font_setTemplateArgInline(src, 1);
 }
 
 /**
@@ -672,12 +591,7 @@ void font_setTemplateArg1(char *src)
  */
 void font_setTemplateArg2(char *src)
 {
-    setTemplateArgInline(src, 2);
-}
-
-static inline void setIntTemplateArgInline(s32 value, s32 argIndex)
-{
-    text_formatInt(value, g_FontTemplateArgs[argIndex]);
+    font_setTemplateArgInline(src, 2);
 }
 
 /**
@@ -689,7 +603,7 @@ static inline void setIntTemplateArgInline(s32 value, s32 argIndex)
  */
 void font_setIntTemplateArg(s32 value, s32 argIndex)
 {
-    setIntTemplateArgInline(value, argIndex);
+    font_setIntTemplateArgInline(value, argIndex);
 }
 
 /**
@@ -699,7 +613,7 @@ void font_setIntTemplateArg(s32 value, s32 argIndex)
  */
 void font_setIntTemplateArg0(s32 value)
 {
-    setIntTemplateArgInline(value, 0);
+    font_setIntTemplateArgInline(value, 0);
 }
 
 /**
@@ -709,7 +623,7 @@ void font_setIntTemplateArg0(s32 value)
  */
 void font_setIntTemplateArg1(s32 value)
 {
-    setIntTemplateArgInline(value, 1);
+    font_setIntTemplateArgInline(value, 1);
 }
 
 /**
@@ -719,7 +633,7 @@ void font_setIntTemplateArg1(s32 value)
  */
 void font_setIntTemplateArg2(s32 value)
 {
-    setIntTemplateArgInline(value, 2);
+    font_setIntTemplateArgInline(value, 2);
 }
 
 /**
@@ -858,5 +772,5 @@ s32 font_getGlyphWidth(FontDesc *fontDesc, s32 ch)
  */
 void font_setTemplateArg3(char *src)
 {
-    setTemplateArgInline(src, 3);
+    font_setTemplateArgInline(src, 3);
 }

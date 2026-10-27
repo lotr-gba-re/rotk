@@ -12,26 +12,13 @@
 #include "rng.h"
 #include "save.h"
 #include "scene.h"
+#include "scene/mainMenu_helpers.h"
 #include "scene/saveLoadMenu.h"
 #include "scene/shop.h"
 #include "sfx.h"
 #include "sprite.h"
 #include "text.h"
 #include "variables.h"
-
-/** Draw one menu row: entry text centered at x 0x78, tile base and y derived from the row. */
-static inline void drawEntryInline(s32 entryIndex, s32 color)
-{
-    char *str;
-    s32 tileBase;
-    s32 y;
-
-    tileBase = entryIndex * 0x1e + 1;
-    y = entryIndex * 8 + 0x60;
-    str = text_getString(TEXT_ID_MAIN_MENU_ENTRY_BASE + entryIndex);
-    font_setStyle(FONT_STYLE_8PX_B, color, 0);
-    font_drawString(tileBase, 0x78, y, str, 1);
-}
 
 /**
  * Initialise the main menu scene (scene 0x05). Sets up all four BG layers, loads
@@ -271,7 +258,7 @@ void scene_mainMenu_drawEntries(void)
         {
             color = 0;
         }
-        drawEntryInline(i, color);
+        scene_mainMenu_drawEntryInline(i, color);
     }
 
     SCENE_ARG_MAIN_MENU_STATE = MAIN_MENU_STATE_IDLE;
@@ -352,8 +339,8 @@ void scene_mainMenu_moveCursor(void)
         color = 0;
     }
 
-    drawEntryInline(oldCursor, color);
-    drawEntryInline(SCENE_ARG_MAIN_MENU_CURSOR, 0);
+    scene_mainMenu_drawEntryInline(oldCursor, color);
+    scene_mainMenu_drawEntryInline(SCENE_ARG_MAIN_MENU_CURSOR, 0);
 
     if (sfx_isPlaying(g_MainMenuSfxHandle))
     {
@@ -395,7 +382,7 @@ void scene_mainMenu_drawEntry(s32 entryIndex, s32 selectedIndex)
     {
         color = 0;
     }
-    drawEntryInline(entryIndex, color);
+    scene_mainMenu_drawEntryInline(entryIndex, color);
 }
 
 /**

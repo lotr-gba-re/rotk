@@ -1,5 +1,6 @@
 #include "sfx.h"
 #include "save.h"
+#include "sfx_helpers.h"
 #include "variables.h"
 
 /**
@@ -61,19 +62,6 @@ void sfx_stopAll(void)
 }
 
 /**
- * Music mode stamped into g_UnknownMusic_0300765c after starting a song.
- * The mission-dependent selection collapsed to a single value: both arms yield 8.
- */
-static inline u8 musicModeForMission(u32 missionId)
-{
-    if (missionId == 0)
-    {
-        return 8;
-    }
-    return 8;
-}
-
-/**
  * Request song songId, gated on music being enabled; a no-op if it is already current.
  * The current-song id is only updated while the playing flag is clear.
  *
@@ -93,7 +81,7 @@ void sfx_requestSong(u8 songId)
         }
         entry = Songs[songIndex];
         sfx_driverPlaySong(entry.data, entry.flags, entry.variant);
-        g_UnknownMusic_0300765c = musicModeForMission(g_CurrentMissionId);
+        g_UnknownMusic_0300765c = sfx_musicModeForMission(g_CurrentMissionId);
     }
     if (g_MusicPlaying == 0)
     {

@@ -1,6 +1,7 @@
 #include "save.h"
 #include "game.h"
 #include "memory.h"
+#include "save_helpers.h"
 #include "scene.h"
 #include "text.h"
 #include "types.h"
@@ -115,29 +116,11 @@ bool save_writeGlobalHeader(void)
 /**
  * Calculate a checksum over the given data.
  *
- * Internal inline helper to support call sites that inline this function.
- */
-static inline u16 checksum16Inline(const u16 *data, u32 numBytes)
-{
-    u16 sum = 0;
-    s32 words;
-
-    for (words = numBytes / sizeof(u16); words > 0; words--)
-    {
-        sum += *data++;
-    }
-
-    return sum;
-}
-
-/**
- * Calculate a checksum over the given data.
- *
  * @romaddress 0x0803cdb4
  */
 u16 save_checksum16(const u16 *data, u32 numBytes)
 {
-    return checksum16Inline(data, numBytes);
+    return save_checksum16Inline(data, numBytes);
 }
 
 /**
@@ -193,7 +176,7 @@ bool save_validateHeader(void)
 
     save_eeprom_readBlocks(0, sizeof(SaveGlobals) / EEPROM_BLOCK_SIZE, &g_SaveGlobals);
 
-    checksum = checksum16Inline(g_SaveGlobals.halfwords, sizeof(g_SaveGlobals));
+    checksum = save_checksum16Inline(g_SaveGlobals.halfwords, sizeof(g_SaveGlobals));
     if (checksum != 0)
     {
         return FALSE;
@@ -222,7 +205,8 @@ void save_formatHeader(void)
 
     memory_memcpy(&g_SaveGlobals, &SaveHeaderTemplate, sizeof(SaveGlobals));
 
-    g_SaveGlobals.d.checksum = -checksum16Inline(g_SaveGlobals.halfwords, sizeof(g_SaveGlobals));
+    g_SaveGlobals.d.checksum =
+        -save_checksum16Inline(g_SaveGlobals.halfwords, sizeof(g_SaveGlobals));
 
     buf = memory_zalloc(EEPROM_SIZE_BYTES);
     memory_memcpy(buf, &g_SaveGlobals, sizeof(SaveGlobals));

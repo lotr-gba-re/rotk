@@ -10,6 +10,7 @@
 // one drop per player per frame (the first in range claims the player via a HUD
 // flag), so a stack under other drops never holds it and would never auto-loot.
 #include "patches/loot_qol/auto_loot.h"
+#include "actor_helpers.h"
 #include "combat.h"
 #include "gba_io.h"
 #include "input.h"

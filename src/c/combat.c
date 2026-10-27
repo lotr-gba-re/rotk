@@ -1,17 +1,13 @@
 #include "combat.h"
 #include "actor.h"
+#include "combat_helpers.h"
 #include "enemy.h"
 #include "game.h"
+#include "player_helpers.h"
 #include "rng.h"
 #include "scene.h"
 #include "sfx.h"
 #include "variables.h"
-
-/**
- * BUG: An item is considered to be fragile iff stat1 is fragile.
- * stat0, stat2, and stat3 are ignored!
- */
-#define ITEM_IS_FRAGILE(item) ((ITEM_PREFIX(item)).stat1 == STAT_FRAGILE)
 
 /**
  * Get the difficulty-scaled max HP of an enemy type.
@@ -139,19 +135,6 @@ u16 combat_handleEnemyAttackOnPlayerStatusArmorSfx(Actor *attacker, Actor *victi
 }
 
 /**
- * Configure a freshly spawned burst fx actor for an on-hit proc
- * (fireburst/venomous/triple/sunburst/nightburst) and play its sfx.
- * Inlined in the ROM, hence an inline here.
- */
-static inline void configBurstFx(Actor *fx, s32 sfx)
-{
-    fx->type = FX_BURST_UNK_PARAM;
-    // fx_tickAttachment returns a value that the tick dispatcher discards
-    fx->tickCallback = (ActorCallback)fx_tickAttachment;
-    sfx_play(sfx);
-}
-
-/**
  * Compute the damage a player's attack inflicts on an enemy.
  * Also plays applicable on-hit sfx such as fireburst.
  *
@@ -236,19 +219,19 @@ s32 combat_computePveDamage(Actor *attacker, Actor *victim, bool crit)
     {
         damage += FIREBURST_BONUS_DAMAGE;
         fx = fx_spawnOnActor(victim, FX_TYPE_HIT_BURST, FX_BURST_FIRE, 1);
-        configBurstFx(fx, SFX_COMBAT_FIREBURST_PROC);
+        combat_configBurstFx(fx, SFX_COMBAT_FIREBURST_PROC);
     }
     if (PLAYER_STAT(playerIndex, STAT_VENOMOUS))
     {
         damage += VENOMOUS_BONUS_DAMAGE;
         fx = fx_spawnOnActor(victim, FX_TYPE_HIT_BURST, FX_BURST_VENOM, 0);
-        configBurstFx(fx, SFX_COMBAT_VENOM_PROC);
+        combat_configBurstFx(fx, SFX_COMBAT_VENOM_PROC);
     }
     if (PLAYER(playerIndex).combatFlags.p & PLAYER_COMBAT_FLAG_TRIPLE_DAMAGE)
     {
         damage *= 3;
         fx = fx_spawnOnActor(victim, FX_TYPE_HIT_BURST, FX_BURST_TRIPLE, 0);
-        configBurstFx(fx, SFX_COMBAT_TRIPLE_DAMAGE);
+        combat_configBurstFx(fx, SFX_COMBAT_TRIPLE_DAMAGE);
     }
     return (u16)damage;
 }
@@ -388,19 +371,19 @@ s32 combat_computePvpDamage(Actor *attacker, Actor *victim, bool crit)
     {
         damage += FIREBURST_BONUS_DAMAGE;
         fx = fx_spawnOnActor(victim, FX_TYPE_HIT_BURST, FX_BURST_FIRE, 1);
-        configBurstFx(fx, SFX_COMBAT_FIREBURST_PROC);
+        combat_configBurstFx(fx, SFX_COMBAT_FIREBURST_PROC);
     }
     if (PLAYER_STAT(playerIndex, STAT_VENOMOUS))
     {
         damage += VENOMOUS_BONUS_DAMAGE;
         fx = fx_spawnOnActor(victim, FX_TYPE_HIT_BURST, FX_BURST_VENOM, 1);
-        configBurstFx(fx, SFX_COMBAT_VENOM_PROC);
+        combat_configBurstFx(fx, SFX_COMBAT_VENOM_PROC);
     }
     if (PLAYER(playerIndex).combatFlags.p & PLAYER_COMBAT_FLAG_TRIPLE_DAMAGE)
     {
         damage *= 3;
         fx = fx_spawnOnActor(victim, FX_TYPE_HIT_BURST, FX_BURST_TRIPLE, 1);
-        configBurstFx(fx, SFX_COMBAT_TRIPLE_DAMAGE);
+        combat_configBurstFx(fx, SFX_COMBAT_TRIPLE_DAMAGE);
     }
     return (u16)damage;
 }
@@ -529,16 +512,6 @@ u16 combat_getEnemyMaxDamage(u16 enemyType)
     return damage;
 }
 
-/** NONPLAYER_CRIT_CHANCE_PERCENT of non-player hits crit for full maxDamage. */
-static inline bool rollNonPlayerCrit(void)
-{
-    if (rng_rollRange(1, 100) <= NONPLAYER_CRIT_CHANCE_PERCENT)
-    {
-        return TRUE;
-    }
-    return FALSE;
-}
-
 /**
  * Apply a non-player hit to an enemy actor. Non-player damage includes:
  *   - enemy-vs-enemy friendly fire, e.g. an AoE swing catching nearby allies or a confused / feared
@@ -562,7 +535,7 @@ bool combat_applyNonPlayerHitOnEnemy(Actor *victim, s16 maxDamage)
     }
 
     // A non-crit is reduced to a uniform roll in [maxDamage/2, maxDamage].
-    if (!rollNonPlayerCrit())
+    if (!combat_rollNonPlayerCrit())
     {
         maxDamage = rng_rollRange(maxDamage / 2, maxDamage);
     }
@@ -691,32 +664,6 @@ u16 combat_absorbDamageIntoShield(Actor *attacker, u16 initialDamage, s32 player
 }
 
 /**
- * Pick which inventory slot the fragile proc breaks.
- * Declared as inline because it's inlined in the ROM, too.
- */
-static inline u8 fragileOnKillPickSlot(s32 playerIndex, Item mainHand, Item offhand)
-{
-    u8 slot;
-
-    if ((PLAYER(playerIndex).combatFlags.p & PLAYER_COMBAT_FLAG_MAIN_HAND_WEAPON) &&
-        ITEM_IS_FRAGILE(mainHand))
-    {
-        slot = INVENTORY_SLOT_MAINHAND;
-    }
-    else
-    {
-        s32 hasOffhand = PLAYER(playerIndex).combatFlags.p & PLAYER_COMBAT_FLAG_OFFHAND_WEAPON;
-
-        slot = INVENTORY_SLOT_BACKPACK_0;
-        if (hasOffhand && ITEM_IS_FRAGILE(offhand))
-        {
-            slot = INVENTORY_SLOT_OFFHAND;
-        }
-    }
-    return slot;
-}
-
-/**
  * Roll to proc the 'Fragile' equipment effect and break a fragile item if it procs.
  * Also plays the breaking sfx if it procs.
  *
@@ -729,25 +676,10 @@ void combat_fragileOnKill(s32 playerIndex)
 
     if (rng_rollRange(1, 100) < FRAGILE_PROC_PERCENT)
     {
-        item_deleteFromInventory(fragileOnKillPickSlot(playerIndex, mainHand, offhand),
+        item_deleteFromInventory(combat_fragileOnKillPickSlot(playerIndex, mainHand, offhand),
                                  playerIndex);
         sfx_play(SFX_COMBAT_ITEM_BREAK);
     }
-}
-
-// TODO: Find out how this config works and if the name is accurate
-static inline void configBurstEmitter(FxEmitter *e, Actor *target)
-{
-    e->target = target;
-    e->field_0x28 = 2;
-    e->field_0x3a = 30;
-    e->field_0x38 = 1;
-    e->field_0x2a = 8;
-    e->field_0x30 = 15;
-    e->field_0x36 = 3;
-    e->field_0x37 = 0;
-    e->field_0x2e |= 0x4082;
-    e->field_0x3f = 0xff;
 }
 
 /**
@@ -778,12 +710,12 @@ void combat_sunburstOnKill(Actor *procTarget)
                 e = fx_allocEmitter(FX_AOE_BURST_SUN, 0, 4);
                 if (e != NULL)
                 {
-                    configBurstEmitter(e, nextTarget);
+                    combat_configBurstEmitter(e, nextTarget);
                 }
             }
         } while (nextTarget != NULL);
         fx = fx_spawnOnActor(procTarget, FX_TYPE_AOE_BURST, FX_AOE_BURST_SUN, 0);
-        configBurstFx(fx, SFX_COMBAT_SUNBURST);
+        combat_configBurstFx(fx, SFX_COMBAT_SUNBURST);
     }
 }
 
@@ -822,12 +754,12 @@ void combat_nightburstOnKill(s32 playerIndex, Actor *procTarget)
                 e = fx_allocEmitter(FX_AOE_BURST_NIGHT, 0, 4);
                 if (e != NULL)
                 {
-                    configBurstEmitter(e, nextTarget);
+                    combat_configBurstEmitter(e, nextTarget);
                 }
             }
         } while (nextTarget != NULL);
         fx = fx_spawnOnActor(procTarget, FX_TYPE_AOE_BURST, FX_AOE_BURST_NIGHT, 0);
-        configBurstFx(fx, SFX_COMBAT_TRIPLE_DAMAGE);
+        combat_configBurstFx(fx, SFX_COMBAT_TRIPLE_DAMAGE);
     }
 }
 

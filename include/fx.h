@@ -100,16 +100,6 @@ typedef struct FxEmitter
     u8 field_0x3f;
     u8 field_0x40[4];
 } FxEmitter;
-/** Anchor the emitter's world position on the actor's current animation frame. */
-static inline void fx_setEmitterPosition(FxEmitter *emitter, Actor *actor, Vector2Fp16 *out)
-{
-    // the callee fills raw frame offsets; they become fp16_16 after the scale below
-    actor_getAnimationFrame(actor, (u32 *)out);
-    out->x = actor->coords.x;
-    out->y = actor->coords.y - (out->y << 15);
-    emitter->position = *out;
-}
-
 /**
  * Allocate and preload a pooled FxEmitter for the given kind (0 when the 14-slot pool is full).
  * The two extra args index the particle descriptor tables.
