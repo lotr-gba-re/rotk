@@ -20,6 +20,7 @@ import json
 import os
 
 from rotkit.build.enemy_asset_sources import group_for_source
+from rotkit.hack.patches import discover_patches
 from rotkit.paths import CARVED_DATA, ROOT, SRC_C
 from rotkit.stores import read_split
 
@@ -71,7 +72,7 @@ HACK_FLAGS = [
 
 def _hack_defines() -> list[str]:
     """The -DHACK_* selection, derived from patches.cfg as make/hack.mk derives DEF."""
-    patches = sorted(p.name for p in (HACKS / "patches").iterdir() if p.is_dir())
+    patches = discover_patches(HACKS / "patches")
     cfg = {
         word
         for line in (HACKS / "patches.cfg").read_text().splitlines()
@@ -79,7 +80,7 @@ def _hack_defines() -> list[str]:
     }
     sel = [p for p in patches if p in cfg]
     have_tab = any((HACKS / "patches" / p / "tables.c").is_file() for p in sel)
-    return [f"-DHACK_{p}={int(p in cfg)}" for p in patches] + [
+    return [f"-DHACK_{p.replace('/', '_')}={int(p in cfg)}" for p in patches] + [
         f"-DHACK_HAVE_TABLES={int(have_tab)}",
     ]
 

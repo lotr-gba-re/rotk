@@ -12,15 +12,17 @@ build/memmap.inc build/hack_include/memmap.h build/memmap.ld &: hacks/layout.cfg
 # hack.asm lists the patches explicitly (an `.if HACK_<n>` per patch).
 # HACKS overrides hacks/patches.cfg (default); every selection must include mod_save + plumbing.
 HACKS   ?= @cfg
-PATCHES := $(notdir $(wildcard hacks/patches/*))
+PATCHES := $(sort $(patsubst hacks/patches/%/,%,\
+           $(filter-out hacks/patches/bugfix/,$(wildcard hacks/patches/*/)) \
+           $(wildcard hacks/patches/bugfix/*/)))
 # @cfg is a composable token that expands to patches.cfg, so HACKS can ADD to (not just replace) the
 # default: HACKS="@cfg foo" = cfg + foo, HACKS="foo" = just foo. sort dedups
 # (a patch named in both cfg and HACKS, or listed twice) and keeps SEL order deterministic.
 CFG     := $(shell sed 's/\#.*//' hacks/patches.cfg)
 SEL     := $(sort $(subst @cfg,$(CFG),$(HACKS)))
 HAVE_TAB:= $(if $(strip $(foreach p,$(SEL),$(wildcard hacks/patches/$(p)/tables.c))),1,0)
-EQU     := $(foreach p,$(PATCHES),-equ HACK_$(p) $(if $(filter $(p),$(SEL)),1,0)) -equ HACK_HAVE_TABLES $(HAVE_TAB)
-DEF     := $(foreach p,$(PATCHES),-DHACK_$(p)=$(if $(filter $(p),$(SEL)),1,0)) -DHACK_HAVE_TABLES=$(HAVE_TAB)
+EQU     := $(foreach p,$(PATCHES),-equ HACK_$(subst /,_,$(p)) $(if $(filter $(p),$(SEL)),1,0)) -equ HACK_HAVE_TABLES $(HAVE_TAB)
+DEF     := $(foreach p,$(PATCHES),-DHACK_$(subst /,_,$(p))=$(if $(filter $(p),$(SEL)),1,0)) -DHACK_HAVE_TABLES=$(HAVE_TAB)
 
 # Patched ROM the build writes (armips .open target via -strequ HACK_OUTFILE).
 # check-hacks overrides this to a separate file so the hook never clobbers the ROM under test.
@@ -65,11 +67,11 @@ hack: $(if $(SKIP_ROM_CHECK),,check-base-rom) build/game_symbols.inc build/game_
                      build/memmap.inc build/hack_include/memmap.h build/memmap.ld \
                      build/include/variables.h clangd hack-text-overrides
 	@# hook-site guard: the site arg of every hookTrampoline/hookReplace/hookTrap/hookStub
-	@# call (hack.asm + all patch asm) must be unique - armips would let a later write silently
+	@# call (root asm + all patch asm) must be unique - armips would let a later write silently
 	@# overwrite an earlier one at the same site. Repo-wide on purpose: a shared site must
 	@# be chained in one .asm, enabled or not.
-	@d=`grep -hE '^[[:space:]]*hook(Trampoline|Replace|Trap|Stub)(R3)?[[:space:]]+' hacks/hack.asm \
-	   hacks/patches/*/*.asm | sed -E 's/^[[:space:]]*hook(Trampoline|Replace|Trap|Stub)(R3)?[[:space:]]+//;s/,.*//;s/[[:space:]]//g' | sort | uniq -d`; \
+	@d=`grep -hE '^[[:space:]]*hook(Trampoline|Replace|Trap|Stub)(R3)?[[:space:]]+' $(wildcard hacks/*.asm) \
+	   $(wildcard hacks/patches/*/*.asm hacks/patches/bugfix/*/*.asm) | sed -E 's/^[[:space:]]*hook(Trampoline|Replace|Trap|Stub)(R3)?[[:space:]]+//;s/,.*//;s/[[:space:]]//g' | sort | uniq -d`; \
 	 [ -z "$$d" ] || { echo "hook-site collision: $$d (chain them in one .asm)"; exit 1; }
 	@# -g3: debug info for rotk_hack.gdb (add-symbol-file build/hack.elf); the objcopy'd
 	@# modcode bytes are unaffected.

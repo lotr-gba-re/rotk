@@ -9,6 +9,7 @@ from typing import Annotated
 import typer
 
 from rotkit.cheaders import extract_defines, extract_enum
+from rotkit.hack.patches import discover_patches
 from rotkit.paths import BUILD, ROOT
 from rotkit.text_encoding import unicode_to_game
 
@@ -41,7 +42,7 @@ def discover_sources(
     if "@cfg" in tokens:
         for line in PATCH_CONFIG.read_text().splitlines():
             selected.update(line.partition("#")[0].split())
-    available = {path.name for path in PATCH_ROOT.iterdir() if path.is_dir()}
+    available = set(discover_patches(PATCH_ROOT))
     unknown = selected - available
     if unknown:
         raise ValueError(f"unknown patches: {', '.join(sorted(unknown))}")
@@ -115,12 +116,16 @@ def render_include(overrides: dict[tuple[str, str], bytes]) -> str:
 def run(
     source: Annotated[
         Path | None,
-        typer.Option(exists=True, file_okay=False, help="use only this override directory"),
+        typer.Option(
+            exists=True, file_okay=False, help="use only this override directory"
+        ),
     ] = None,
     out: Path = OUTPUT,
     patches: Annotated[
         str | None,
-        typer.Option(help="patch selection, e.g. '@cfg balance' (default: HACKS or @cfg)"),
+        typer.Option(
+            help="patch selection, e.g. '@cfg balance' (default: HACKS or @cfg)"
+        ),
     ] = None,
 ) -> None:
     """Compile selected *.text-override.toml files into an encoded C include."""
