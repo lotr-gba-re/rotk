@@ -631,6 +631,7 @@ bool combat_resolveEnemyAttackOnPlayer(Actor *attacker, Actor *victim)
             maxDamage += PLAYER_STAT(playerIndex, STAT_CURSED) * 15;
         }
 
+        // BUG: armor-signedness: The helper's wrapped negative armor is zero-extended.
         critArmor +=
             combat_handleEnemyAttackOnPlayerStatusArmorSfx(attacker, victim, &hitSfx, maxDamage);
         maxDamage = combat_absorbDamageIntoShield(victim, maxDamage, playerIndex);

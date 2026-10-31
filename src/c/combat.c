@@ -350,6 +350,7 @@ s32 combat_computePvpDamage(Actor *attacker, Actor *victim, bool crit)
 
     if (!PLAYER_STAT(playerIndex, STAT_BACKSTAB) || !combat_isBackstab(attacker, victim))
     {
+        // BUG: armor-signedness: Negative armor becomes a large positive reduction.
         victimArmor = (u16)combat_handlePvpStatusArmorSfx(attacker, victim, damage);
         if (PLAYER_STAT(playerIndex, STAT_ARMOR_PIERCE))
         {

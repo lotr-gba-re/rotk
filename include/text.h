@@ -18,6 +18,7 @@
 #define TEXT_ID_RUNE_NAME_BASE TEXT_ID_DWARF_RUNE_I_DWARFMETAL        // + runeIndex (enum RuneId)
 #define TEXT_ID_LANGUAGE_NAME_BASE TEXT_ID_ENGLISH                    // + Language
 #define TEXT_ID_SAVE_LOAD_RESULT_BASE TEXT_ID_GAME_SAVED_SUCCESSFULLY // + 0 saved, 1 deleted
+#define TEXT_ID_CHARACTER_STATS_ROW_LABEL_BASE TEXT_ID_EXPERIENCE     // + CharacterStatsRow
 
 /**
  * Options-menu title; id 56, suffixed in the generated enum because the main-menu
