@@ -74,8 +74,30 @@ s32 font_drawLine(s32 charbaseTileIndex, s32 x, s32 y, s32 maxWidth, char **pstr
         lineEnd = hyphenEnd;
     }
 
+    // BUG: Word wrapping checks pixel width, not the 64-byte line buffer's capacity.
+    // A line of 64 or more source bytes can fit maxWidth, but copying it and its NUL
+    // terminator overflows the buffer.
+#ifdef BUGFIX
+    {
+        char *boundedEnd = *pstr;
+        s32 remaining = FONT_LINE_BUFFER_SIZE - 1;
+
+        while (boundedEnd < lineEnd && remaining > 0)
+        {
+            s32 bytes = *boundedEnd == '@' ? 2 : 1;
+
+            if (bytes > remaining)
+            {
+                break;
+            }
+            boundedEnd += bytes;
+            remaining -= bytes;
+        }
+        lineEnd = boundedEnd;
+    }
+#endif
+
     // Copy until chosen line end
-    // BUG: Unbounded copy. Lines of 64 or more source bytes overflow the buffer.
     dst = line;
     str = *pstr;
     *pstr = lineEnd;
@@ -204,6 +226,14 @@ s32 font_rasterizeString(s32 charbaseTileIndex, s32 x, s32 y, char *str)
             textCursor = g_FontTemplateArgs[FONT_TEMPLATE_ARG_INDEX(*textCursor)];
             resumeCursor++;
             readingTemplateArg = TRUE;
+
+#ifdef BUGFIX
+            // properly handle empty string arguments
+            if (*textCursor == '\0')
+            {
+                continue;
+            }
+#endif
         }
 
         // BUG: An empty template argument rasterizes its NUL and advances past it.
