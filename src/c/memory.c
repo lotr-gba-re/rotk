@@ -117,11 +117,21 @@ void *memory_realloc(void *ptr, size_t size)
     // grow into next when it is free, any surplus staying free in its place
     else if (size > usable)
     {
-        // BUG: growing the topmost block of a heap dereferences a NULL next.
+        // BUG: The topmost block ends at the heap boundary and cannot grow in place.
+        // Its NULL successor is dereferenced instead of returning failure with the block intact.
         HeapBlock *next = block->next;
+        u32 gain;
+        u32 combined;
+
+#ifdef BUGFIX
+        if (next == NULL)
+        {
+            return NULL;
+        }
+#endif
         // Absorbing next also reclaims its header.
-        u32 gain = memory_heap_getUsableSize(next, heapIndex) + sizeof(HeapBlock);
-        u32 combined = usable + gain;
+        gain = memory_heap_getUsableSize(next, heapIndex) + sizeof(HeapBlock);
+        combined = usable + gain;
 
         if (next->freePrev == HEAP_BLOCK_ALLOCATED || size > combined)
         {
