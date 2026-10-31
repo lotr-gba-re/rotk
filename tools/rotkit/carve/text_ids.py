@@ -8,6 +8,7 @@ Names are deterministic so regeneration never churns matched sources: the Englis
 slugified and uppercased (max MAX_NAME chars), empty slugs -> TEXT_ID_UNNAMED_<id>,
 duplicate names suffixed with _<id>. Block bases (main-menu entries, options row labels,
 difficulty names, ...) are just the block's first member; include/text.h aliases them.
+Formatting templates use semantic FORMAT_* names instead of placeholder-number slugs.
 
 Ids in a verified region of the text space are tagged TEXT_ID_<REGION>_<SLUG> instead
 (REGIONS below); the tag disambiguates cross-region duplicate slugs for free
@@ -27,13 +28,28 @@ from rotkit.rom import load_rom
 OUT = CARVED_INCLUDE / "text_ids.h"
 MAX_NAME = 40
 
+FORMAT_NAMES = {
+    "Level @1": "FORMAT_LEVEL",
+    "@1 - Level @2": "FORMAT_HERO_LEVEL",
+    "@1/@2": "FORMAT_X_OF_Y",
+    "@1-@2": "FORMAT_X_TO_Y",
+    "@1%": "FORMAT_X_PERCENT",
+    "Min. Level: @1": "FORMAT_MIN_LEVEL",
+    "That will cost @1 gems": "FORMAT_GEM_COST",
+    "That is worth @1 gems": "FORMAT_GEM_VALUE",
+    "Fresh Kingsfoil Herbs: @1": "FORMAT_FRESH_KINGSFOIL_COUNT",
+    "Dried Kingsfoil Herbs: @1": "FORMAT_DRIED_KINGSFOIL_COUNT",
+    "A Pile of @1 Gems": "FORMAT_GEM_PILE",
+}
+
 # A Region.slug maps an id in the region to its name slug, given a sid -> English text
 # decode. Most regions slug their own text; the two exceptions are noted on theirs.
 SlugFunc = Callable[[int, Callable[[int], str]], str]
 
 
 def text_slug(sid: int, text: Callable[[int], str]) -> str:
-    return slugify(text(sid), MAX_NAME).upper()
+    value = text(sid)
+    return FORMAT_NAMES.get(value) or slugify(value, MAX_NAME).upper()
 
 
 def unique_desc_slug(sid: int, text: Callable[[int], str]) -> str:

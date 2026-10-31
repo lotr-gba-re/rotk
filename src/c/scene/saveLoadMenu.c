@@ -614,7 +614,7 @@ void scene_saveLoadMenu_drawSlot(u8 slot, u8 selectedSlot)
         y += 8;
         str = text_formatInt(save->d.level + 1, levelText);
         font_setTemplateArg0(str);
-        str = text_getString(TEXT_ID_LEVEL_1);
+        str = text_getString(TEXT_ID_FORMAT_LEVEL);
         font_drawString(tile, x, y, str, 1);
     }
     else if (SCENE_ARG_SAVE_LOAD_STATE == SAVE_LOAD_STATE_HERO_SELECT)

@@ -260,7 +260,7 @@ char *itemDescriptions_drawInfo(char *buffer, u32 playerIndex, Item item, const 
     font_setStyle(FONT_STYLE_8PX_A, PLAYER(playerIndex).level + 1 < minimumLevel ? 6 : 9, 0);
     *y = 96;
     font_setTemplateArg0(text_formatInt(minimumLevel, buffer));
-    line = text_getString(TEXT_ID_MIN_LEVEL_1);
+    line = text_getString(TEXT_ID_FORMAT_MIN_LEVEL);
     *tileIndex = font_drawLines(*tileIndex, *x, *y, 118, line, 0);
 
     font_setStyle(FONT_STYLE_8PX_A, 3, 0);
