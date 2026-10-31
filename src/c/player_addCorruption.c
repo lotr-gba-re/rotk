@@ -6,14 +6,6 @@
 #include "stats.h"
 #include "variables.h"
 
-#define CORRUPTION_MAX 100
-#define CORRUPTION_TIER_1_MIN 51
-#define CORRUPTION_TIER_2_MIN 81
-#define CORRUPTION_TIER_3_MIN 91
-
-// a single gain above this plays SFX_CORRUPTION_GAIN
-#define CORRUPTION_GAIN_SFX_MIN 5
-
 /**
  * Add delta to a player's corruption meter (clamped to [0, 100]) and re-evaluate the global
  * GAME_FLAG_CORRUPTION_TIER_* bits from the new value. A gain is scaled by

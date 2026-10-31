@@ -2,8 +2,6 @@
 #include "player.h"
 #include "variables.h"
 
-#define OVERDRAW_CHARGE_FRAMES 15
-
 /**
  * Advance Legolas's bow charge and start Overdraw when charged.
  *

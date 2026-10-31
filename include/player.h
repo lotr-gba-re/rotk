@@ -9,6 +9,15 @@
 #include "vector2.h"
 
 #define PLAYER_MAX_LEVEL 50
+#define OVERDRAW_CHARGE_FRAMES 15
+
+#define CORRUPTION_MAX 100
+#define CORRUPTION_TIER_1_MIN 51
+#define CORRUPTION_TIER_2_MIN 81
+#define CORRUPTION_TIER_3_MIN 91
+
+// A single gain above this plays SFX_CORRUPTION_GAIN.
+#define CORRUPTION_GAIN_SFX_MIN 5
 
 /** Player.combatFlags bit masks. */
 enum PlayerCombatFlag
@@ -540,7 +549,7 @@ typedef struct PlayerHud
     /** decode/format buffer behind text */
     char textBuffer[100];
 
-    u8 field_0x6c[4];
+    Actor *corruptionActor;
 
     /** PlayerHudFlags (mask view: .p & PLAYERHUD_FLAG_*) */
     PlayerHudFlags flags;

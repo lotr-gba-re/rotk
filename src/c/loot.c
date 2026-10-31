@@ -43,27 +43,6 @@
 #define GEM_STACK_LOOT_TIER_BONUS 5
 #define GEM_STACK_VALUE_MAX 755
 
-// The Spoon is the first knife (KnifeItems[0] / KnifeGfx[0]); a 1-in-SPOON_KEEP_ROLL
-// roll keeps it as a drop.
-#define KNIFE_INDEX_SPOON 0
-#define SPOON_KEEP_ROLL 100
-
-// 1-in-N keep rolls for the unique bands (rng_rollRange(1, N) == N keeps the item).
-#define UNIQUE_WEAPON_KEEP_ROLL 20
-#define UNIQUE_CARRIED_PASSIVE_KEEP_ROLL 10
-#define UNIQUE_REPEATABLE_KEEP_ROLL 10
-#define ENT_WATER_KEEP_ROLL 5
-
-// Reroll for a unique that was not kept, 1..100: below ORC_HEAD_MAX an Orc Head, below
-// ORC_DRUM_MAX an Orc Drum, else a gem stack worth loot_scaleGemDrop + UNIQUE_REROLL_GEM_BONUS.
-#define UNIQUE_REROLL_ORC_HEAD_MAX 60
-#define UNIQUE_REROLL_ORC_DRUM_MAX 70
-#define UNIQUE_REROLL_GEM_BONUS 250
-
-// Dropped arrow stack size range (carried in Item.d.prefixIndex).
-#define ARROW_DROP_STACK_MIN 10
-#define ARROW_DROP_STACK_MAX 40
-
 /**
  * Roll whether a slain actor drops loot, and if so generate the drop and spawn it on the
  * ground at the actor's position. In co-op (GAME_FLAG_COOP_ACTIVE) the killer's magic-find

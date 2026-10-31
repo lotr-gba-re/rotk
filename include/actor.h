@@ -666,7 +666,7 @@ struct Actor
      * alignment
      */
     Vector2Fp16 renderCoords;
-    u8 field_0xd4[8]; // engine scratch
+    Vector2Fp16 previousVelocity;
 
     /**
      * OAM entry template for the sprite: sprite_composeOam copies it, overwrites the
