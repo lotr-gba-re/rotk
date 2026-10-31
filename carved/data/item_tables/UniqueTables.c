@@ -727,6 +727,7 @@ const ItemMetadata UniqueItemFlags[53] = {
     { .flags.d = FLAGS_UNIQUE_PASSIVE, .equipSfx = 0x21 },
 
     // [26] "King Aldazar's Longsword"
+    // BUG: Gimli can equip this sword but cannot attack with it.
     { .flags.d = { .familySword = 1,
                    .noPrefix = 1,
                    .noSuffix = 1,

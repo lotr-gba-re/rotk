@@ -591,6 +591,10 @@ def emit_item_flags(
         if i > 0:
             lines.append("")
         lines.append(f"    {comment}")
+        if table.name == "UniqueItemFlags" and i == 26 and flags & (1 << 31):
+            lines.append(
+                "    // BUG: Gimli can equip this sword but cannot attack with it."
+            )
         if flags == modal_flags:
             lines.append(
                 f"    {{ .{f_flags}.d = {macro}, .{f_equip_sfx} = 0x{sfx:02x} }},"
