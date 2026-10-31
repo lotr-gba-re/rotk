@@ -64,7 +64,7 @@ void player_awardXp(s16 initialXp)
             }
         }
 
-        if (PLAYER(playerIndex).level < 50)
+        if (PLAYER(playerIndex).level < PLAYER_MAX_LEVEL)
         {
             s16 bonus;
             u32 extra;

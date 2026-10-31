@@ -8,6 +8,8 @@
 #include "types.h"
 #include "vector2.h"
 
+#define PLAYER_MAX_LEVEL 50
+
 /** Player.combatFlags bit masks. */
 enum PlayerCombatFlag
 {
