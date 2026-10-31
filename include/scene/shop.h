@@ -28,6 +28,9 @@ enum ShopType
 /** gem cost of the Ranger Hollow's Ent Water service (revives on KO; one-time purchase) */
 #define ENT_WATER_COST 500
 
+#define ORC_DRUM_SALE_VALUE 500
+#define ORC_HEAD_SALE_VALUE 300
+
 /**
  * SCENE_ARG_SHOP_STATE values on the shop scene. The
  * GameCube link scene reuses the same scratch word with its own states.
@@ -118,8 +121,7 @@ bool scene_shop_purchaseService(u8 playerIndex, u8 cursorSlot, u8 backpackSlot, 
  */
 bool scene_shop_sellItem(u8 playerIndex, u8 inventorySlot, u8 cursorSlot);
 
-/** An item's sale value in gems. */
-s32 scene_shop_computeGemValue(u32 itemHandle);
+s32 scene_shop_computeGemValue(Item item);
 
 /**
  * Add delta (may be negative) to a player's gem balance, clamped to 0..0xFFFF, and redraw
