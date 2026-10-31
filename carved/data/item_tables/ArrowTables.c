@@ -160,50 +160,50 @@ const ItemMetadata ArrowItemFlags[10] = {
 #define AFFIX_FLAGS_NONE { 0 }
 
 /**
- * Per-item flag table; indexed by ArrowItems baseIndex (intrinsic elemental FX flags, read
- * by the projectile FX path at 0x08026e88). Decoded bits: AFFIX_FLAG_* (item.h).
+ * Intrinsic appearance flags; indexed by ArrowItems baseIndex. Decoded bits: AFFIX_FLAG_*
+ * (item.h).
  *
  * @romaddress 0x08063e9c
  */
 const AffixFlags ArrowAffixFlags[10] = {
     // [0] "Orcish Arrows"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [1] "Barbed Arrows"
     { .d = AFFIX_FLAGS_NONE },
 
     // [2] "Uruk-Hai Arrows"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [3] "Bodkin Arrows"
     { .d = AFFIX_FLAGS_NONE },
 
     // [4] "Gondorian Arrows"
-    { .d = { .field_bit_28 = 1 } },
+    { .d = { .paletteBlue = 1 } },
 
     // [5] "Elven Arrows"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_18 = 1,
-             .field_bit_31 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleWhite = 1,
+             .paletteGold = 1 } },
 
     // [6] "Fire Arrows"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_23 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleDark = 1 } },
 
     // [7] "Wood Elven Arrows"
-    { .d = { .field_bit_16 = 1,
-             .field_bit_20 = 1,
-             .field_bit_29 = 1 } },
+    { .d = { .particleRisingStreak = 1,
+             .particleGreen = 1,
+             .paletteBrown = 1 } },
 
     // [8] "Moon Arrows"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_18 = 1,
-             .field_bit_30 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1,
+             .paletteDark = 1 } },
 
     // [9] "Sun Arrows"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_19 = 1,
-             .field_bit_31 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleRed = 1,
+             .paletteGold = 1 } },
 };
 #undef AFFIX_FLAGS_NONE
 // clang-format on

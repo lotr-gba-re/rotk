@@ -1025,4 +1025,214 @@ const ItemMetadata UniqueItemFlags[53] = {
       .equipSfx = 0x25 },
 };
 #undef FLAGS_UNIQUE_PASSIVE
+
+/** no decoded bits set (31 of 53 entries) */
+#define AFFIX_FLAGS_NONE { 0 }
+
+/**
+ * Intrinsic appearance flags; indexed by UniqueItems baseIndex. Decoded bits: AFFIX_FLAG_*
+ * (item.h).
+ *
+ * @romaddress 0x08065574
+ */
+const AffixFlags UniqueAffixFlags[53] = {
+    // [0] "Sting"
+    { .d = { .particleGlowMote = 1,
+             .particleBlue = 1 } },
+
+    // [1] "Symbolblade"
+    { .d = { .particleSparkles = 1,
+             .particleRed = 1,
+             .paletteWhite = 1 } },
+
+    // [2] "Glamdring"
+    { .d = { .paletteWhite = 1 } },
+
+    // [3] "Orcrist"
+    { .d = { .particleGlowMote = 1,
+             .particleGold = 1 } },
+
+    // [4] "Narsil"
+    { .d = { .particleSparkles = 1,
+             .particleGold = 1,
+             .paletteRed = 1 } },
+
+    // [5] "Hadhafang"
+    { .d = { .flicker = 1,
+             .paletteRed = 1 } },
+
+    // [6] "Silveraxe"
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1 } },
+
+    // [7] "Staff of Five Mages"
+    { .d = { .particleGlowMote = 1,
+             .particleDark = 1,
+             .paletteGreen = 1 } },
+
+    // [8] "Starfall Bow"
+    { .d = { .particleSparkles = 1,
+             .particleGold = 1,
+             .paletteDark = 1 } },
+
+    // [9] "Nightfell Bow"
+    { .d = { .particleGlowMote = 1,
+             .particleBlue = 1,
+             .paletteDark = 1 } },
+
+    // [10] "Celeborn's Phial"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [11] "Boromir's Horn"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [12] "Cyclopedia of Herbs"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [13] "Sam's Cookpot"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [14] "Fletching Kit"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [15] "Scrolls of Minas Tirith"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [16] "Evenstar of Arwen"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [17] "Galadriel's Phial"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [18] "Forgotten Palantir"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [19] "Cracked Palantir"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [20] "Orc Drum"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [21] "Woven Goblin Doll"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [22] "Oliphaunt Ivory Statuette"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [23] "Orc Head"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [24] "Swollen Spider Glands"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [25] "Featherwood Flute"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [26] "King Aldazar's Longsword"
+    { .d = { .particleGlowMote = 1,
+             .particleBlue = 1,
+             .paletteGold = 1 } },
+
+    // [27] "Hawly's Sword of Leaves"
+    { .d = { .particleSparkles = 1,
+             .particleGreen = 1,
+             .paletteGreen = 1 } },
+
+    // [28] "The Witch King's Daughter"
+    { .d = { .particleSparkles = 1,
+             .particleDark = 1,
+             .paletteDark = 1 } },
+
+    // [29] "Brakash's Dwarf Axe of Hacking"
+    { .d = { .particleGlowMote = 1,
+             .particleRed = 1,
+             .paletteDark = 1 } },
+
+    // [30] "Meat Cleaver of Maeck"
+    { .d = { .particleGlowMote = 1,
+             .particleRed = 1,
+             .paletteBrown = 1 } },
+
+    // [31] "Green Mace of the Outlander"
+    { .d = { .particleRisingStreak = 1,
+             .particleGold = 1,
+             .paletteGreen = 1 } },
+
+    // [32] "Crystal Crook of Jas Mynn"
+    { .d = { .flicker = 1,
+             .particleSparkles = 1,
+             .particleBlue = 1,
+             .paletteGreen = 1 } },
+
+    // [33] "Staff of Brilee the Scarlet"
+    { .d = { .particleSparkles = 1,
+             .particleRed = 1,
+             .paletteRed = 1 } },
+
+    // [34] "Oakstaff of Old Thalcos"
+    { .d = { .particleGlowMote = 1,
+             .particleRed = 1,
+             .paletteBrown = 1 } },
+
+    // [35] "Vella of Lorien's Goldbow"
+    { .d = { .particleGlowMote = 1,
+             .particleGold = 1,
+             .paletteGold = 1 } },
+
+    // [36] "Maegborion Elfbow"
+    { .d = { .particleRisingStreak = 1,
+             .particleGreen = 1,
+             .paletteBrown = 1 } },
+
+    // [37] "Orc Lump's Big Bow"
+    { .d = { .particleGlowMote = 1,
+             .particleBlue = 1,
+             .paletteDark = 1 } },
+
+    // [38] "Blue Chainmail of Zephyrmaster"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [39] "Fomac's Mail"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [40] "Scalemail of Marr Kuz the Tall"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [41] "Mage Crown of Ulrick"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [42] "Shining Helm of Jae Sunbae"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [43] "Erlina's Guamanian Boar Helm"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [44] "Wizard Robes of Bilroy the Brown"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [45] "Love-Blessed Cloak of Adin-Ari"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [46] "Aramat's Garnet Cowl"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [47] "Sindalvin Gloves of Elf Bowyers"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [48] "Dusten Bardic Gloves"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [49] "Gauntlets of Numbers"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [50] "The Unknown Amulet of Kempor"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [51] "Devitt Crystal Amulet"
+    { .d = AFFIX_FLAGS_NONE },
+
+    // [52] "Nickohare's Foot"
+    { .d = AFFIX_FLAGS_NONE },
+};
+#undef AFFIX_FLAGS_NONE
 // clang-format on

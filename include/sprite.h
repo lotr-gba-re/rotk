@@ -112,9 +112,10 @@ void sprite_attachSlot(Actor *actor, u8 slot, u8 partId, u8 paletteNumber);
 void sprite_detachSlot(Actor *actor, u8 slot);
 /** Set a slot's draw order (0..7); see SpriteRender.slotDrawOrders. */
 void sprite_setSlotDrawOrder(Actor *actor, u8 slot, u8 drawOrder);
-// Set/clear per-slot flag bits (see SpriteRender.slotFlags); only partly decoded (bits
-// 2/3 gate the slot's frame advance).
-void sprite_setSlotFlag0(Actor *actor, u8 slot);
+// Enable or disable alternating-VBlank flicker for a sub-sprite.
+void sprite_setSlotFlicker(Actor *actor, u8 slot);
+void sprite_clearSlotFlicker(Actor *actor, u8 slot);
+// Other per-slot flags are partly decoded. Bits 2/3 gate frame advance.
 void sprite_setSlotFlag1(Actor *actor, u8 slot);
 void sprite_clearSlotFlag1(Actor *actor, u8 slot);
 void sprite_setSlotFlag2(Actor *actor, u8 slot);

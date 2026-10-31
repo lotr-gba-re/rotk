@@ -708,7 +708,7 @@ void combat_sunburstOnKill(Actor *procTarget)
                 nextTarget->actionStateTimer = SUNBURST_STUN_FRAMES;
                 nextTarget->field_0x64[0] |= 2;
                 fx_attachStatusEffect(NULL, nextTarget, SUNBURST_STUN_FRAMES, 0xc, 8, 0, 8);
-                e = fx_allocEmitter(FX_AOE_BURST_SUN, 0, 4);
+                e = fx_allocEmitter(FX_AOE_BURST_SUN, 0, FX_PARTICLE_ANIMATION_GLOW_MOTE);
                 if (e != NULL)
                 {
                     combat_configBurstEmitter(e, nextTarget);
@@ -752,7 +752,7 @@ void combat_nightburstOnKill(s32 playerIndex, Actor *procTarget)
                         PLAYER_STAT(playerIndex, STAT_FOE_STUN_TIME) + HURT_STATE_FRAMES;
                 }
 
-                e = fx_allocEmitter(FX_AOE_BURST_NIGHT, 0, 4);
+                e = fx_allocEmitter(FX_AOE_BURST_NIGHT, 0, FX_PARTICLE_ANIMATION_GLOW_MOTE);
                 if (e != NULL)
                 {
                     combat_configBurstEmitter(e, nextTarget);

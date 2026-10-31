@@ -912,7 +912,7 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [10] "Bloodwood"
-    { .d = { .field_bit_26 = 1 } },
+    { .d = { .paletteRed = 1 } },
 
     // [11] "Ungol"
     { .d = AFFIX_FLAGS_NONE },
@@ -927,17 +927,17 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [15] "Thorny"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [16] "Blackwood"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [17] "Rotwood"
     { .d = AFFIX_FLAGS_NONE },
 
     // [18] "Putrid"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_22 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleBrown = 1 } },
 
     // [19] "Russet"
     { .d = AFFIX_FLAGS_NONE },
@@ -949,19 +949,19 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [22] "Spiderleg"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [23] "Jade"
-    { .d = { .field_bit_27 = 1 } },
+    { .d = { .paletteGreen = 1 } },
 
     // [24] "Unnatural"
     { .d = AFFIX_FLAGS_NONE },
 
     // [25] "Coal Black"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [26] "Burnt"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [27] "Ash"
     { .d = AFFIX_FLAGS_NONE },
@@ -970,16 +970,16 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [29] "Onyx"
-    { .d = { .field_bit_25 = 1 } },
+    { .d = { .paletteWhite = 1 } },
 
     // [30] "Fossil"
-    { .d = { .field_bit_25 = 1 } },
+    { .d = { .paletteWhite = 1 } },
 
     // [31] "Black Bone"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [32] "White Ash"
-    { .d = { .field_bit_25 = 1 } },
+    { .d = { .paletteWhite = 1 } },
 
     // [33] "Gollum's"
     { .d = AFFIX_FLAGS_NONE },
@@ -991,7 +991,7 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [36] "Bony"
-    { .d = { .field_bit_25 = 1 } },
+    { .d = { .paletteWhite = 1 } },
 
     // [37] "Knobbed"
     { .d = AFFIX_FLAGS_NONE },
@@ -1012,11 +1012,11 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [43] "Ivory"
-    { .d = { .field_bit_25 = 1 } },
+    { .d = { .paletteWhite = 1 } },
 
     // [44] "Sorcerer's"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_24 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleGold = 1 } },
 
     // [45] "Dark Etched"
     { .d = AFFIX_FLAGS_NONE },
@@ -1025,9 +1025,9 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [47] "White Wizard"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_18 = 1,
-             .field_bit_25 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1,
+             .paletteWhite = 1 } },
 
     // [48] "Pine"
     { .d = AFFIX_FLAGS_NONE },
@@ -1054,7 +1054,7 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [56] "Staghorn"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [57] "Eomer's"
     { .d = AFFIX_FLAGS_NONE },
@@ -1069,10 +1069,10 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [61] "Walnut"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [62] "Cherry"
-    { .d = { .field_bit_26 = 1 } },
+    { .d = { .paletteRed = 1 } },
 
     // [63] "Etched"
     { .d = AFFIX_FLAGS_NONE },
@@ -1081,7 +1081,7 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [65] "Woodworker's"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [66] "Heavy"
     { .d = AFFIX_FLAGS_NONE },
@@ -1102,7 +1102,7 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [72] "Ebony"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [73] "Old"
     { .d = AFFIX_FLAGS_NONE },
@@ -1126,16 +1126,16 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [80] "Ghostwood"
-    { .d = { .field_bit_14 = 1,
-             .field_bit_25 = 1 } },
+    { .d = { .flicker = 1,
+             .paletteWhite = 1 } },
 
     // [81] "Black Rune"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_23 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleDark = 1 } },
 
     // [82] "Ethereal"
-    { .d = { .field_bit_14 = 1,
-             .field_bit_28 = 1 } },
+    { .d = { .flicker = 1,
+             .paletteBlue = 1 } },
 
     // [83] "Gemstudded"
     { .d = AFFIX_FLAGS_NONE },
@@ -1147,23 +1147,23 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [86] "Icy"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_18 = 1,
-             .field_bit_28 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1,
+             .paletteBlue = 1 } },
 
     // [87] "Navigator's"
     { .d = AFFIX_FLAGS_NONE },
 
     // [88] "Ivy"
     { .d = { .minLevelPlus5A = 1,
-             .field_bit_15 = 1,
-             .field_bit_20 = 1,
-             .field_bit_27 = 1 } },
+             .particleSparkles = 1,
+             .particleGreen = 1,
+             .paletteGreen = 1 } },
 
     // [89] "Wilderness"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_20 = 1,
-             .field_bit_29 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleGreen = 1,
+             .paletteBrown = 1 } },
 
     // [90] "Preserved"
     { .d = AFFIX_FLAGS_NONE },
@@ -1172,8 +1172,8 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [92] "Glass"
-    { .d = { .field_bit_14 = 1,
-             .field_bit_28 = 1 } },
+    { .d = { .flicker = 1,
+             .paletteBlue = 1 } },
 
     // [93] "Dungeoneer's"
     { .d = AFFIX_FLAGS_NONE },
@@ -1182,22 +1182,22 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [95] "Stone-etched"
-    { .d = { .field_bit_28 = 1 } },
+    { .d = { .paletteBlue = 1 } },
 
     // [96] "Applewood"
     { .d = { .minLevelPlus5A = 1,
-             .field_bit_29 = 1 } },
+             .paletteBrown = 1 } },
 
     // [97] "Purpleheart"
     { .d = { .minLevelPlus5B = 1,
-             .field_bit_17 = 1,
-             .field_bit_24 = 1,
-             .field_bit_30 = 1 } },
+             .particleGlowMote = 1,
+             .particleGold = 1,
+             .paletteDark = 1 } },
 
     // [98] "Holly"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_19 = 1,
-             .field_bit_27 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleRed = 1,
+             .paletteGreen = 1 } },
 
     // [99] "Teak"
     { .d = AFFIX_FLAGS_NONE },
@@ -1206,14 +1206,14 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [101] "Sage's"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_21 = 1,
-             .field_bit_25 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleBlue = 1,
+             .paletteWhite = 1 } },
 
     // [102] "Storm"
-    { .d = { .field_bit_16 = 1,
-             .field_bit_18 = 1,
-             .field_bit_28 = 1 } },
+    { .d = { .particleRisingStreak = 1,
+             .particleWhite = 1,
+             .paletteBlue = 1 } },
 
     // [103] "Orc Slaying"
     { .d = AFFIX_FLAGS_NONE },
@@ -1225,14 +1225,14 @@ const AffixFlags StaffBowPrefixFlags[108] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [106] "High Wizard's"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_24 = 1,
-             .field_bit_26 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleGold = 1,
+             .paletteRed = 1 } },
 
     // [107] "High Elven"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_18 = 1,
-             .field_bit_27 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1,
+             .paletteGreen = 1 } },
 };
 #undef AFFIX_FLAGS_NONE
 // clang-format on

@@ -204,29 +204,32 @@ typedef struct ItemStatRecord
     u8 stat3;
     s8 val3;
 } ItemStatRecord;
-/** Per-affix flag bits (ItemTypeInfo.prefixFlags / suffixFlags); one u32 per affix. */
+
+// Affix metadata: minimum level, flicker, particle animation, particle palette, sprite palette.
+// PARTICLE_* colors and PALETTE_* colors select ObjPalette slots.
+// Particle shapes select FxParticleAnimation in descriptor group 0.
 enum AffixFlag
 {
     AFFIX_FLAG_MIN_LEVEL_PLUS_5_A = 1 << 0, // +5 min equip level
     AFFIX_FLAG_MIN_LEVEL_PLUS_5_B = 1 << 1, // +5 min equip level
-    AFFIX_FLAG_14 = 1 << 14,
-    AFFIX_FLAG_15 = 1 << 15,
-    AFFIX_FLAG_16 = 1 << 16,
-    AFFIX_FLAG_17 = 1 << 17,
-    AFFIX_FLAG_18 = 1 << 18,
-    AFFIX_FLAG_19 = 1 << 19,
-    AFFIX_FLAG_20 = 1 << 20,
-    AFFIX_FLAG_21 = 1 << 21,
-    AFFIX_FLAG_22 = 1 << 22,
-    AFFIX_FLAG_23 = 1 << 23,
-    AFFIX_FLAG_24 = 1 << 24,
-    AFFIX_FLAG_25 = 1 << 25,
-    AFFIX_FLAG_26 = 1 << 26,
-    AFFIX_FLAG_27 = 1 << 27,
-    AFFIX_FLAG_28 = 1 << 28,
-    AFFIX_FLAG_29 = 1 << 29,
-    AFFIX_FLAG_30 = 1 << 30,
-    AFFIX_FLAG_31 = 1u << 31, // 1u: plain 1 << 31 overflows signed int
+    AFFIX_FLAG_FLICKER = 1 << 14,           // alternating-VBlank translucency
+    AFFIX_FLAG_PARTICLE_SPARKLES = 1 << 15,
+    AFFIX_FLAG_PARTICLE_RISING_STREAK = 1 << 16,
+    AFFIX_FLAG_PARTICLE_GLOW_MOTE = 1 << 17,
+    AFFIX_FLAG_PARTICLE_WHITE = 1 << 18,
+    AFFIX_FLAG_PARTICLE_RED = 1 << 19,
+    AFFIX_FLAG_PARTICLE_GREEN = 1 << 20,
+    AFFIX_FLAG_PARTICLE_BLUE = 1 << 21,
+    AFFIX_FLAG_PARTICLE_BROWN = 1 << 22,
+    AFFIX_FLAG_PARTICLE_DARK = 1 << 23,
+    AFFIX_FLAG_PARTICLE_GOLD = 1 << 24,
+    AFFIX_FLAG_PALETTE_WHITE = 1 << 25,
+    AFFIX_FLAG_PALETTE_RED = 1 << 26,
+    AFFIX_FLAG_PALETTE_GREEN = 1 << 27,
+    AFFIX_FLAG_PALETTE_BLUE = 1 << 28,
+    AFFIX_FLAG_PALETTE_BROWN = 1 << 29,
+    AFFIX_FLAG_PALETTE_DARK = 1 << 30,
+    AFFIX_FLAG_PALETTE_GOLD = 1u << 31,
 };
 
 /**
@@ -252,24 +255,24 @@ typedef union AffixFlags {
         u32 field_bit_11 : 1;   // 1 << 11
         u32 field_bit_12 : 1;   // 1 << 12
         u32 field_bit_13 : 1;   // 1 << 13
-        u32 field_bit_14 : 1;   // 1 << 14
-        u32 field_bit_15 : 1;   // 1 << 15
-        u32 field_bit_16 : 1;   // 1 << 16
-        u32 field_bit_17 : 1;   // 1 << 17
-        u32 field_bit_18 : 1;   // 1 << 18
-        u32 field_bit_19 : 1;   // 1 << 19
-        u32 field_bit_20 : 1;   // 1 << 20
-        u32 field_bit_21 : 1;   // 1 << 21
-        u32 field_bit_22 : 1;   // 1 << 22
-        u32 field_bit_23 : 1;   // 1 << 23
-        u32 field_bit_24 : 1;   // 1 << 24
-        u32 field_bit_25 : 1;   // 1 << 25
-        u32 field_bit_26 : 1;   // 1 << 26
-        u32 field_bit_27 : 1;   // 1 << 27
-        u32 field_bit_28 : 1;   // 1 << 28
-        u32 field_bit_29 : 1;   // 1 << 29
-        u32 field_bit_30 : 1;   // 1 << 30
-        u32 field_bit_31 : 1;   // 1 << 31
+        u32 flicker : 1;
+        u32 particleSparkles : 1;
+        u32 particleRisingStreak : 1;
+        u32 particleGlowMote : 1;
+        u32 particleWhite : 1;
+        u32 particleRed : 1;
+        u32 particleGreen : 1;
+        u32 particleBlue : 1;
+        u32 particleBrown : 1;
+        u32 particleDark : 1;
+        u32 particleGold : 1;
+        u32 paletteWhite : 1;
+        u32 paletteRed : 1;
+        u32 paletteGreen : 1;
+        u32 paletteBlue : 1;
+        u32 paletteBrown : 1;
+        u32 paletteDark : 1;
+        u32 paletteGold : 1;
     } d;
 } AffixFlags;
 /** union ItemFlags bits (the mask view the code tests). */

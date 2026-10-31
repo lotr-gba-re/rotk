@@ -1269,7 +1269,7 @@ const ItemStatRecord WeaponPrefixes[156] = {
  */
 const AffixFlags WeaponPrefixFlags[156] = {
     // [0] "Bronze"
-    { .d = { .field_bit_31 = 1 } },
+    { .d = { .paletteGold = 1 } },
 
     // [1] "Cumbersome"
     { .d = AFFIX_FLAGS_NONE },
@@ -1278,7 +1278,7 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [3] "Black"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [4] "Rusted"
     { .d = AFFIX_FLAGS_NONE },
@@ -1290,20 +1290,20 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [7] "Bloody"
-    { .d = { .field_bit_26 = 1 } },
+    { .d = { .paletteRed = 1 } },
 
     // [8] "Ebony"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [9] "Obsidian"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [10] "Seeping"
     { .d = AFFIX_FLAGS_NONE },
 
     // [11] "Darkmoon"
     { .d = { .minLevelPlus5B = 1,
-             .field_bit_30 = 1 } },
+             .paletteDark = 1 } },
 
     // [12] "Fired"
     { .d = AFFIX_FLAGS_NONE },
@@ -1321,10 +1321,10 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [17] "Assassin's"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [18] "Hunter's"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [19] "Uruk"
     { .d = AFFIX_FLAGS_NONE },
@@ -1342,32 +1342,32 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [24] "Spider-Iron"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [25] "Arachnid"
     { .d = AFFIX_FLAGS_NONE },
 
     // [26] "Venomous"
-    { .d = { .field_bit_27 = 1 } },
+    { .d = { .paletteGreen = 1 } },
 
     // [27] "Poisoned"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_20 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleGreen = 1 } },
 
     // [28] "Crimson"
-    { .d = { .field_bit_26 = 1 } },
+    { .d = { .paletteRed = 1 } },
 
     // [29] "Elven"
     { .d = AFFIX_FLAGS_NONE },
 
     // [30] "Green"
-    { .d = { .field_bit_27 = 1 } },
+    { .d = { .paletteGreen = 1 } },
 
     // [31] "Strengthened"
     { .d = AFFIX_FLAGS_NONE },
 
     // [32] "Opal"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [33] "Vile"
     { .d = AFFIX_FLAGS_NONE },
@@ -1379,14 +1379,14 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [36] "Cold"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_21 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleBlue = 1 } },
 
     // [37] "Olog's"
     { .d = AFFIX_FLAGS_NONE },
 
     // [38] "Sooty"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [39] "Volcanic"
     { .d = AFFIX_FLAGS_NONE },
@@ -1395,7 +1395,7 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [41] "Glass"
-    { .d = { .field_bit_28 = 1 } },
+    { .d = { .paletteBlue = 1 } },
 
     // [42] "Regenerating"
     { .d = { .minLevelPlus5A = 1 } },
@@ -1410,15 +1410,15 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = { .minLevelPlus5A = 1 } },
 
     // [46] "Nazgul's"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [47] "Blackflame"
-    { .d = { .field_bit_16 = 1,
-             .field_bit_23 = 1,
-             .field_bit_30 = 1 } },
+    { .d = { .particleRisingStreak = 1,
+             .particleDark = 1,
+             .paletteDark = 1 } },
 
     // [48] "Red"
-    { .d = { .field_bit_26 = 1 } },
+    { .d = { .paletteRed = 1 } },
 
     // [49] "Piercing"
     { .d = AFFIX_FLAGS_NONE },
@@ -1427,20 +1427,20 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [51] "Dark"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [52] "Mottled"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [53] "Amber"
-    { .d = { .field_bit_31 = 1 } },
+    { .d = { .paletteGold = 1 } },
 
     // [54] "Ember"
     { .d = AFFIX_FLAGS_NONE },
 
     // [55] "Sorcerer's"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_24 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleGold = 1 } },
 
     // [56] "Gil-Galad's"
     { .d = AFFIX_FLAGS_NONE },
@@ -1455,7 +1455,7 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [60] "Ruby"
-    { .d = { .field_bit_26 = 1 } },
+    { .d = { .paletteRed = 1 } },
 
     // [61] "Furnace"
     { .d = AFFIX_FLAGS_NONE },
@@ -1467,16 +1467,16 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [64] "Shadowed"
-    { .d = { .field_bit_14 = 1,
-             .field_bit_30 = 1 } },
+    { .d = { .flicker = 1,
+             .paletteDark = 1 } },
 
     // [65] "Antique"
     { .d = AFFIX_FLAGS_NONE },
 
     // [66] "Molten"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_19 = 1,
-             .field_bit_26 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleRed = 1,
+             .paletteRed = 1 } },
 
     // [67] "Fell"
     { .d = AFFIX_FLAGS_NONE },
@@ -1494,7 +1494,7 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [72] "Tarnished"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [73] "Tainted"
     { .d = AFFIX_FLAGS_NONE },
@@ -1503,13 +1503,13 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [75] "Ruddy"
-    { .d = { .field_bit_26 = 1 } },
+    { .d = { .paletteRed = 1 } },
 
     // [76] "Oversized"
     { .d = AFFIX_FLAGS_NONE },
 
     // [77] "Dirtied"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [78] "Warped"
     { .d = AFFIX_FLAGS_NONE },
@@ -1518,7 +1518,7 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [80] "White"
-    { .d = { .field_bit_25 = 1 } },
+    { .d = { .paletteWhite = 1 } },
 
     // [81] "Orthanc"
     { .d = AFFIX_FLAGS_NONE },
@@ -1563,13 +1563,13 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [95] "Exotic"
-    { .d = { .field_bit_31 = 1 } },
+    { .d = { .paletteGold = 1 } },
 
     // [96] "Miner's"
     { .d = AFFIX_FLAGS_NONE },
 
     // [97] "Brown"
-    { .d = { .field_bit_29 = 1 } },
+    { .d = { .paletteBrown = 1 } },
 
     // [98] "Guidesman's"
     { .d = AFFIX_FLAGS_NONE },
@@ -1590,13 +1590,13 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [104] "Storm-forged"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_18 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleWhite = 1 } },
 
     // [105] "Nightmare"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_19 = 1,
-             .field_bit_30 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleRed = 1,
+             .paletteDark = 1 } },
 
     // [106] "Elf Queen's"
     { .d = AFFIX_FLAGS_NONE },
@@ -1611,38 +1611,38 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [110] "Glowing"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_18 = 1,
-             .field_bit_25 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1,
+             .paletteWhite = 1 } },
 
     // [111] "Vengeance"
     { .d = AFFIX_FLAGS_NONE },
 
     // [112] "Frog's"
     { .d = { .minLevelPlus5A = 1,
-             .field_bit_15 = 1,
-             .field_bit_20 = 1,
-             .field_bit_27 = 1 } },
+             .particleSparkles = 1,
+             .particleGreen = 1,
+             .paletteGreen = 1 } },
 
     // [113] "Ruthless"
     { .d = AFFIX_FLAGS_NONE },
 
     // [114] "Cobalt"
-    { .d = { .field_bit_28 = 1 } },
+    { .d = { .paletteBlue = 1 } },
 
     // [115] "Serpent's"
-    { .d = { .field_bit_16 = 1,
-             .field_bit_20 = 1 } },
+    { .d = { .particleRisingStreak = 1,
+             .particleGreen = 1 } },
 
     // [116] "Azure"
-    { .d = { .field_bit_28 = 1 } },
+    { .d = { .paletteBlue = 1 } },
 
     // [117] "Ghostmetal"
-    { .d = { .field_bit_14 = 1,
-             .field_bit_31 = 1 } },
+    { .d = { .flicker = 1,
+             .paletteGold = 1 } },
 
     // [118] "Ethereal"
-    { .d = { .field_bit_14 = 1 } },
+    { .d = { .flicker = 1 } },
 
     // [119] "Platinum"
     { .d = AFFIX_FLAGS_NONE },
@@ -1660,17 +1660,17 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [124] "Snowbird's"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_18 = 1,
-             .field_bit_28 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1,
+             .paletteBlue = 1 } },
 
     // [125] "Frozen"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_18 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1 } },
 
     // [126] "Crystalline"
-    { .d = { .field_bit_14 = 1,
-             .field_bit_28 = 1 } },
+    { .d = { .flicker = 1,
+             .paletteBlue = 1 } },
 
     // [127] "Hero's"
     { .d = AFFIX_FLAGS_NONE },
@@ -1679,9 +1679,9 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [129] "Goldsmith's"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_24 = 1,
-             .field_bit_31 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleGold = 1,
+             .paletteGold = 1 } },
 
     // [130] "Legendary"
     { .d = AFFIX_FLAGS_NONE },
@@ -1702,11 +1702,11 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [136] "River's"
-    { .d = { .field_bit_28 = 1 } },
+    { .d = { .paletteBlue = 1 } },
 
     // [137] "Consecrated"
-    { .d = { .field_bit_16 = 1,
-             .field_bit_18 = 1 } },
+    { .d = { .particleRisingStreak = 1,
+             .particleWhite = 1 } },
 
     // [138] "Cruel"
     { .d = AFFIX_FLAGS_NONE },
@@ -1721,9 +1721,9 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [142] "Magnificent"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_24 = 1,
-             .field_bit_31 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleGold = 1,
+             .paletteGold = 1 } },
 
     // [143] "Tremendous"
     { .d = AFFIX_FLAGS_NONE },
@@ -1735,7 +1735,7 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [146] "Black Metal"
-    { .d = { .field_bit_30 = 1 } },
+    { .d = { .paletteDark = 1 } },
 
     // [147] "Savage"
     { .d = AFFIX_FLAGS_NONE },
@@ -1747,27 +1747,27 @@ const AffixFlags WeaponPrefixFlags[156] = {
     { .d = AFFIX_FLAGS_NONE },
 
     // [150] "Burning"
-    { .d = { .field_bit_16 = 1,
-             .field_bit_19 = 1,
-             .field_bit_26 = 1 } },
+    { .d = { .particleRisingStreak = 1,
+             .particleRed = 1,
+             .paletteRed = 1 } },
 
     // [151] "Deadly"
-    { .d = { .field_bit_15 = 1,
-             .field_bit_23 = 1,
-             .field_bit_26 = 1 } },
+    { .d = { .particleSparkles = 1,
+             .particleDark = 1,
+             .paletteRed = 1 } },
 
     // [152] "Torturer's"
     { .d = AFFIX_FLAGS_NONE },
 
     // [153] "Executioner's"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_19 = 1,
-             .field_bit_30 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleRed = 1,
+             .paletteDark = 1 } },
 
     // [154] "Judgement's"
-    { .d = { .field_bit_17 = 1,
-             .field_bit_18 = 1,
-             .field_bit_30 = 1 } },
+    { .d = { .particleGlowMote = 1,
+             .particleWhite = 1,
+             .paletteDark = 1 } },
 
     // [155] "Old Morgul"
     { .d = AFFIX_FLAGS_NONE },

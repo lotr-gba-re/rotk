@@ -3,6 +3,18 @@
 #include "types.h"
 #include "vector2.h"
 
+// Persistent OBJ palette slots shared by weapon sprites and particles.
+enum ObjPalette
+{
+    OBJ_PALETTE_WHITE = 2,
+    OBJ_PALETTE_RED = 3,
+    OBJ_PALETTE_GREEN = 4,
+    OBJ_PALETTE_BLUE = 5,
+    OBJ_PALETTE_BROWN = 6,
+    OBJ_PALETTE_DARK = 7,
+    OBJ_PALETTE_GOLD = 8,
+};
+
 /** DISPCNT bits 0-2: BG mode. */
 #define GFX_DISPCNT_MODE_MASK 0x7
 

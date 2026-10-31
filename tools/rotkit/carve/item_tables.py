@@ -3,8 +3,9 @@ hanging off it.
 
 Per-type base items, gfx/loot rows and item flags; the prefix/suffix affix tables with
 their per-affix flag tables; the master table itself; Runes (@0x080691a8, indexed by an
-item's runeIndex nibble) and ArrowAffixFlags (@0x08063e9c, the arrows' intrinsic elemental
-FX flags). Also emits carved/include/unique_item_ids.h (enum UniqueItemId plus the
+item's runeIndex nibble), ArrowAffixFlags (@0x08063e9c), and UniqueAffixFlags
+(@0x08065574), the items' intrinsic appearance flags. Also emits
+carved/include/unique_item_ids.h (enum UniqueItemId plus the
 loot_rollBaseItem band boundaries) from the UniqueItems nameIds and UniqueItemFlags
 runs. Also emits carved/include/affix_ids.h (one enum per affix table, used by the
 loot-tables family's AffixIndexRange tables).
@@ -615,11 +616,11 @@ _AFFIX_FLAGS_WORD = Struct("<I")
 
 @dataclass
 class AffixFlagsTable:
-    """One per-affix AffixFlags table to carve."""
+    """One AffixFlags table to carve."""
 
     name: str  # carved symbol, e.g. WeaponPrefixFlags
     addr: int
-    count: int  # shared with the sibling affix table
+    count: int  # shared with the sibling item/affix table
     sibling_addr: int  # affix table whose entry names supply the comments
 
 
@@ -674,6 +675,38 @@ def emit_affix_flags(
     if use_none_macro:
         lines.append(f"#undef {none_macro}")
     return Section(table.addr, ["item.h"], lines)
+
+
+def add_item_affix_flags(
+    ctx: CarveContext,
+    groups: dict[str, GroupWriter],
+    category_names: dict[str, dict[int, str]],
+    affix_flags: dict[int, AffixFlagsTable],
+) -> None:
+    """Add intrinsic appearance flags to their base-item groups."""
+    for table in table_symbols("AffixFlags["):
+        if table.addr in affix_flags:
+            continue
+        category = table.name.removesuffix("AffixFlags")
+        if category not in groups:
+            raise SystemExit(
+                f"per-item AffixFlags table {table.name} has no {category}Items "
+                "group to join"
+            )
+        names = category_names[category]
+        if table.count != len(names):
+            raise SystemExit(
+                f"{table.name} has {table.count} entries, "
+                f"but {category}Items has {len(names)}"
+            )
+        groups[category].add(
+            emit_affix_flags(
+                AffixFlagsTable(table.name, table.addr, table.count, 0),
+                ctx,
+                names,
+                doc=f"Intrinsic appearance flags; indexed by {category}Items baseIndex.",
+            )
+        )
 
 
 # --- Per-base-item gfx/loot tables (ItemGfx) ------------------------------------
@@ -1060,31 +1093,8 @@ def run() -> None:
         )
         group.add(emit_item_flags(flags_table, ctx, names))
 
-    # Standalone per-item AffixFlags tables: not hung off ItemTypeInfos (arrows roll no
-    # affixes, so their intrinsic elemental FX flags live in a fixed per-arrow table read
-    # by the projectile FX path at 0x08026e88). <X>AffixFlags joins category X's group.
-    hung_off = {f for row in master for f in (row.prefix_flags, row.suffix_flags)}
-    for table in table_symbols("AffixFlags["):
-        if table.addr in hung_off:
-            continue
-        category = table.name.removesuffix("AffixFlags")
-        if category not in groups:
-            raise SystemExit(
-                f"standalone AffixFlags table {table.name} has no {category}Items "
-                "group to join"
-            )
-        groups[category].add(
-            emit_affix_flags(
-                AffixFlagsTable(table.name, table.addr, table.count, 0),
-                ctx,
-                category_names[category],
-                doc=(
-                    f"Per-item flag table; indexed by {category}Items baseIndex "
-                    "(intrinsic elemental FX flags, read by the projectile FX path "
-                    "at 0x08026e88)."
-                ),
-            )
-        )
+    # Per-item flags have no sibling affix table, even when referenced by ItemTypeInfos.
+    add_item_affix_flags(ctx, groups, category_names, affix_flags)
 
     for category, group in groups.items():
         addr, src = group.write()

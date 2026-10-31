@@ -694,8 +694,9 @@ void player_recomputeBaseStats(u8 playerIndex);
 /** Zero stats[] and the per-mission scratch, apply the base stats, then reload the slot state. */
 void player_rebuildStats(u8 playerIndex);
 
-/** Replace the hand's affix glow emitter (handFxEmitters[hand]) with the one item calls for. */
-void player_setHandFx(u8 playerIndex, u8 hand, Item item);
+void player_setHandFx(u32 playerIndex, u32 hand, Item item);
+
+void player_setProjectileAppearance(s32 playerIndex, Actor *projectile, Item bow);
 
 /** Free the hand's affix glow emitter and detach its sprite. */
 void player_clearHandFx(u8 playerIndex, u8 hand);

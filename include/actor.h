@@ -9,6 +9,7 @@
 #include "actor/missionWarp.h"
 #include "actor/npc.h"
 #include "actor/player.h"
+#include "actor/projectile.h"
 #include "actor/shieldBubble.h"
 #include "actor/switch.h"
 #include "gba.h"
@@ -304,6 +305,7 @@ typedef struct ActorCombatState
  */
 union ActorKindState {
     ActorCombatState combat;
+    ActorProjectileState projectile;
 
     ActorShieldGandalfState shieldGandalf;
     ActorShieldGimliState shieldGimli;
@@ -315,6 +317,18 @@ union ActorKindState {
     ActorBackpackIconState backpackIcon;
     ActorGatePanelState gatePanel;
     ActorEnemySpawnerState enemySpawner;
+};
+
+// Hide a sub-sprite on alternating VBlanks.
+enum SpriteSlotFlag
+{
+    SPRITE_SLOT_FLAG_FLICKER = 1 << 0,
+};
+
+// Hide the main sprite on alternating VBlanks.
+enum ActorSpriteFlag
+{
+    ACTOR_SPRITE_FLAG_FLICKER = 1 << 5,
 };
 
 /**
@@ -356,8 +370,8 @@ struct SpriteRender
      */
     u8 slotDrawOrders[4];
 
-    u8 slotFlags[4];  // per-slot flags; bit 2 set by sprite_setSlotFlag2, bits 2/3 gate the
-                      // frame advance
+    // SpriteSlotFlag bits. Bits 2/3 gate frame advance.
+    u8 slotFlags[4];
     u8 pose;          // pose column (0..6) within the animation bank
     u8 facingVariant; // FacingVariants[facing]: which of the 5 per-pose animations
     u8 field_0x12a[2];
@@ -702,8 +716,7 @@ struct Actor
     u8 triggerBoxCount;
 
     /**
-     * sprite-engine flag byte; bits 3/4 offset the render-follow glue
-     * (0x08003540), other bits gfx bookkeeping
+     * ActorSpriteFlag bits and sprite-engine bookkeeping. Bits 3/4 offset render-follow glue.
      */
     u8 spriteFlags;
 

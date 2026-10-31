@@ -79,7 +79,7 @@ bool combat_resolvePveAttack(Actor *attacker, Actor *victim)
             // hit: spawn the basic hit FX on the victim (unless it is a no-FX state)
             if (victim->type != 0x1f && victim->type != 0x23)
             {
-                emitter = fx_allocEmitter(4, 0, 1);
+                emitter = fx_allocEmitter(OBJ_PALETTE_GREEN, 0, 1);
                 emitter->target = victim;
                 fx_setEmitterPosition(emitter, victim, &out);
                 emitter->field_0x36 = 0;
@@ -295,7 +295,7 @@ bool combat_resolvePveAttack(Actor *attacker, Actor *victim)
     {
         return 0;
     }
-    emitter = fx_allocEmitter(2, 0, 0);
+    emitter = fx_allocEmitter(OBJ_PALETTE_WHITE, 0, 0);
     emitter->target = victim;
     fx_setEmitterPosition(emitter, victim, &out);
     emitter->field_0x28 = 1;
@@ -353,7 +353,7 @@ bool combat_resolvePvpAttack(Actor *attacker, Actor *victim)
             Vector2Fp16 out2;
             Vector2Int diff2;
 
-            emitter = fx_allocEmitter(2, 0, 0);
+            emitter = fx_allocEmitter(OBJ_PALETTE_WHITE, 0, 0);
             if (emitter == NULL)
             {
                 return FALSE;
@@ -400,7 +400,7 @@ bool combat_resolvePvpAttack(Actor *attacker, Actor *victim)
                 *attackerHp -= thorns;
             }
 
-            emitter = fx_allocEmitter(4, 0, 1);
+            emitter = fx_allocEmitter(OBJ_PALETTE_GREEN, 0, 1);
             emitter->target = victim;
             fx_setEmitterPosition(emitter, victim, &out);
             emitter->field_0x36 = 0;
@@ -490,7 +490,7 @@ bool combat_resolvePvpAttack(Actor *attacker, Actor *victim)
     else
     {
         sfx_play(SFX_COMBAT_EVADE);
-        emitter = fx_allocEmitter(2, 0, 0);
+        emitter = fx_allocEmitter(OBJ_PALETTE_WHITE, 0, 0);
         emitter->target = victim;
         fx_setEmitterPosition(emitter, victim, &out);
         emitter->field_0x28 = 1;
@@ -553,7 +553,7 @@ bool combat_resolveEnemyAttackOnPlayer(Actor *attacker, Actor *victim)
             if (combat_rollAvoidance(STAT_ARROW_PARRY_PERCENT, playerIndex))
             {
                 // arrow parried: spawn the whiff FX on the player
-                emitter = fx_allocEmitter(3, 0, 6);
+                emitter = fx_allocEmitter(OBJ_PALETTE_RED, 0, 6);
                 if (emitter != NULL)
                 {
                     emitter->target = victim;

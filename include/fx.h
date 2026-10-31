@@ -1,6 +1,7 @@
 #pragma once
 
 #include "actor.h"
+#include "gfx.h"
 #include "types.h"
 #include "vector2.h"
 
@@ -10,9 +11,9 @@
 /** the on-kill AoE flash spawned on the killer by combat_sunburstOnKill/combat_nightburstOnKill */
 #define FX_TYPE_AOE_BURST 0
 
-// AoE-burst variant / fx_allocEmitter kind by proc
-#define FX_AOE_BURST_SUN 8
-#define FX_AOE_BURST_NIGHT 7
+// AoE-burst sprite variant and particle palette by proc.
+#define FX_AOE_BURST_SUN OBJ_PALETTE_GOLD
+#define FX_AOE_BURST_NIGHT OBJ_PALETTE_DARK
 
 /** spawned by Gimli's shield bubble when it absorbs part of a hit */
 #define FX_TYPE_SHIELD_ABSORB 9
@@ -59,6 +60,14 @@ u32 fx_tickAttachment(Actor *fx);
  */
 void fx_spawnTriggerFx(s32 x, s32 y, u8 variant);
 
+// Particle animations in descriptor group 0.
+enum FxParticleAnimation
+{
+    FX_PARTICLE_ANIMATION_SPARKLES = 2,
+    FX_PARTICLE_ANIMATION_RISING_STREAK = 3,
+    FX_PARTICLE_ANIMATION_GLOW_MOTE = 4,
+};
+
 /**
  * Transient particle-burst emitter, pooled (max 14 live). Its bulk is an un-decoded particle
  * descriptor filled by fx_allocEmitter from the descriptor tables; only .target and the handful of
@@ -83,8 +92,8 @@ typedef struct FxEmitter
     u16 field_0x28;
     u16 field_0x2a;
 
-    /** emitter kind (fx_allocEmitter's first arg) */
-    u8 kind;
+    // OBJ palette slot (ObjPalette).
+    u8 paletteNumber;
 
     u8 field_0x2d;
     u16 field_0x2e; // flag bits; the burst procs OR in 0x4082
@@ -101,10 +110,11 @@ typedef struct FxEmitter
     u8 field_0x40[4];
 } FxEmitter;
 /**
- * Allocate and preload a pooled FxEmitter for the given kind (0 when the 14-slot pool is full).
- * The two extra args index the particle descriptor tables.
+ * Allocate a particle emitter with the given OBJ palette slot, or NULL when the pool is full.
+ * Group and animation select a particle descriptor (FxParticleAnimation for group 0).
  */
-FxEmitter *fx_allocEmitter(u8 kind, u32 group, u32 variant);
+FxEmitter *fx_allocEmitter(u8 paletteNumber, u32 group, u32 animation);
+void fx_freeEmitter(FxEmitter *emitter);
 
 /** Tick every live emitter in the pool, freeing the ones that expired. */
 void fx_tickEmitters(void);
