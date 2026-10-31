@@ -12,6 +12,7 @@
 #include "actor/projectile.h"
 #include "actor/shieldBubble.h"
 #include "actor/switch.h"
+#include "actor/swordOfPower.h"
 #include "gba.h"
 #include "math.h"
 #include "mission.h"
@@ -306,6 +307,7 @@ typedef struct ActorCombatState
 union ActorKindState {
     ActorCombatState combat;
     ActorProjectileState projectile;
+    ActorSwordOfPowerState swordOfPower;
 
     ActorShieldGandalfState shieldGandalf;
     ActorShieldGimliState shieldGimli;
