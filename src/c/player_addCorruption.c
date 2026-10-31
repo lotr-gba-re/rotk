@@ -67,24 +67,40 @@ void player_addCorruption(u8 playerIndex, s8 delta)
         {
             sfx_play(SFX_CORRUPTION_TIER_3);
         }
+#ifdef BUGFIX
+        g_GameFlags.p |=
+            GAME_FLAG_CORRUPTION_TIER_1 | GAME_FLAG_CORRUPTION_TIER_2 | GAME_FLAG_CORRUPTION_TIER_3;
+#else
         // BUG: This should also activate tier 1 and 2 so you can't 'skip over' them when a big
         //      hit of corruption pushes from tier 0 to here in one hit.
         g_GameFlags.p |= GAME_FLAG_CORRUPTION_TIER_3;
+#endif
     }
     else if (corruption >= CORRUPTION_TIER_2_MIN)
     {
+#ifdef BUGFIX
+        g_GameFlags.p =
+            (g_GameFlags.p | GAME_FLAG_CORRUPTION_TIER_1 | GAME_FLAG_CORRUPTION_TIER_2) &
+            ~GAME_FLAG_CORRUPTION_TIER_3;
+#else
         // BUG: This should also activate tier 1 so you can't 'skip over' them when a big hit of
         //      corruption pushes from tier 0 to here in one hit.
         g_GameFlags.p =
             (g_GameFlags.p | GAME_FLAG_CORRUPTION_TIER_2) & ~GAME_FLAG_CORRUPTION_TIER_3;
+#endif
     }
     else if (corruption >= CORRUPTION_TIER_1_MIN)
     {
+#ifdef BUGFIX
+        g_GameFlags.p = (g_GameFlags.p | GAME_FLAG_CORRUPTION_TIER_1) &
+                        ~(GAME_FLAG_CORRUPTION_TIER_2 | GAME_FLAG_CORRUPTION_TIER_3);
+#else
         // BUG: This should also clear tier 3 so it doesn't get stuck on when a big negative hit
         //      of corruption is applied.
-        //      This scenario is unlikelly to be possible in vanilla but mentioned for completeness.
+        //      This scenario is unlikely to be possible in vanilla but mentioned for completeness.
         g_GameFlags.p =
             (g_GameFlags.p | GAME_FLAG_CORRUPTION_TIER_1) & ~GAME_FLAG_CORRUPTION_TIER_2;
+#endif
     }
     else
     {
