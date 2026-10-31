@@ -90,7 +90,13 @@ void player_awardXp(s16 initialXp)
             xp += bonus;
             extra = math_percentOf(xp, PLAYER_STAT(playerIndex, STAT_EXTRA_EXP_PERCENT));
             xp += PLAYER(playerIndex).experience + (s16)extra;
+#ifdef BUGFIX
+            while (PLAYER(playerIndex).level < PLAYER_MAX_LEVEL &&
+                   (u32)xp >= XpThresholds[PLAYER(playerIndex).level])
+#else
+            // BUG: A very large XP increase (e.g. XP underflow bug) can level past the cap
             while ((u32)xp >= XpThresholds[PLAYER(playerIndex).level])
+#endif
             {
                 xp -= XpThresholds[PLAYER(playerIndex).level];
                 PLAYER(playerIndex).level += 1;
