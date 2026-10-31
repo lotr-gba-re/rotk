@@ -208,37 +208,39 @@ u32 loot_rollBaseItem(Item *item, u8 playerIndex)
     lootType = ITEM_TYPE_INFO(*item).baseGfx[item->d.baseIndex].lootType;
     if (item->d.itemType == ITEM_TYPE_UNIQUE)
     {
-        // baseIndex selects a band (boundaries carved from the UniqueItemFlags runs), each
-        // with its own 1-in-N keep roll. A failed keep roll, or a kept item the player is not
-        // allowed to have again, falls through to the reroll at the bottom.
         if (item->d.baseIndex < UNIQUE_WEAPON_BAND_END)
         {
-            // Unique weapons: kept only while this player's uniqueWeaponsCollected bit is
-            // clear. Nothing ever clears the bit, so each unique weapon drops at most once
-            // per character, even if the first copy was discarded.
             roll = rng_rollRange(1, UNIQUE_WEAPON_KEEP_ROLL);
-            if (roll == UNIQUE_WEAPON_KEEP_ROLL && !((PLAYER(playerIndex).uniqueWeaponsCollected >>
-                                                      (lootType - LOOT_TYPE_UNIQUE_WEAPON_MIN)) &
-                                                     1))
+            if (roll == UNIQUE_WEAPON_KEEP_ROLL &&
+                // Only keep unique weapons if this character hasn't collected them before
+                !((PLAYER(playerIndex).uniqueWeaponsCollected >>
+                   (lootType - LOOT_TYPE_UNIQUE_WEAPON_MIN)) &
+                  1))
             {
                 reroll = FALSE;
             }
         }
         else if (item->d.baseIndex < UNIQUE_CARRIED_PASSIVE_BAND_END)
         {
-            // Carried passives: Orc Drum and Orc Head are kept on any successful keep roll.
-            // Every other passive is kept only when the uniquePassivesCollected bit is SET.
-            // BUG: that test is inverted relative to the weapon band, so a non-Orc passive
-            // never drops for a player who does not own it yet. Every random item source
-            // (enemy drops, chests, scripted piles, the Forge bargain) rolls through here, so
-            // those passives are unobtainable in normal play.
+            // Orc Drum and Orc Head are repeatable regardless of ownership.
             roll = rng_rollRange(1, UNIQUE_CARRIED_PASSIVE_KEEP_ROLL);
             if (roll == UNIQUE_CARRIED_PASSIVE_KEEP_ROLL &&
                 (item->d.baseIndex == UNIQUE_ID_ORC_DRUM ||
                  item->d.baseIndex == UNIQUE_ID_ORC_HEAD ||
+
+            // Only keep unique carried passives if this character hasn't collected them before
+#ifdef BUGFIX
+                 !((PLAYER(playerIndex).uniquePassivesCollected >>
+                    (lootType - LOOT_TYPE_UNIQUE_PASSIVE_MIN)) &
+                   1)))
+#else
+                 // BUG: This check is inverted, which effectively means that the unique passives
+                 // can only be obtained if a character has collected the respective item before.
+                 // This is, of course, impossible since they cannot drop in the first place.
                  ((PLAYER(playerIndex).uniquePassivesCollected >>
                    (lootType - LOOT_TYPE_UNIQUE_PASSIVE_MIN)) &
                   1)))
+#endif
             {
                 return lootType;
             }

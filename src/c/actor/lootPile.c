@@ -404,10 +404,7 @@ void actor_lootPile_trigger(Actor *drop, Actor *playerActor)
     }
     if (item.d.itemType != ITEM_TYPE_EMPTY)
     {
-        // an already-collected unique weapon refuses the pickup.
-        // BUG: the CARRIED_PASSIVE test also reads uniqueWeaponsCollected with the
-        // weapon-band bit index; passive variants probe bits 10..25, which are never
-        // set (shifts of 16+ on the u16 read as 0), so passives are never refused.
+        // An already-collected unique weapon refuses the pickup.
         if ((ITEM_BASE_METADATA(item).flags.p & ITEM_FLAG_UNIQUE_WEAPON) != 0 &&
             ((PLAYER(playerIndex).uniqueWeaponsCollected >>
               (drop->variant - LOOT_TYPE_UNIQUE_WEAPON_MIN)) &
@@ -416,9 +413,17 @@ void actor_lootPile_trigger(Actor *drop, Actor *playerActor)
             return;
         }
         if ((ITEM_BASE_METADATA(item).flags.p & ITEM_FLAG_CARRIED_PASSIVE) != 0 &&
+#ifdef BUGFIX
+            ((PLAYER(playerIndex).uniquePassivesCollected >>
+              (drop->variant - LOOT_TYPE_UNIQUE_PASSIVE_MIN)) &
+             1) != 0)
+#else
+            // BUG: The CARRIED_PASSIVE test reads from the weapon tracker
+            // instead of the passive tracker
             ((PLAYER(playerIndex).uniqueWeaponsCollected >>
               (drop->variant - LOOT_TYPE_UNIQUE_WEAPON_MIN)) &
              1) != 0)
+#endif
         {
             return;
         }
