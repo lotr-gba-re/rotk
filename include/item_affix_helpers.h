@@ -20,6 +20,53 @@ static inline void item_affix_setNameColor(u8 playerIndex, u8 gameplayColor, u8 
 
 static inline void item_affix_truncateNameWithEllipsis(char *dst, char *nameStart, u16 maxWidth)
 {
+#ifdef BUGFIX
+    if (font_getStringWidth(nameStart) > maxWidth)
+    {
+        char *end = dst;
+        u32 markerBytes = sizeof(ITEM_NAME_ELLIPSIS) - 1;
+        u32 markerWidth = font_getStringWidth(ITEM_NAME_ELLIPSIS);
+
+        while (dst > nameStart && ((u32)(end - dst) < markerBytes ||
+                                   font_getStringWidth(nameStart) + markerWidth > maxWidth))
+        {
+            do
+            {
+                dst--;
+            } while (dst > nameStart && *dst != ' ');
+            *dst = '\0';
+        }
+        if (dst > nameStart)
+        {
+            const char *marker = ITEM_NAME_ELLIPSIS;
+
+            while (*marker != '\0')
+            {
+                *dst++ = *marker++;
+            }
+            *dst = '\0';
+        }
+        else
+        {
+            u32 dots = end - nameStart;
+            u32 i;
+
+            if (dots > markerBytes - 1)
+            {
+                dots = markerBytes - 1;
+            }
+            for (i = 0; i < dots; i++)
+            {
+                nameStart[i] = '.';
+            }
+            nameStart[dots] = '\0';
+            while (dots > 0 && font_getStringWidth(nameStart) > maxWidth)
+            {
+                nameStart[--dots] = '\0';
+            }
+        }
+    }
+#else
     if (font_getStringWidth(nameStart) > maxWidth)
     {
         do
@@ -42,4 +89,5 @@ static inline void item_affix_truncateNameWithEllipsis(char *dst, char *nameStar
         *dst++ = '.';
         *dst = '.';
     }
+#endif
 }

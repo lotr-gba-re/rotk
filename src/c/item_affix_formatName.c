@@ -99,9 +99,18 @@ char *item_affix_formatName(char *dst, Item item, u16 maxWidth)
     {
         dst = text_appendString(dst, ITEM_BASE(item).nameId);
         {
+#ifndef BUGFIX
             u32 noAffix = ITEM_AFFIXES_NONE;
-            // BUG: An arrow stack's count byte also triggers this affix separator.
+#endif
+#ifdef BUGFIX
+            if ((ITEM_HAS_PREFIX(item) && item.d.itemType != ITEM_TYPE_ARROW) ||
+                ITEM_HAS_SUFFIX(item))
+#else
+            // BUG: Arrows store count in the prefix field, which means they match this condition.
+            // This causes the following error in German:
+            // "Feuerpfeile: : 20 Pfeile" (additional ":") instead of "Feuerpfeile: 20 Pfeile".
             if (item.halfwords.affixes != noAffix)
+#endif
             {
                 // French typography: space before ':'
                 if (g_SaveGlobals.d.language == LANGUAGE_FR)
@@ -123,7 +132,13 @@ char *item_affix_formatName(char *dst, Item item, u16 maxWidth)
             }
             if (ITEM_HAS_SUFFIX(item))
             {
+#ifdef BUGFIX
+                if (ITEM_HAS_PREFIX(item) && item.d.itemType != ITEM_TYPE_ARROW)
+#else
+                // BUG: Arrows store count in the prefix field, which means they match this
+                // condition.
                 if (ITEM_HAS_PREFIX(item))
+#endif
                 {
                     *dst++ = ',';
                     *dst++ = ' ';
@@ -136,7 +151,13 @@ char *item_affix_formatName(char *dst, Item item, u16 maxWidth)
             if (ITEM_HAS_SUFFIX(item))
             {
                 dst = text_appendString(dst, ITEM_SUFFIX(item).nameId);
+#ifdef BUGFIX
+                if (ITEM_HAS_PREFIX(item) && item.d.itemType != ITEM_TYPE_ARROW)
+#else
+                // BUG: Arrows store count in the prefix field, which means they match this
+                // condition.
                 if (ITEM_HAS_PREFIX(item))
+#endif
                 {
                     *dst++ = ',';
                     *dst++ = ' ';

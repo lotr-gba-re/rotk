@@ -156,6 +156,8 @@ typedef union Item {
 /** Item.halfwords.affixes value when both index bytes are ITEM_AFFIX_NONE. */
 #define ITEM_AFFIXES_NONE 0xffff
 
+#define ITEM_NAME_ELLIPSIS " ..."
+
 /** The item's type nibble; equivalent to item.d.itemType (mask form). */
 #define ITEM_TYPE(item) ((item).bytes[0] & 0xf)
 
