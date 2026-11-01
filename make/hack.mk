@@ -87,7 +87,8 @@ hack: $(if $(SKIP_ROM_CHECK),,check-base-rom) build/game_symbols.inc build/game_
 	@if [ "$(HAVE_TAB)" = "1" ]; then \
 	   arm-none-eabi-gcc -c -std=gnu11 -Wall -Wextra -mthumb -mthumb-interwork -O2 -mcpu=arm7tdmi \
 	     -ffreestanding -fno-strict-aliasing -fno-short-enums -Iinclude -Icarved/include -Ibuild/include -Ihacks -Icarved/data $(DEF) hacks/tables.c -o build/tables.o && \
-	   uv run rotkit hack tablepatch build/tables.o build/tablepatch.asm; \
+	   arm-none-eabi-ld --emit-relocs -L build -T hacks/tables.ld -o build/tables.elf build/tables.o && \
+	   uv run rotkit hack tablepatch build/tables.elf build/tablepatch.asm; \
 	 else : > build/tablepatch.asm; fi
 	armips $(EQU) -strequ HACK_OUTFILE $(HACK_OUT) hacks/hack.asm
 

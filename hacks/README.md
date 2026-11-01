@@ -42,7 +42,8 @@ The hook kinds are macros from `hook_macros.asm`, whose per-macro comments are t
 - **In-place edit** (`.org`): overwrite game instructions/bytes to change a constant or instruction.
   No handler, free space, or prologue replay.
   Example: `mod_save` redirects the SRAM wait-state setup and shrinks the EEPROM descriptor.
-- **Data-table patch** (`TABLE_ENTRY`): overwrite individual entries of a reverse-engineered table (affixes, enemy stats, ...) as typed C, writing only the ones you touch.
+- **Data-table patch** (`TABLE_ENTRY` / `TABLE_FIELD`): overwrite individual entries of a reverse-engineered table (affixes, enemy stats, ...) as typed C, writing only the ones you touch.
+  `TABLE_FIELD` writes one member of one entry, so a single byte (an enemy's `family`, say) can be retagged without rewriting the whole entry.
   Example: `demo_table_patch` rewrites `AccessoryPrefixes[77]`.
 
 All entry-hook macros come in an r3-dead variant (<= 3 register args) and an r3-live `*R3` variant (a 4th arg in r3).
@@ -111,9 +112,23 @@ TABLE_ENTRY(ItemStatRecord, AccessoryPrefixes, 77) = {
 };
 ```
 
-How it builds: `make hack` compiles `hacks/tables.c` (each entry lands in a `.tablepatch` section), `rotkit hack tablepatch` extracts each entry's bytes and emits `build/tablepatch.asm` with `.org <Table> + index*sizeof(entry)` splices that `hack.asm` includes.
+`TABLE_FIELD` patches one member of one entry, leaving the entry's other fields as base ROM:
+
+```c
+#include "enemy.h"
+#include "tablepatch.h"
+
+TABLE_FIELD(EnemyTypeInfo, EnemyTypeInfos, ENEMY_TYPE_SPIDER, family) = ENEMY_FAMILY_ANIMALS;
+```
+
+How it builds: `make hack` compiles `hacks/tables.c` (each entry lands in a `.tablepatch` section), links it with `hacks/tables.ld` to resolve game-symbol pointers, then `rotkit hack tablepatch` extracts each entry's bytes and emits `build/tablepatch.asm` with `.org <Table> + index*sizeof(entry)` splices that `hack.asm` includes.
 The table address resolves by name from `game_symbols.inc`.
-The stride is the entry's compiled size (exact, since it uses the same byte-verified struct as `carved/data`).
+Both macros emit destination metadata containing the numeric index, compiled element size, and field offset.
+Indices may be integer literals or enum constants.
+The extractor checks table bounds, field extents, and overlapping writes.
+Standalone extraction requires a linked ELF built with `hacks/tables.ld` and `--emit-relocs`, not an unlinked `.o`.
+Pointer initializers may reference existing game symbols or use null pointers.
+References to local storage or other patch values are rejected because their temporary ELF addresses are not installed in the ROM.
 `make dist` encodes only the changed bytes into the BPS.
 
 ## Writing the C Body
@@ -204,7 +219,8 @@ Ownerless contracts sit at the `hacks/` root: `mod_scenes.h` holds the scene-id 
   To run two bodies at one site, write one handler that calls each in turn.
 - **Free space**: handlers grow in `MEM_HOOK`, C in `MEM_MODCODE` (`layout.cfg`).
   Overflow fails with an armips `.error` or an ld `ASSERT`.
-- **Same table entry**: two `TABLE_ENTRY` for one `Table[index]` fail as a C redefinition of `__tp_<Table>__<index>`, or in `rotkit hack tablepatch` as a duplicate `(Table, index)`.
+- **Overlapping table patches**: duplicate declarations fail as C redefinitions.
+  `rotkit hack tablepatch` also rejects overlapping byte ranges within a table, including different index names with the same value.
 - **Same C symbol**: a duplicate non-static symbol fails at link time; the prefix rules above avoid it.
 - **Same function, different mechanisms**: one patch `hookReplace`s a function while another `.org`s inside it.
   Nothing detects this: the `.org` lands in the dead body and does nothing.

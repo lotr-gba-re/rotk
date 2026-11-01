@@ -223,7 +223,7 @@ group(
         (
             "tablepatch",
             tablepatch.run,
-            "table-patch object -> armips per-entry .org splices",
+            "linked table-patch ELF -> armips table splices",
         ),
     ],
 )
