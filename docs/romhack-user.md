@@ -131,6 +131,59 @@ The following table shows which items can drop (✅) or are filtered out and can
 | Suppress Arrows **Off** | Arrows will be dropped as normal |
 | Suppress Arrows **On**  | Arrows will **not** be dropped   |
 
+### Unique Items
+
+#### Passive Unique Items
+
+The vanilla game contains 16 passive backpack items, two of which are the well-known Orc Head and Orc Drum.
+The other 14 passive backpack items are unique items which are not obtainable in the vanilla game because of (what I assume to be) a bug.
+With this fix, these items can now drop normally.
+Their rarity values and required rolls are unchanged.
+
+I could list the items here (and you can certainly find them in the source code), but it is much more fun to discover them yourself.
+Have fun farming them!
+
+The stats for these are currently unchanged from vanilla.
+If required, I might do a balancing pass on them in the future.
+
+#### Repeat Unique Item Drops
+
+In the vanilla game, you can only loot some specific unique items once per character.
+This restriction has been removed and you can now find duplicates of all unique items.
+
+The affected uniques are:
+
+- Sting
+- Symbolblade
+- Glamdring
+- Orcrist
+- Narsil
+- Hadhafang
+- Silveraxe
+- Staff of Five Mages
+- Starfall Bow
+- Nightfell Bow
+
+Any time you would have rolled a repeat of these in the loot generator, they would have been replaced with an Orc Head, an Orc Drum, or a pile of gems.
+Considering that item duplication is trivial anyway, I don't consider this mechanic fun or interesting.
+Finding Orc Heads or Orc Drums feels dull and uninteresting.
+While finding duplicate uniques might sometimes be frustrating, at least you can see that you have rolled a unique and don't feel like you never find them anyway.
+
+Interestingly, this duplication check is also what was bugged for the passive unique items (see above).
+Instead of disabling duplicate drops, it was bugged to essentially only allow you to find the unique passives you had already found before.
+That is, of course, a catch-22 situation and permanently locked you out of finding the unique passives.
+
+In this patch, the duplication check has been removed for _all_ uniques, including the unique backpack items.
+
+#### Unique Item Descriptions
+
+Unique item descriptions are now generated from their stats instead of being hardcoded text.
+This change affects all languages.
+This fixes mismatches between the descriptions and the actual bonuses provided by some uniques.
+
+The gameplay values were not changed.
+Where the descriptions disagreed with the stats, I treated the gameplay values as the "truth".
+
 ### Fast Fade
 
 The fast fade patch speeds up scene transitions a bit so flipping between, for example, the game and inventory scene doesn't feel as slow anymore.
@@ -140,15 +193,15 @@ The fast fade patch speeds up scene transitions a bit so flipping between, for e
 This patch is mostly in here because the intro logos nearly drove me nuts during debugging.
 In this version, the game skips the intro logos and directly launches to the main menu.
 
+### Miscellaneous Fixes
+
+**TODO**
+
 ### Possible Future Features
 
 - Bugfixes, for example for:
     - Bugged skills such as "Woodsman"
-    - Backpack uniques that cannot drop because of a bugged check if they have already dropped in the past
     - Some items marked as fragile not being fragile in practice
-- Removing the "uniques can only drop once" rule
-    - Item duplication is trivial anyway, denying unique drops is not fun
-    - Alternative: Roll another not-yet-dropped unique instead of dropping an orc head/drum or gems. Then clear once the full set has dropped
 - Change the GCN link feature to a toggle for Sam and the ancient items
 
 ## Save Game Information

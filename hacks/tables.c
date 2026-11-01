@@ -4,6 +4,10 @@
 // a data-table patch, add a `#if` below (mirrors hack.asm). Compiled only when an enabled
 // patch ships a tables.c (HAVE_TABLES), so no anchor is needed.
 
+#if HACK_item_drops
+#include "patches/item_drops/tables.c"
+#endif
+
 #if HACK_demo_table_patch
 #include "patches/demo_table_patch/tables.c"
 #endif

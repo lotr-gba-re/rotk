@@ -1,5 +1,69 @@
 # ROM Hack - Changelog
 
+## Unreleased - Vanilla Game Bugfixes
+
+This release focuses on fixing bugs in the vanilla game.
+It also contains a few improvements and slight balancing changes that are closely related to the bugfixes.
+[The user documentation](./romhack-user.md) has been updated accordingly.
+You can also find the new features and fixes below.
+
+### Unique Items
+
+#### Passive Unique Items
+
+The vanilla game contains 16 passive backpack items, two of which are the well-known Orc Head and Orc Drum.
+The other 14 passive backpack items are unique items which are not obtainable in the vanilla game because of (what I assume to be) a bug.
+With this fix, these items can now drop normally.
+Their rarity values and required rolls are unchanged.
+
+I could list the items here (and you can certainly find them in the source code), but it is much more fun to discover them yourself.
+Have fun farming them!
+
+The stats for these are currently unchanged from vanilla.
+If required, I might do a balancing pass on them in the future.
+
+#### Repeat Unique Item Drops
+
+In the vanilla game, you can only loot some specific unique items once per character.
+This restriction has been removed and you can now find duplicates of all unique items.
+
+The affected uniques are:
+
+- Sting
+- Symbolblade
+- Glamdring
+- Orcrist
+- Narsil
+- Hadhafang
+- Silveraxe
+- Staff of Five Mages
+- Starfall Bow
+- Nightfell Bow
+
+Any time you would have rolled a repeat of these in the loot generator, they would have been replaced with an Orc Head, an Orc Drum, or a pile of gems.
+Considering that item duplication is trivial anyway, I don't consider this mechanic fun or interesting.
+Finding Orc Heads or Orc Drums feels dull and uninteresting.
+While finding duplicate uniques might sometimes be frustrating, at least you can see that you have rolled a unique and don't feel like you never find them anyway.
+
+Interestingly, this duplication check is also what was bugged for the passive unique items (see above).
+Instead of disabling duplicate drops, it was bugged to essentially only allow you to find the unique passives you had already found before.
+That is, of course, a catch-22 situation and permanently locked you out of finding the unique passives.
+
+In this patch, the duplication check has been removed for _all_ uniques, including the unique backpack items.
+
+#### Unique Item Descriptions
+
+Unique item descriptions are now generated from their stats instead of being hardcoded text.
+This change affects all languages.
+This fixes mismatches between the descriptions and the actual bonuses provided by some uniques.
+
+The gameplay values were not changed.
+Where the descriptions disagreed with the stats, I treated the gameplay values as the "truth".
+
+### Miscellaneous Fixes
+
+**TODO**
+
 ## 2026.09.14 - Memory Management Fixes
 
 This version should contain no user-facing changes.

@@ -1,0 +1,4 @@
+.thumb
+
+hookReplace actor_lootPile_trigger, itemDrops_trigger
+hookReplace loot_rollBaseItem, itemDrops_rollBaseItem

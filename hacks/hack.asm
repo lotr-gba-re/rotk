@@ -83,6 +83,9 @@
 .if HACK_item_descriptions
     .include "hacks/patches/item_descriptions/item_descriptions.asm"
 .endif
+.if HACK_item_drops
+    .include "hacks/patches/item_drops/item_drops.asm"
+.endif
 .if HACK_text_overrides
     .include "hacks/patches/text_overrides/text_overrides.asm"
 .endif
