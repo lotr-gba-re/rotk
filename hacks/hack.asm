@@ -107,6 +107,9 @@
 .if HACK_bugfix_level_cap
     .include "hacks/patches/bugfix/level_cap/level_cap.asm"
 .endif
+.if HACK_bugfix_corruption
+    .include "hacks/patches/bugfix/corruption/corruption.asm"
+.endif
 
 ; ---------------------------------- Data-Table Patches ----------------------------------
 ; Table patches generated from hacks/tables.c by rotkit hack tablepatch.
