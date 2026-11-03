@@ -98,11 +98,13 @@ The text of lots of skills has been changed to properly reflect the gameplay val
 The gameplay values remain unchanged from vanilla (for now).
 English should be pretty accurate now, the other languages are provided on a best-effort basis.
 
-#### Woodsman
+#### Other Skill Fixes
 
-The Woodsman skill was bugged in vanilla and granted a stat that had absolutely no effect.
-It now grants damage against animals (which has been reworked, see the combat section).
-Its bonus values are unchanged.
+- **Woodsman** (Frodo, Sam, Legolas): The Woodsman skill was bugged in vanilla and granted a stat that had absolutely no effect.
+  It now grants damage against animals (which has been reworked, see the combat section).
+  Its bonus values are unchanged.
+- **Dwarven Rage** (Gimli): Dwarven Rage was bugged and used to only give the appearance of always landing critical hits without dealing critical damage.
+  It now grants proper guaranteed crits.
 
 ### Miscellaneous Fixes
 

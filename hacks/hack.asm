@@ -95,6 +95,9 @@
 .if HACK_bugfix_animal_damage
     .include "hacks/patches/bugfix/animal_damage/animal_damage.asm"
 .endif
+.if HACK_bugfix_dwarven_rage
+    .include "hacks/patches/bugfix/dwarven_rage/dwarven_rage.asm"
+.endif
 .if HACK_bugfix_unique_weapon
     .include "hacks/patches/bugfix/unique_weapon/unique_weapon.asm"
 .endif

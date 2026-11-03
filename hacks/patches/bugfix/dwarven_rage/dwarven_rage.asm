@@ -1,0 +1,4 @@
+.thumb
+
+hookReplace combat_resolvePveAttack, dwarvenRage_resolvePveAttack
+hookReplace combat_resolvePvpAttack, dwarvenRage_resolvePvpAttack
