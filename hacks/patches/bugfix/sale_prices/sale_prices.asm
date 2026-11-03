@@ -1,0 +1,3 @@
+.thumb
+
+hookReplace scene_shop_computeGemValue, salePrices_computeGemValue

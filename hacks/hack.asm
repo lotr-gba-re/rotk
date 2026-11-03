@@ -110,6 +110,9 @@
 .if HACK_bugfix_corruption
     .include "hacks/patches/bugfix/corruption/corruption.asm"
 .endif
+.if HACK_bugfix_sale_prices
+    .include "hacks/patches/bugfix/sale_prices/sale_prices.asm"
+.endif
 
 ; ---------------------------------- Data-Table Patches ----------------------------------
 ; Table patches generated from hacks/tables.c by rotkit hack tablepatch.
