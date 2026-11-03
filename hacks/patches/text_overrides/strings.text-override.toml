@@ -31,7 +31,7 @@ es = "¿Por qué hace daño a Smeagol? (Nivel @1) - Años de tortura te han endu
 
 [TEXT_ID_SKILL_DWARF_SENSE]
 # The item-quality bonus is nonlinear rather than +10% per level.
-en = "Dwarf Sense (Level @1) - You are are more likely to find better items.  (+10/25/35/50/60% chance of finding better items)"
+en = "Dwarf Sense (Level @1) - You are more likely to find better items.  (+10/25/35/50/60% chance of finding better items)"
 fr = "Nez de Nain (Niv. @1) : vous découvrez de meilleurs objets (+ 10/25/35/50/60 % de chances de trouver de meilleurs objets)."
 de = "Zwergeninstinkt (Level @1) - Nichts entgeht deinen wachen Augen. +10/25/35/50/60% Chance, bessere Gegenstände zu finden."
 it = "Senso nanesco (livello @1) - Trovi più spesso oggetti di valore (+10/25/35/50/60% poss. di trovare oggetti migliori)."
@@ -44,6 +44,18 @@ fr = "Volonté de fer (Niv. @1) : vous vous régénérez lorsque vos blessures s
 de = "Eiserner Wille (Level @1) - Deine tiefen Wunden schließen sich. Unter 10% Gesundheit max./Level: +1/1/2/2/3 Gesundheit je 3s."
 it = "Volontà di ferro (livello @1) - Quando sei ferito gravemente, recuperi salute (Sotto 10% PF/livello: +1/1/2/2/3 PF ogni 3s)."
 es = "Voluntad de hierro (Nivel @1) - Regeneras tu salud con heridas graves. (Bajo 10% salud máx./niv.: +1/1/2/2/3 salud cada 3s)"
+
+[TEXT_ID_SKILL_FIGHTERS_RESOLVE]
+# Include the displayed 25% threshold.
+fr = "L'âme du Guerrier (Niv. @1) : la rage vous fait vous surpasser si vous êtes sévèrement blessé (+ 3 de dég./niv. à 25 % de santé ou moins)."
+
+[TEXT_ID_SKILL_WRAITHSLAYER]
+# Damage totals alternate between +4 and +3 increments.
+en = "Wraithslayer (Level @1) - Even Sauron's mightiest minions fear your blade. (+4/7/11/14/18 damage to Nazgul)"
+fr = "Pourfendeur (Niv. @1) : les plus puissants serviteurs de Sauron craignent votre lame (+4/7/11/14/18 de dég. aux Nazgûl)."
+de = "Nazgulfäller (Level @1) - Selbst Saurons mächtigste Diener fürchten deine Klinge. +4/7/11/14/18 Schaden gegen Nazgul."
+it = "Uccisore di spettri (livello @1) - Anche i più potenti servi di Sauron ti temono (+4/7/11/14/18 danno ai Nazgûl)."
+es = "Mataespectros (Nivel @1) - Incluso los siervos más poderosos de Sauron temen tu espada. (+4/7/11/14/18 daño a Nazgûl)"
 
 [TEXT_ID_SKILL_WISDOM_OF_THE_AGES]
 # French understates spell damage as +1/level instead of +2/level.

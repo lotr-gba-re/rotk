@@ -77,6 +77,14 @@ The following issues have been fixed:
 - Gimli can no longer equip King Aldazar's Longsword.
   This was allowed in error and Gimli couldn't attack with it anyway.
 
+### Skills
+
+#### Skill Description Fixes
+
+The text of lots of skills has been changed to properly reflect the gameplay values that are applied.
+The gameplay values remain unchanged from vanilla (for now).
+English should be pretty accurate now, the other languages are provided on a best-effort basis.
+
 ### Miscellaneous Fixes
 
 **TODO**
