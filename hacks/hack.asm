@@ -16,6 +16,9 @@
 ; Asm bodies, mostly used for hookTrampoline. These are all put into MEM_HOOK.
 .org MEM_HOOK
 .thumb
+.if HACK_bugfix_unique_weapon
+    .include "hacks/patches/bugfix/unique_weapon/uniqueWeapon_swordOfPowerWeaponCheck.asm"
+.endif
 .if HACK_menu_text
     .include "hacks/patches/menu_text/menu_text.asm"
 .endif
@@ -88,6 +91,9 @@
 .endif
 .if HACK_text_overrides
     .include "hacks/patches/text_overrides/text_overrides.asm"
+.endif
+.if HACK_bugfix_unique_weapon
+    .include "hacks/patches/bugfix/unique_weapon/unique_weapon.asm"
 .endif
 
 ; ---------------------------------- Data-Table Patches ----------------------------------

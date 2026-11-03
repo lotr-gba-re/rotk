@@ -25,7 +25,10 @@ Tooling (`armips`, `flips`): see [docs/setup.md](../docs/setup.md).
 
 `HACKS` is a space-separated, de-duplicated list.
 `@cfg` expands to `patches.cfg` (the default), so `@cfg foo` adds to the cfg selection.
+Bugfix patches live under `patches/bugfix/<name>/` and are selected individually as `bugfix/<name>`.
+The `bugfix` directory itself is not selectable.
 No codegen: the Makefile passes the selection as armips `-equ HACK_<name> 0/1` and gcc `-DHACK_<name>=0/1`, and `hack.asm` wraps each patch in `.if`.
+Slashes become underscores in these flags, for example `bugfix/unique_weapon` uses `HACK_bugfix_unique_weapon`.
 Addresses come from the memmap and symbol stores, so patches hold no hardcoded hex.
 
 ## Patch Kinds

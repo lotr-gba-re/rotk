@@ -17,7 +17,7 @@ struct Actor *actor_swordOfPower_create(struct Actor *actor)
 #else
     u32 itemType = PLAYER(playerIndex).inventory.slots.mainhand.d.itemType;
 #endif
-    s32 level = (s8)PLAYER(playerIndex).activeSkillLevels[0];
+    s32 level = (s8)PLAYER(playerIndex).activeSkillLevels[ACTIVE_SKILL_GANDALF_SWORD_OF_POWER];
     Actor *buff;
     Actor *visual;
     s32 damage;
@@ -29,7 +29,9 @@ struct Actor *actor_swordOfPower_create(struct Actor *actor)
 #else
     if (itemType < 2)
 #endif
+    {
         buff = fx_spawnOnActor(actor, 15, 8, 1);
+    }
     else
     {
         buff = NULL;
@@ -52,10 +54,13 @@ struct Actor *actor_swordOfPower_create(struct Actor *actor)
     buff->triggerCallbacks[0] = NULL;
     buff->parentActor = actor;
     actor->as.combat.actionStateFlags |= 1;
-    damage = skill_active_getLeveledValue(playerIndex, 0, 0, level);
+    damage =
+        skill_active_getLeveledValue(playerIndex, ACTIVE_SKILL_GANDALF_SWORD_OF_POWER, 0, level);
     damage += PLAYER_STAT(playerIndex, STAT_RANGED_DAMAGE);
     damage += PLAYER_STAT(playerIndex, STAT_WISDOM);
-    duration = skill_active_getLeveledValue(playerIndex, 0, 1, level) + 30;
+    duration =
+        skill_active_getLeveledValue(playerIndex, ACTIVE_SKILL_GANDALF_SWORD_OF_POWER, 1, level) +
+        30;
     buff->as.swordOfPower.damageBonus = damage;
     buff->as.swordOfPower.duration = duration;
     sfx_play(0x56);
@@ -101,7 +106,9 @@ void actor_swordOfPower_tick(struct Actor *actor)
 #else
         if (itemType < 2)
 #endif
+        {
             visual = fx_spawnOnActor(parent, 17, 5, 1);
+        }
         else
         {
             visual = NULL;

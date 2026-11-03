@@ -184,6 +184,23 @@ This fixes mismatches between the descriptions and the actual bonuses provided b
 The gameplay values were not changed.
 Where the descriptions disagreed with the stats, I treated the gameplay values as the "truth".
 
+#### Unique Weapon Fixes
+
+Several active and passive skills incorrectly checked for weapon types, which essentially caused unique swords not to count as swords, unique bows not to count as bows, ...
+You get the idea.
+Vanilla arrow colors and particle effects for unique bows have also been restored.
+
+The following issues have been fixed:
+
+- Passive damage bonuses to weapon types (swords, axes, bows, ...) now also apply to unique weapons of the corresponding type in either hand.
+- Gandalf can now use Lightstrike with unique staves.
+- Gandalf can now use Sword of Power with unique swords.
+- Legolas can now use his overdraw (hold B) with unique bows.
+- Unique bows now display their intrinsic arrow colors and particle effects when firing without equipped arrows.
+  Equipped arrows retain their existing visual priority.
+- Gimli can no longer equip King Aldazar's Longsword.
+  This was allowed in error and Gimli couldn't attack with it anyway.
+
 ### Fast Fade
 
 The fast fade patch speeds up scene transitions a bit so flipping between, for example, the game and inventory scene doesn't feel as slow anymore.
