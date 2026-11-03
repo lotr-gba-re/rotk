@@ -1,0 +1,4 @@
+.thumb
+
+hookReplace item_equipFromBackpack, heroStats_equipFromBackpack
+hookReplace skill_passive_applyAllLevels, heroStats_applyAllLevels

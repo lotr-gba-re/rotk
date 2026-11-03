@@ -101,6 +101,9 @@
 .if HACK_bugfix_unique_weapon
     .include "hacks/patches/bugfix/unique_weapon/unique_weapon.asm"
 .endif
+.if HACK_bugfix_hero_stats
+    .include "hacks/patches/bugfix/hero_stats/hero_stats.asm"
+.endif
 
 ; ---------------------------------- Data-Table Patches ----------------------------------
 ; Table patches generated from hacks/tables.c by rotkit hack tablepatch.
