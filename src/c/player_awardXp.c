@@ -11,7 +11,7 @@
  * Award initialXp split evenly among the active players: applies the difficulty and
  * STAT_EXTRA_EXP_PERCENT bonuses, doubles a share flagged by PLAYER_COMBAT_FLAG_XP_DOUBLE
  * (consuming the flag), advances the kill counter with its per-500-kill reward and 2000-kill Moria
- * unlock, and processes level-ups (cap 50).
+ * unlock, and processes level-ups (displayed cap 51).
  *
  * @romaddress 0x08010538
  */

@@ -110,6 +110,12 @@ English should be pretty accurate now, the other languages are provided on a bes
 
 - The weapon swap damage glitch where equipping shields and two-handed weapons repeatedly could keep increasing your damage was fixed.
 - Leveling the first active skill for each hero no longer erroneously also grants one level of the "Fearless" skill (+1 melee/ranged armor, +6% fear resistance / level).
+- It is no longer possible to level past the intended level cap of level 51 (even with the "Ethereal" EXP glitch).
+
+### Intentionally Unfixed Bugs
+
+- The EXP gain underflow bug caused by "Ethereal" items is intentionally unfixed as it seems to be popular in the community for quickly reaching the level cap.
+  It is also hard to trigger accidentally, so leaving it in should be fine.
 
 ## 2026.09.14 - Memory Management Fixes
 

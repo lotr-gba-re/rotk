@@ -8,6 +8,7 @@
 #include "types.h"
 #include "vector2.h"
 
+/** Maximum zero-based level value, displayed as level 51. */
 #define PLAYER_MAX_LEVEL 50
 #define OVERDRAW_CHARGE_FRAMES 15
 
@@ -397,7 +398,7 @@ typedef struct Player
      */
     u8 corruption;
 
-    /** item level requirements pass when level+1 >= required */
+    /** Zero-based hero level. Display and item requirements use level + 1. */
     u8 level;
 
     /** unspent attribute points */
