@@ -82,11 +82,15 @@ def run(
     ] = None,
     source: Annotated[
         Path | None,
-        typer.Option(exists=True, file_okay=False, help="use only this override directory"),
+        typer.Option(
+            exists=True, file_okay=False, help="use only this override directory"
+        ),
     ] = None,
     patches: Annotated[
         str | None,
-        typer.Option(help="patch selection, e.g. '@cfg balance' (default: HACKS or @cfg)"),
+        typer.Option(
+            help="patch selection, e.g. '@cfg balance' (default: HACKS or @cfg)"
+        ),
     ] = None,
 ) -> None:
     """Emit a unified diff of original ROM strings versus TOML overrides."""

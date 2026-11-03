@@ -129,8 +129,12 @@ def test_invalid_utf8(tmp_path: Path) -> None:
 
 
 def test_duplicate_across_files(tmp_path: Path) -> None:
-    first = write_config(tmp_path, '[TEXT_ID_FRODO]\nde = "one"', "a.text-override.toml")
-    second = write_config(tmp_path, '[TEXT_ID_FRODO]\nde = "two"', "b.text-override.toml")
+    first = write_config(
+        tmp_path, '[TEXT_ID_FRODO]\nde = "one"', "a.text-override.toml"
+    )
+    second = write_config(
+        tmp_path, '[TEXT_ID_FRODO]\nde = "two"', "b.text-override.toml"
+    )
     with pytest.raises(ValueError, match="duplicate override") as error:
         load_overrides([second, first])
     assert str(first) in str(error.value)
@@ -139,8 +143,12 @@ def test_duplicate_across_files(tmp_path: Path) -> None:
 
 
 def test_disjoint_languages_across_files(tmp_path: Path) -> None:
-    first = write_config(tmp_path, '[TEXT_ID_FRODO]\nde = "eins"', "a.text-override.toml")
-    second = write_config(tmp_path, '[TEXT_ID_FRODO]\nen = "one"', "b.text-override.toml")
+    first = write_config(
+        tmp_path, '[TEXT_ID_FRODO]\nde = "eins"', "a.text-override.toml"
+    )
+    second = write_config(
+        tmp_path, '[TEXT_ID_FRODO]\nen = "one"', "b.text-override.toml"
+    )
     assert load_overrides([first, second]) == {
         ("TEXT_ID_FRODO", "de"): b"eins",
         ("TEXT_ID_FRODO", "en"): b"one",
