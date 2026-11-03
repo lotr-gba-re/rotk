@@ -77,6 +77,19 @@ The following issues have been fixed:
 - Gimli can no longer equip King Aldazar's Longsword.
   This was allowed in error and Gimli couldn't attack with it anyway.
 
+### Combat
+
+#### Damage to Animals
+
+The "damage to animals" stat now applies to everything you would reasonably consider an animal, including:
+
+- Spiders (including Shelob)
+- Fly swarms
+- Mumakil
+- Wargs
+- Crebain
+- Bats
+
 ### Skills
 
 #### Skill Description Fixes
@@ -84,6 +97,12 @@ The following issues have been fixed:
 The text of lots of skills has been changed to properly reflect the gameplay values that are applied.
 The gameplay values remain unchanged from vanilla (for now).
 English should be pretty accurate now, the other languages are provided on a best-effort basis.
+
+#### Woodsman
+
+The Woodsman skill was bugged in vanilla and granted a stat that had absolutely no effect.
+It now grants damage against animals (which has been reworked, see the combat section).
+Its bonus values are unchanged.
 
 ### Miscellaneous Fixes
 

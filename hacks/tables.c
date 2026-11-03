@@ -8,6 +8,10 @@
 #include "patches/item_drops/tables.c"
 #endif
 
+#if HACK_bugfix_animal_damage
+#include "patches/bugfix/animal_damage/tables.c"
+#endif
+
 #if HACK_bugfix_unique_weapon
 #include "patches/bugfix/unique_weapon/tables.c"
 #endif

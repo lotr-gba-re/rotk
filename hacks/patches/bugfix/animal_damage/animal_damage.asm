@@ -1,0 +1,3 @@
+.thumb
+
+hookReplace combat_getEnemyFamilyDamageBonus, animalDamage_getEnemyFamilyDamageBonus

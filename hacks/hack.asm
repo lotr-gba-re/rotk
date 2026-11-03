@@ -92,6 +92,9 @@
 .if HACK_text_overrides
     .include "hacks/patches/text_overrides/text_overrides.asm"
 .endif
+.if HACK_bugfix_animal_damage
+    .include "hacks/patches/bugfix/animal_damage/animal_damage.asm"
+.endif
 .if HACK_bugfix_unique_weapon
     .include "hacks/patches/bugfix/unique_weapon/unique_weapon.asm"
 .endif

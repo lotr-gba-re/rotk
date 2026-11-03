@@ -591,6 +591,9 @@ void combat_killEnemyOutright(Actor *victim)
  */
 u16 combat_getEnemyFamilyDamageBonus(s32 playerIndex, u8 enemyType)
 {
+    // BUG: ENEMY_FAMILY_ANIMALS is unused by the original EnemyTypeInfos table,
+    // so STAT_DAMAGE_TO_ANIMALS doesn't do anything.
+    // Spiders, Shelob, fly swarms, and mumakil use WARGS. Bats use CREBAIN.
     switch (EnemyTypeInfos[enemyType].family)
     {
     case ENEMY_FAMILY_ANIMALS:
