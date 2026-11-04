@@ -95,16 +95,17 @@ The "damage to animals" stat now applies to everything you would reasonably cons
 #### Skill Description Fixes
 
 The text of lots of skills has been changed to properly reflect the gameplay values that are applied.
-The gameplay values remain unchanged from vanilla (for now).
 English should be pretty accurate now, the other languages are provided on a best-effort basis.
 
-#### Other Skill Fixes
+#### Skill Changes
 
 - **Woodsman** (Frodo, Sam, Legolas): The Woodsman skill was bugged in vanilla and granted a stat that had absolutely no effect.
   It now grants damage against animals (which has been reworked, see the combat section).
   Its bonus values are unchanged.
 - **Dwarven Rage** (Gimli): Dwarven Rage was bugged and used to only give the appearance of always landing critical hits without dealing critical damage.
   It now grants proper guaranteed crits.
+- **Spirit of Middle-earth** (Sam, Gandalf): Now grants +1/2/3/4/5 Spirit per regeneration tick.
+  This replaces the vanilla +20/40/60/80/100% bonus, which was broken and granted 0 spirit regen on levels 1-4 and 1 flat spirit regen on level 5.
 
 ### Miscellaneous Fixes
 
