@@ -267,6 +267,13 @@ In this version, the game skips the intro logos and directly launches to the mai
     - +x% Spirit Region (`STAT_SPIRIT_REGEN_PERCENT`) only works once it reaches 100%/200%/300%/...
       Intermediate values round down.
     - Look further into how negative armor behaves and fix any underflow issues.
+    - Fix the armor loot tiers for Corsair Flagship region
+    - Fix Galadriel's Cloak (Frodo) only giving +0.5s duration at level 5
+    - Fix skills triggering at 1% lower or higher rate than intended
+        - Defender's Fury (Eowyn)
+        - The Precious (Frodo)
+        - Rage of the North (Aragorn)
+        - Others?
 - Display capped values and original values in stat screen
 - Change the GCN link feature to a toggle for Sam and the ancient items
 
