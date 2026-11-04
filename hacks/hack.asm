@@ -116,6 +116,9 @@
 .if HACK_bugfix_memory_safety
     .include "hacks/patches/bugfix/memory_safety/memory_safety.asm"
 .endif
+.if HACK_bugfix_fragile
+    .include "hacks/patches/bugfix/fragile/fragile.asm"
+.endif
 
 ; ---------------------------------- Data-Table Patches ----------------------------------
 ; Table patches generated from hacks/tables.c by rotkit hack tablepatch.

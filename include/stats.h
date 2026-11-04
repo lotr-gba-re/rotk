@@ -57,8 +57,7 @@ enum StatIndex
     STAT_KNOCKBACK = 48,
     STAT_IMMOBILIZE = 49,
     STAT_ARMOR_PIERCE = 50,
-    STAT_FRAGILE = 51, // BUG: Only works in prefixes and only if the item has this in stat1
-                       // position! See combat_fragileOnKill
+    STAT_FRAGILE = 51, // BUG: Breakage selection only recognizes prefix stat1.
     STAT_WISDOM = 52,
     STAT_SUNBURST = 53,
     STAT_NIGHTBURST = 54,

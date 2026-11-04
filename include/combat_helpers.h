@@ -58,15 +58,17 @@ static inline u8 combat_fragileOnKillPickSlot(s32 playerIndex, Item mainHand, It
     {
         slot = INVENTORY_SLOT_MAINHAND;
     }
+    else if ((PLAYER(playerIndex).combatFlags.p & PLAYER_COMBAT_FLAG_OFFHAND_WEAPON) &&
+             COMBAT_ITEM_IS_FRAGILE(offhand))
+    {
+        slot = INVENTORY_SLOT_OFFHAND;
+    }
     else
     {
-        s32 hasOffhand = PLAYER(playerIndex).combatFlags.p & PLAYER_COMBAT_FLAG_OFFHAND_WEAPON;
-
+        // White Knives uses this backpack knife without moving it into a hand.
+        // Its temporarily applied stats can trigger Fragile.
+        // BUG: Unrecognized fragile weapons also destroy unrelated items in this slot.
         slot = INVENTORY_SLOT_BACKPACK_0;
-        if (hasOffhand && COMBAT_ITEM_IS_FRAGILE(offhand))
-        {
-            slot = INVENTORY_SLOT_OFFHAND;
-        }
     }
     return slot;
 }

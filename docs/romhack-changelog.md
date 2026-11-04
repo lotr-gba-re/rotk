@@ -114,6 +114,9 @@ English should be pretty accurate now, the other languages are provided on a bes
 - Corruption effects now update correctly when a large gain or reduction crosses multiple thresholds at once.
 - "Cheap" and "Valuable" modifiers now apply consistently to item sale prices and cancel each other out properly when both are present.
 - Fixed memory safety bugs that could theoretically corrupt data or access invalid memory (but probably never did in the retail ROM).
+- "Fragile" modifier now works for all fragile items (including the "Obsidian" prefix).
+  This means that these items can now break.
+  The bug where they could instead break the item in your top-left backpack slot was fixed.
 
 ### Intentionally Unfixed Bugs
 
