@@ -116,6 +116,9 @@
 .if HACK_bugfix_memory_safety
     .include "hacks/patches/bugfix/memory_safety/memory_safety.asm"
 .endif
+.if HACK_bugfix_text_formatting
+    .include "hacks/patches/bugfix/text_formatting/text_formatting.asm"
+.endif
 .if HACK_bugfix_fragile
     .include "hacks/patches/bugfix/fragile/fragile.asm"
 .endif

@@ -1,0 +1,5 @@
+.thumb
+
+hookReplaceR3 font_drawLine, textFormatting_drawLine
+hookReplaceR3 font_rasterizeString, textFormatting_rasterizeString
+hookReplace item_affix_formatName, textFormatting_formatName

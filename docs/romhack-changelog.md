@@ -117,6 +117,10 @@ English should be pretty accurate now, the other languages are provided on a bes
 - "Fragile" modifier now works for all fragile items (including the "Obsidian" prefix).
   This means that these items can now break.
   The bug where they could instead break the item in your top-left backpack slot was fixed.
+- Fixed some minor text rendering bugs involving long lines and empty template arguments.
+    - Long or truncated lines no longer overrun buffers
+    - Item name truncation now works properly for ellipsis
+- The text for stacks of arrows in non-English languages now doesn't erroneously use multiple field separators (e.g. `:` in German)
 
 ### Intentionally Unfixed Bugs
 
