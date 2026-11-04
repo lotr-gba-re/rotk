@@ -20,6 +20,10 @@
 #include "patches/bugfix/unique_weapon/tables.c"
 #endif
 
+#if HACK_bugfix_loot_tables
+#include "patches/bugfix/loot_tables/tables.c"
+#endif
+
 #if HACK_demo_table_patch
 #include "patches/demo_table_patch/tables.c"
 #endif

@@ -249,6 +249,8 @@ In this version, the game skips the intro logos and directly launches to the mai
 - It is no longer possible to level past the intended level cap of level 51 (even with the "Ethereal" EXP glitch).
 - Corruption effects now update correctly when a large gain or reduction crosses multiple thresholds at once.
 - "Cheap" and "Valuable" modifiers now apply consistently to item sale prices and cancel each other out properly when both are present.
+- Fixed the bugged armor and shield prefix drop range for the Corsair Flagship region.
+  It now uses the same range as Anduin River and the Docks
 - Fixed memory safety bugs that could theoretically corrupt data or access invalid memory (but probably never did in the retail ROM).
 - "Fragile" modifier now works for all fragile items (including the "Obsidian" prefix).
   This means that these items can now break.
@@ -268,7 +270,6 @@ In this version, the game skips the intro logos and directly launches to the mai
 - Revisit the level 51 level cap (after the bugfix) and maybe allow level 52 (after confirming that you can then get max skills and max stats)
 - More bugfixes
     - Look further into how negative armor behaves and fix any underflow issues.
-    - Fix the armor loot tiers for Corsair Flagship region
     - Fix skills triggering at 1% lower or higher rate than intended
         - Defender's Fury (Eowyn)
         - The Precious (Frodo)

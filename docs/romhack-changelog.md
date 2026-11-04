@@ -116,6 +116,8 @@ English should be pretty accurate now, the other languages are provided on a bes
 - It is no longer possible to level past the intended level cap of level 51 (even with the "Ethereal" EXP glitch).
 - Corruption effects now update correctly when a large gain or reduction crosses multiple thresholds at once.
 - "Cheap" and "Valuable" modifiers now apply consistently to item sale prices and cancel each other out properly when both are present.
+- Fixed the bugged armor and shield prefix drop range for the Corsair Flagship region.
+  It now uses the same range as Anduin River and the Docks
 - Fixed memory safety bugs that could theoretically corrupt data or access invalid memory (but probably never did in the retail ROM).
 - "Fragile" modifier now works for all fragile items (including the "Obsidian" prefix).
   This means that these items can now break.
