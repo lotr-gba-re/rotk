@@ -114,12 +114,19 @@ enum ActorFlag
     // in a collision pair have it
     ACTOR_FLAG_RADIUS_PROXIMITY = 1 << 15,
 
+    ACTOR_FLAG_16 = 1 << 16,
+
     // never initiate collision tests: sorted to the queue tail, always the tested party;
     // always set with ACTOR_FLAG_COLLISION_CHECK
     ACTOR_FLAG_COLLISION_PASSIVE = 1 << 17,
 
     ACTOR_FLAG_18 = 1 << 18,
+
+    // Probably used for render priority
     ACTOR_FLAG_19 = 1 << 19,
+
+    // Probably used for render priority
+    ACTOR_FLAG_20 = 1 << 20,
 
     // skip the camera cull and render via the fixed-order commit queue
     ACTOR_FLAG_ALWAYS_VISIBLE = 1 << 21,
@@ -186,8 +193,8 @@ typedef union ActorFlags {
         u32 field_bit_16 : 1;          // 1 << 16
         u32 collisionPassive : 1;      // 1 << 17: tested, never tests (with collisionCheck)
         u32 field_bit_18 : 1;          // 1 << 18
-        u32 field_bit_19 : 1;          // 1 << 19
-        u32 field_bit_20 : 1;          // 1 << 20
+        u32 field_bit_19 : 1;          // 1 << 19: probably used for render priority
+        u32 field_bit_20 : 1;          // 1 << 20: probably used for render priority
         u32 alwaysVisible : 1;         // 1 << 21: skip cull, fixed-order render
         u32 animationEnd : 1;          // 1 << 22: animation script ended
         u32 field_bit_23 : 1;          // 1 << 23
