@@ -230,6 +230,8 @@ English should be pretty accurate now, the other languages are provided on a bes
   It now grants proper guaranteed crits.
 - **Spirit of Middle-earth** (Sam, Gandalf): Now grants +1/2/3/4/5 Spirit per regeneration tick.
   This replaces the vanilla +20/40/60/80/100% bonus, which was broken and granted 0 spirit regen on levels 1-4 and 1 flat spirit regen on level 5.
+- **Galadriel's Cloak** (Frodo, Sam): Duration now matches the +2 seconds per level from the description.
+  In the original ROM, the 5th level gives +3 seconds for Frodo and + 0.5 seconds for Sam.
 
 ### Fast Fade
 
@@ -267,7 +269,6 @@ In this version, the game skips the intro logos and directly launches to the mai
 - More bugfixes
     - Look further into how negative armor behaves and fix any underflow issues.
     - Fix the armor loot tiers for Corsair Flagship region
-    - Fix Galadriel's Cloak (Frodo) only giving +0.5s duration at level 5
     - Fix skills triggering at 1% lower or higher rate than intended
         - Defender's Fury (Eowyn)
         - The Precious (Frodo)

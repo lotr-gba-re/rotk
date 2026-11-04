@@ -15,3 +15,21 @@ TABLE_ENTRY(PassiveSkill, PassiveSkills, PASSIVE_SKILL_SPIRIT_OF_MIDDLE_EARTH) =
     .initialRequiredLevel = 6,
     .maxLevel = 5,
 };
+
+TABLE_FIELD(ActiveSkill, ActiveSkillsFrodo, ACTIVE_SKILL_FRODO_GALADRIELS_CLOAK, values) = {
+    // Align duration with the description's +2 seconds per level.
+    // Duration values are in frames and the game runs at 30fps.
+    {.base = 60, .perLevel = {60, 60, 60, 60, 60}},
+
+    // Unused and unchanged from the original
+    {.base = 0, .perLevel = {0, 0, 0, 0, 0}},
+};
+
+TABLE_FIELD(ActiveSkill, ActiveSkillsSam, ACTIVE_SKILL_SAM_GALADRIELS_CLOAK, values) = {
+    // Align duration with the description's +2 seconds per level.
+    // Duration values are in frames and the game runs at 30fps.
+    {.base = 60, .perLevel = {60, 60, 60, 60, 60}},
+
+    // Unused and unchanged from the original
+    {.base = 0, .perLevel = {0, 0, 0, 0, 0}},
+};
