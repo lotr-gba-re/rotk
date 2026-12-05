@@ -175,11 +175,11 @@ That is, of course, a catch-22 situation and permanently locked you out of findi
 
 In this patch, the duplication check has been removed for _all_ uniques, including the unique backpack items.
 
-#### Unique Item Descriptions
+#### Unique Item and Rune Descriptions
 
-Unique item descriptions are now generated from their stats instead of being hardcoded text.
+Unique item and rune descriptions are now generated from their stats instead of being hardcoded text.
 This change affects all languages.
-This fixes mismatches between the descriptions and the actual bonuses provided by some uniques.
+This fixes mismatches between the descriptions and the actual bonuses provided by some uniques and runes.
 
 The gameplay values were not changed.
 Where the descriptions disagreed with the stats, I treated the gameplay values as the "truth".
