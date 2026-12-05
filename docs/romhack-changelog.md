@@ -1,6 +1,6 @@
 # ROM Hack - Changelog
 
-## Unreleased - Vanilla Game Bugfixes
+## 2026.12.05 - Vanilla Game Bugfixes
 
 This release focuses on fixing bugs in the vanilla game.
 It also contains a few improvements and slight balancing changes that are closely related to the bugfixes.
