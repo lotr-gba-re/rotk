@@ -1,5 +1,6 @@
 #pragma once
 
+#include "hud.h"
 #include "player.h"
 #include "skill.h"
 #include "variables.h"
@@ -13,9 +14,9 @@ static inline void skill_passive_subtractStat(u8 playerIndex, u8 statIndex, s32 
 
 static inline void skill_revealSkillPanel(u8 playerIndex)
 {
-    g_PlayerHuds[playerIndex].skillPanelTimer = 0;
-    g_PlayerHuds[playerIndex].skillPanelFrame = 0;
-    g_PlayerHuds[playerIndex].skillPanelState = PLAYERHUD_SKILL_PANEL_REVEALING;
+    PLAYER_HUD(playerIndex).skillPanelTimer = 0;
+    PLAYER_HUD(playerIndex).skillPanelFrame = 0;
+    PLAYER_HUD(playerIndex).skillPanelState = HUD_SKILL_PANEL_REVEALING;
 }
 
 // HACK: The inline boundary keeps count-up loops from becoming down-counters.

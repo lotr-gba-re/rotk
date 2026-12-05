@@ -1,6 +1,7 @@
 #pragma once
 
 #include "font.h"
+#include "hud.h"
 #include "item.h"
 #include "player.h"
 #include "scene.h"
@@ -10,11 +11,11 @@ static inline void item_affix_setNameColor(u8 playerIndex, u8 gameplayColor, u8 
 {
     if (g_SceneCurrent.id == SCENE_ID_GAMEPLAY)
     {
-        g_PlayerHuds[playerIndex].textColor = gameplayColor;
+        PLAYER_HUD(playerIndex).textColor = gameplayColor;
     }
     else
     {
-        g_PlayerHuds[playerIndex].textColor = menuColor;
+        PLAYER_HUD(playerIndex).textColor = menuColor;
     }
 }
 

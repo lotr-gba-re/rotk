@@ -1,4 +1,5 @@
 #include "font.h"
+#include "hud.h"
 #include "item.h"
 #include "memory.h"
 #include "player.h"
@@ -22,7 +23,7 @@ char *item_drawInfo(char *buffer, u32 playerIndex, Item item, const u16 *x, u16 
     u8 minLevel;
 
     line = item_affix_formatName(buffer, item, 220);
-    font_setStyle(FONT_STYLE_8PX_A, g_PlayerHuds[playerIndex].textColor, 0);
+    font_setStyle(FONT_STYLE_8PX_A, PLAYER_HUD(playerIndex).textColor, 0);
     *tileIndex = font_drawLinesInBox(*tileIndex, *x, *y, 118, 16, &line, 0);
 
     memory_memset(buffer, 0, 200);

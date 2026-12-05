@@ -1,5 +1,6 @@
 #include "font.h"
 #include "game.h"
+#include "hud.h"
 #include "item.h"
 #include "item_affix_helpers.h"
 #include "player.h"
@@ -86,11 +87,11 @@ char *textFormatting_formatName(char *dst, Item item, u16 maxWidth)
         // HACK: Identical branches keep the color constant next to its store.
         if (g_SceneCurrent.id == SCENE_ID_GAMEPLAY)
         {
-            g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_RED;
+            PLAYER_HUD(playerIndex).textColor = HUD_TEXT_COLOR_GAMEPLAY_RED;
         }
         else
         {
-            g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_MENU_RED;
+            PLAYER_HUD(playerIndex).textColor = HUD_TEXT_COLOR_MENU_RED;
         }
         if (item.d.itemType == ITEM_TYPE_UNIQUE &&
             item.d.baseIndex < UNIQUE_CARRIED_PASSIVE_BAND_END)

@@ -1,5 +1,6 @@
 #include "game.h"
 #include "gba.h"
+#include "hud.h"
 #include "math.h"
 #include "player.h"
 #include "save.h"
@@ -46,10 +47,9 @@ void levelCap_awardXp(s16 initialXp)
                 {
                     player->statusFlags.p |= PLAYER_STATUS_FLAG_UNSPENT_POINTS;
                 }
-                if (g_PlayerHuds[playerIndex].skillPanelState == PLAYERHUD_SKILL_PANEL_IDLE)
+                if (PLAYER_HUD(playerIndex).skillPanelState == HUD_SKILL_PANEL_IDLE)
                 {
-                    g_PlayerHuds[playerIndex].skillPanelState =
-                        PLAYERHUD_SKILL_PANEL_DRAW_UNSPENT_POINTS;
+                    PLAYER_HUD(playerIndex).skillPanelState = HUD_SKILL_PANEL_DRAW_UNSPENT_POINTS;
                 }
             }
             if (PLAYER(playerIndex).killCount > 1999 &&
@@ -110,15 +110,14 @@ void levelCap_awardXp(s16 initialXp)
                 {
                     PLAYER(playerIndex).statusFlags.p |= PLAYER_STATUS_FLAG_UNSPENT_POINTS;
                 }
-                if (g_PlayerHuds[playerIndex].skillPanelState == PLAYERHUD_SKILL_PANEL_IDLE)
+                if (PLAYER_HUD(playerIndex).skillPanelState == HUD_SKILL_PANEL_IDLE)
                 {
-                    g_PlayerHuds[playerIndex].skillPanelState =
-                        PLAYERHUD_SKILL_PANEL_DRAW_UNSPENT_POINTS;
+                    PLAYER_HUD(playerIndex).skillPanelState = HUD_SKILL_PANEL_DRAW_UNSPENT_POINTS;
                 }
                 sfx_play(SFX_LEVEL_UP);
             }
             PLAYER(playerIndex).experience = xp;
-            g_PlayerHuds[playerIndex].flags.p |= PLAYERHUD_FLAG_XP_DIRTY;
+            PLAYER_HUD(playerIndex).flags.p |= HUD_FLAG_XP_DIRTY;
         }
     }
 }

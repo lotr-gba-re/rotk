@@ -5,6 +5,7 @@
 #include "combat.h"
 #include "font.h"
 #include "gba_io.h"
+#include "hud.h"
 #include "input.h"
 #include "item.h"
 #include "loot.h"
@@ -223,7 +224,7 @@ void actor_lootPile_tick(Actor *drop)
     for (playerIndex = 0; playerIndex < g_PlayerGlobals.activePlayerCount; playerIndex++)
     {
         Actor *playerActor = PLAYER(playerIndex).ownerActor;
-        if ((g_PlayerHuds[playerIndex].flags.p & PLAYERHUD_FLAG_0) == 0)
+        if ((PLAYER_HUD(playerIndex).flags.p & HUD_FLAG_LOOT_TEXT) == 0)
         {
             if (actor_distance(drop, playerActor) < LOOT_PICKUP_DISTANCE)
             {
@@ -235,32 +236,32 @@ void actor_lootPile_tick(Actor *drop)
                         {
                             actor_lootPile_setHudText(drop->variant + TEXT_ID_LOOT_NAME_BASE,
                                                       playerIndex);
-                            g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_RED;
+                            PLAYER_HUD(playerIndex).textColor = HUD_TEXT_COLOR_GAMEPLAY_RED;
                         }
                         else if (drop->variant < LOOT_TYPE_ITEM_MIN)
                         {
                             actor_lootPile_setHudTextGemsOrFood(drop, item, playerIndex);
-                            g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_YELLOW;
+                            PLAYER_HUD(playerIndex).textColor = HUD_TEXT_COLOR_GAMEPLAY_YELLOW;
                         }
                         else if (drop->variant == LOOT_TYPE_ENT_WATER)
                         {
                             actor_lootPile_setHudText(TEXT_ID_ENT_WATER, playerIndex);
-                            g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_GREEN;
+                            PLAYER_HUD(playerIndex).textColor = HUD_TEXT_COLOR_GAMEPLAY_GREEN;
                         }
                         else if (drop->variant == LOOT_TYPE_RUNE)
                         {
                             actor_lootPile_setHudText(item.d.baseIndex + TEXT_ID_RUNE_NAME_BASE,
                                                       playerIndex);
-                            g_PlayerHuds[playerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_RED;
+                            PLAYER_HUD(playerIndex).textColor = HUD_TEXT_COLOR_GAMEPLAY_RED;
                         }
                         else
                         {
                             actor_lootPile_setHudTextItem(item, playerIndex);
                         }
                     }
-                    g_PlayerHuds[playerIndex].flags.p |= PLAYERHUD_FLAG_1;
+                    PLAYER_HUD(playerIndex).flags.p |= HUD_FLAG_TEXT_DIRTY;
                 }
-                g_PlayerHuds[playerIndex].flags.p |= PLAYERHUD_FLAG_0;
+                PLAYER_HUD(playerIndex).flags.p |= HUD_FLAG_LOOT_TEXT;
                 drop->as.lootPile.standingFlags[playerIndex] = 1;
             }
             else
@@ -309,11 +310,11 @@ void actor_lootPile_tick(Actor *drop)
             {
                 // backpack full: flash the message, stay lootable
                 sfx_play(SFX_PICKUP_DENIED);
-                g_PlayerHuds[drop->lastHitByPlayerIndex].text =
+                PLAYER_HUD(drop->lastHitByPlayerIndex).text =
                     text_getString(TEXT_ID_NO_MORE_ROOM_IN_YOUR_BACKPACK);
-                g_PlayerHuds[drop->lastHitByPlayerIndex].textColor = HUD_TEXT_COLOR_GAMEPLAY_WHITE;
-                g_PlayerHuds[drop->lastHitByPlayerIndex].flags.p |= PLAYERHUD_FLAG_1;
-                g_PlayerHuds[drop->lastHitByPlayerIndex].flags.p |= PLAYERHUD_FLAG_0;
+                PLAYER_HUD(drop->lastHitByPlayerIndex).textColor = HUD_TEXT_COLOR_GAMEPLAY_WHITE;
+                PLAYER_HUD(drop->lastHitByPlayerIndex).flags.p |= HUD_FLAG_TEXT_DIRTY;
+                PLAYER_HUD(drop->lastHitByPlayerIndex).flags.p |= HUD_FLAG_LOOT_TEXT;
                 drop->field_0x54 = 0x96;
                 drop->behaviorState = LOOT_DROP_FULL_MESSAGE;
                 drop->lastHitByPlayerIndex = KILL_CREDIT_NONE;

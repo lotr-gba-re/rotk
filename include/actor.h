@@ -2,11 +2,13 @@
 
 #include "actor/backpackIcon.h"
 #include "actor/chest.h"
+#include "actor/corruptionMeter.h"
 #include "actor/enemySpawner.h"
 #include "actor/gatePanel.h"
 #include "actor/gemRain.h"
 #include "actor/lootPile.h"
 #include "actor/missionWarp.h"
+#include "actor/nazgul.h"
 #include "actor/npc.h"
 #include "actor/player.h"
 #include "actor/projectile.h"
@@ -532,10 +534,9 @@ struct Actor
 
     u8 field_0x4e[2];
 
-    /**
-     * frames left in the current actionState (stun: SUNBURST_STUN_FRAMES / STAT_FOE_STUN_TIME);
-     * a ground drop's despawn countdown while LOOT_DROP_DESPAWNING
-     */
+    // Frames left in the current actionState. Combat stun uses SUNBURST_STUN_FRAMES or
+    // STAT_FOE_STUN_TIME. Ground drops use a despawn countdown while LOOT_DROP_DESPAWNING.
+    // Corruption meters use a Nazgul summon countdown.
     s32 actionStateTimer;
 
     /**
@@ -567,12 +568,9 @@ struct Actor
     u8 field_0x5e[2]; // combat actors (a countdown reseeded to 5 near the
                       // enemy death check, 0x08009dec / 0x0800a480)
 
-    /**
-     * per-kind variant byte (pairs with unitType like fx_spawnOnActor's fxType/variant);
-     * engine-read for palette slot selection. A ground drop's LootType, a
-     * loot container/pickup object's kind (0..0xc), an ACTOR_TYPE_NPC actor's
-     * enum NpcKind (indexes NpcSfxSets)
-     */
+    // Per-kind variant, also used for palette slot selection.
+    // Ground drops use LootType, containers and pickups use 0..0xc, and NPCs use NpcKind.
+    // Corruption meters use animation frames 0..9, or 10 before the first animation is selected.
     u8 variant;
 
     /**
@@ -598,12 +596,10 @@ struct Actor
                       // enemy-AI state transition and actor_checkDeath; bits 3/4
                       // read by enemy AI (0x0801b798)
 
-    /**
-     * playerIndex of the player that last damaged this actor (kill credit / loot attribution);
-     * doubles as the kill-credit code for XP: KILL_CREDIT_INDIRECT / KILL_CREDIT_NONE
-     * when the killer was not a player; a ground drop stores the slot of the player who
-     * picked it up, a chest the slot of its opener
-     */
+    // Player index for kill credit and loot attribution, or KILL_CREDIT_INDIRECT /
+    // KILL_CREDIT_NONE when the killer was not a player.
+    // Ground drops store their collector's index, chests their opener's index.
+    // Corruption meters store their owning player's index.
     u8 lastHitByPlayerIndex;
 
     u8 field_0x66[3]; // per-kind state-flags byte (bits 1/3 seen across enemy

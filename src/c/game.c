@@ -1,6 +1,7 @@
 #include "game.h"
 #include "fx.h"
 #include "gfx.h"
+#include "hud.h"
 #include "input.h"
 #include "mission.h"
 #include "multiplayer.h"
@@ -148,7 +149,7 @@ void game_tickFxAndHuds(void)
     fx_tickEmitters();
     for (playerIndex = 0; playerIndex < g_PlayerGlobals.activePlayerCount; playerIndex++)
     {
-        player_tickHud(playerIndex);
+        hud_tick(playerIndex);
     }
 }
 

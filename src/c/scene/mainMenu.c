@@ -3,6 +3,7 @@
 #include "game.h"
 #include "gba_io.h"
 #include "gfx.h"
+#include "hud.h"
 #include "input.h"
 #include "match_hacks.h"
 #include "memory.h"
@@ -98,7 +99,7 @@ void scene_mainMenu_enter(void)
         PLAYER(i).ownerActor = NULL;
     }
 
-    player_resetHuds();
+    hud_removeCorruptionMeters();
 }
 
 /**

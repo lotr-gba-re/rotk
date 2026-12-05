@@ -4,6 +4,7 @@
 #include "gba.h"
 #include "gba_io.h"
 #include "gfx.h"
+#include "hud.h"
 #include "mission.h"
 #include "multiplayer.h"
 #include "player.h"
@@ -110,7 +111,7 @@ void scene_gameplay_exit(void)
         {
             scene_unknown0804a48c();
         }
-        player_resetHuds();
+        hud_removeCorruptionMeters();
     }
     else
     {
@@ -119,7 +120,7 @@ void scene_gameplay_exit(void)
             g_MissionCheckpointVars[0] = 0;
             g_MissionCheckpointVars[1] = 0;
             g_MissionCheckpointVars[2] = 0;
-            player_resetHuds();
+            hud_removeCorruptionMeters();
         }
     }
     gfx_clearPaletteAnims();

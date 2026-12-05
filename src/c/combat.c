@@ -3,6 +3,7 @@
 #include "combat_helpers.h"
 #include "enemy.h"
 #include "game.h"
+#include "hud.h"
 #include "player_helpers.h"
 #include "rng.h"
 #include "scene.h"
@@ -100,9 +101,9 @@ u16 combat_handleEnemyAttackOnPlayerStatusArmorSfx(Actor *attacker, Actor *victi
             victim->as.combat.venomDuration -= cut;
         }
 
-        if (!(g_PlayerHuds[playerIndex].flags.p & PLAYERHUD_FLAG_POISON))
+        if (!(PLAYER_HUD(playerIndex).flags.p & HUD_FLAG_POISON))
         {
-            g_PlayerHuds[playerIndex].flags.p |= PLAYERHUD_FLAG_POISON | PLAYERHUD_FLAG_12;
+            PLAYER_HUD(playerIndex).flags.p |= HUD_FLAG_POISON | HUD_FLAG_STATUS_PALETTE_DIRTY;
         }
 
         player_subtractHp(playerIndex, 2, FALSE);
@@ -118,9 +119,9 @@ u16 combat_handleEnemyAttackOnPlayerStatusArmorSfx(Actor *attacker, Actor *victi
                                  (u16)PLAYER_STAT(playerIndex, STAT_FEAR_RESIST_PERCENT));
             victim->as.combat.fearDuration -= cut;
         }
-        if (!(g_PlayerHuds[playerIndex].flags.p & PLAYERHUD_FLAG_FEAR))
+        if (!(PLAYER_HUD(playerIndex).flags.p & HUD_FLAG_FEAR))
         {
-            g_PlayerHuds[playerIndex].flags.p |= PLAYERHUD_FLAG_FEAR | PLAYERHUD_FLAG_12;
+            PLAYER_HUD(playerIndex).flags.p |= HUD_FLAG_FEAR | HUD_FLAG_STATUS_PALETTE_DIRTY;
         }
         player_subtractSpirit(playerIndex, 3);
     }
@@ -286,9 +287,9 @@ s32 combat_handlePvpStatusArmorSfx(Actor *attacker, Actor *victim, s16 rawDamage
             victim->as.combat.venomDuration -= math_percentOf(
                 VENOM_DURATION_FRAMES, (u16)PLAYER_STAT(victimIndex, STAT_POISON_RESIST_PERCENT));
         }
-        if (!(g_PlayerHuds[victimIndex].flags.p & PLAYERHUD_FLAG_POISON))
+        if (!(PLAYER_HUD(victimIndex).flags.p & HUD_FLAG_POISON))
         {
-            g_PlayerHuds[victimIndex].flags.p |= PLAYERHUD_FLAG_POISON | PLAYERHUD_FLAG_12;
+            PLAYER_HUD(victimIndex).flags.p |= HUD_FLAG_POISON | HUD_FLAG_STATUS_PALETTE_DIRTY;
         }
         player_subtractHp(victimIndex, 2, FALSE);
     }

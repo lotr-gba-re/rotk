@@ -220,15 +220,17 @@ typedef enum ActorType
                                       // (unitType LOOT_UNIT_TYPE_CONTAINER)
     ACTOR_TYPE_GEM_RAIN = 16,         // gem-rain event object (as.gemRain): rains gem drops
                                       // over its x window, live-gem credits in currentHp
-    ACTOR_TYPE_NPC = 20,              // non-enemy character/prop family (actor_npc_*): allies,
-                                      // civilians, siege objects; Actor.variant picks the kind
-                                      // (enum NpcKind)
-    ACTOR_TYPE_ENEMY = 25,            // one enemy; Actor.variant is the kind: 0..2 roll one of
-                                      // three units, 3.. map to a unitType via a table
-                                      // @0x08283070 (kind 0xd = the flag bearer)
+    ACTOR_TYPE_COMPASS_TARGET = 0x12,
+    ACTOR_TYPE_NPC = 20,   // non-enemy character/prop family (actor_npc_*): allies,
+                           // civilians, siege objects; Actor.variant picks the kind
+                           // (enum NpcKind)
+    ACTOR_TYPE_ENEMY = 25, // one enemy; Actor.variant is the kind: 0..2 roll one of
+                           // three units, 3.. map to a unitType via a table
+                           // @0x08283070 (kind 0xd = the flag bearer)
     ACTOR_TYPE_UNKNOWN_3E = 0x3e,
     ACTOR_TYPE_UNKNOWN_4F = 0x4f,
     ACTOR_TYPE_UNKNOWN_50 = 0x50,
+    ACTOR_TYPE_CORRUPTION_METER = 0x56,
 
     // Preserve the full unsigned 16-bit range.
     ACTOR_TYPE_STORAGE_MAX = 0xffff,

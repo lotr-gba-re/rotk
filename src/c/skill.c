@@ -1,5 +1,6 @@
 #include "skill.h"
 #include "game.h"
+#include "hud.h"
 #include "input.h"
 #include "player.h"
 #include "player_helpers.h"
@@ -327,8 +328,8 @@ void skill_active_handleCycleCastModeInput(u8 playerIndex, bool fromHudInit)
     // is pressed because this reads past the cycle flags.
 #endif
               PLAYER(playerIndex).activeSkillCycleEnabled[selected] == 0) &&
-             ((g_PlayerHuds[playerIndex].skillPanelState != PLAYERHUD_SKILL_PANEL_REVEALING &&
-               g_PlayerHuds[playerIndex].skillPanelState != PLAYERHUD_SKILL_PANEL_RETRACTING) ||
+             ((PLAYER_HUD(playerIndex).skillPanelState != HUD_SKILL_PANEL_REVEALING &&
+               PLAYER_HUD(playerIndex).skillPanelState != HUD_SKILL_PANEL_RETRACTING) ||
               fromHudInit == TRUE))
     {
         u32 lastSkill = ACTIVE_SKILL_HERBAL_HEALING;
@@ -346,15 +347,15 @@ void skill_active_handleCycleCastModeInput(u8 playerIndex, bool fromHudInit)
         PLAYER(playerIndex).selectedActiveSkill.cycleSkillIndex = selected;
         if (selected != ACTIVE_SKILL_NONE)
         {
-            u8 hudState = g_PlayerHuds[playerIndex].skillPanelState;
+            u8 hudState = PLAYER_HUD(playerIndex).skillPanelState;
 
-            if (hudState == PLAYERHUD_SKILL_PANEL_IDLE)
+            if (hudState == HUD_SKILL_PANEL_IDLE)
             {
                 skill_revealSkillPanel(playerIndex);
             }
-            else if (hudState == PLAYERHUD_SKILL_PANEL_SHOWING)
+            else if (hudState == HUD_SKILL_PANEL_SHOWING)
             {
-                g_PlayerHuds[playerIndex].flags.p |= PLAYERHUD_FLAG_SKILL_PANEL_DIRTY;
+                PLAYER_HUD(playerIndex).flags.p |= HUD_FLAG_SKILL_PANEL_DIRTY;
             }
         }
     }
@@ -418,15 +419,15 @@ void skill_active_handleQuickCastModeInput(u8 playerIndex)
 
     // It's probably impossible for slot to be ACTIVE_SKILL_NONE here, but the ROM checks it
     if (slot != ACTIVE_SKILL_NONE &&
-        g_PlayerHuds[playerIndex].skillPanelState == PLAYERHUD_SKILL_PANEL_IDLE)
+        PLAYER_HUD(playerIndex).skillPanelState == HUD_SKILL_PANEL_IDLE)
     {
         skill_revealSkillPanel(playerIndex);
         return;
     }
     if (slot != QUICK_CAST_SLOT_NONE && slot != ACTIVE_SKILL_NONE &&
-        g_PlayerHuds[playerIndex].skillPanelState == PLAYERHUD_SKILL_PANEL_SHOWING)
+        PLAYER_HUD(playerIndex).skillPanelState == HUD_SKILL_PANEL_SHOWING)
     {
-        g_PlayerHuds[playerIndex].flags.p |= PLAYERHUD_FLAG_SKILL_PANEL_DIRTY;
+        PLAYER_HUD(playerIndex).flags.p |= HUD_FLAG_SKILL_PANEL_DIRTY;
     }
 }
 

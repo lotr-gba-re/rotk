@@ -129,12 +129,67 @@ void gfx_setBgOffset(u32 layer, u32 offset);
         u8 tiles[name##_TILES_SIZE];                                                               \
     } name = {.flags = flags_, .tilesSize = name##_TILES_SIZE, .tiles = {name##_TILES}}
 
-void gfx_loadBgAsset(u32 layer, const void *asset, u16 arg3, u16 arg4, u32 arg5, u32 arg6);
+typedef struct BgTilemap
+{
+    u16 width;
+    u16 height;
+    // Text backgrounds use halfword entries, affine backgrounds use byte entries.
+    union {
+        u16 text[0];
+        u8 affine[0];
+    } entries;
+} BgTilemap;
+
+typedef struct BgState
+{
+    // BGxCNT register value.
+    u32 control;
+    // Source map for buffered tilemap uploads.
+    const BgTilemap *sourceMap;
+    // RAM staging buffer for a 32x32 screen block.
+    u16 *tilemapBuffer;
+    // Screen block base in VRAM.
+    u16 *tilemap;
+    // Character block base in VRAM.
+    u8 *tiles;
+    u8 field_0x14[0x5c];
+} BgState;
+
+typedef struct BgGlobals
+{
+    // Bit (layer + 1) requests a buffered tilemap upload.
+    u32 pendingTilemapUploads;
+    BgState layers[4];
+} BgGlobals;
+
+/**
+ * Upload a BG asset and draw its embedded tilemap at tile coordinates (col, row).
+ *
+ * @return The tilemap within the asset, or NULL when no map was loaded.
+ */
+const BgTilemap *gfx_loadBgAsset(u32 layer, const void *asset, u16 tileOffset, u16 paletteOffset,
+                                 u32 col, u32 row);
+/**
+ * Draw a tilemap directly to the layer's VRAM at tile coordinates (col, row).
+ *
+ * @param paletteOffset Palette-bank bias for text backgrounds.
+ */
+void gfx_drawBgTilemap(u32 layer, const BgTilemap *map, u16 tileOffset, u16 paletteOffset, u32 col,
+                       u32 row);
+/**
+ * Fill a rectangle in a 32-column text tilemap with consecutive entries.
+ *
+ * @param firstEntry First complete tilemap entry, including palette and flip bits.
+ */
+void gfx_fillTilemapRectSequential(u16 *tilemap, s32 col, s32 row, s32 width, s32 height,
+                                   u16 firstEntry);
 /**
  * Upload a palette asset: a 256-color asset fills palette RAM, a 16-color one lands at
  * (asset's own palette number + paletteNumber) * 16 colors.
+ *
+ * @return Palette payload size in bytes, excluding the asset header, or 0 if it has no palette.
  */
-void gfx_loadPalette(const void *paletteAsset, u32 paletteNumber);
+u32 gfx_loadPalette(const void *paletteAsset, u16 paletteNumber);
 /**
  * Copy colorCount raw colors into a palette shadow buffer at firstColor and upload them
  * to palette RAM (the BG or OBJ half).

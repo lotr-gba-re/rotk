@@ -196,6 +196,7 @@ Prefer the macros if they are defined for the variable or table.
 Macros of note include:
 
 - **`PLAYER` and `PLAYER_STAT`**: access a player by index, or index into their `.stats`.
+- **`PLAYER_HUD`**: access a player's HUD by index.
 - **`ACTIVE_PLAYER`**: the active player (via `g_PlayerGlobals.activePlayerIndex`)
 - **Item access**: each takes an `Item`.
     - **`ITEM_TYPE_INFO`**: Get the corresponding `ItemTypeInfo` for its type
@@ -261,6 +262,14 @@ Keep table entries to one line where possible.
 | active skill (move / spell)                       | active skill    | Castable active skills from the right side of the skill tree.                                                |                                             |
 | skill level added without being purchased        | temporary level | A skill level added to the gameplay-used count without increasing the purchased count.                      |                                             |
 | melee weapon damage type                          | slash / impale  | melee attacks are either slash damage (most weapons) or impale damage (e.g. daggers)                         |                                             |
+
+### HUD
+
+| concept | canonical name | meaning | notes |
+| --- | --- | --- | --- |
+| actor-backed corruption display | corruption meter | Per-player corruption display actor that also schedules corruption-triggered Nazgul summons. | `actor_corruptionMeter_*` |
+| mission navigation marker | compass target | Mission-marker actor that determines the HUD compass direction. | `g_HudCompassTarget` |
+| actor tracked by the health display | boss health bar target | Script-selected actor whose HP replaces the compass. The selection accepts any actor with positive HP. | `g_BossHealthBarTarget` |
 
 ### Missions, Regions, and Maps
 
