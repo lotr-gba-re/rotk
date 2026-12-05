@@ -50,12 +50,12 @@ es = "Voluntad de hierro (Nivel @1) - Regeneras tu salud con heridas graves. (Ba
 fr = "L'âme du Guerrier (Niv. @1) : la rage vous fait vous surpasser si vous êtes sévèrement blessé (+ 3 de dég./niv. à 25 % de santé ou moins)."
 
 [TEXT_ID_SKILL_WRAITHSLAYER]
-# Damage totals alternate between +4 and +3 increments.
-en = "Wraithslayer (Level @1) - Even Sauron's mightiest minions fear your blade. (+4/7/11/14/18 damage to Nazgul)"
-fr = "Pourfendeur (Niv. @1) : les plus puissants serviteurs de Sauron craignent votre lame (+4/7/11/14/18 de dég. aux Nazgûl)."
-de = "Nazgulfäller (Level @1) - Selbst Saurons mächtigste Diener fürchten deine Klinge. +4/7/11/14/18 Schaden gegen Nazgul."
-it = "Uccisore di spettri (livello @1) - Anche i più potenti servi di Sauron ti temono (+4/7/11/14/18 danno ai Nazgûl)."
-es = "Mataespectros (Nivel @1) - Incluso los siervos más poderosos de Sauron temen tu espada. (+4/7/11/14/18 daño a Nazgûl)"
+# Damage totals alternate between +4 and +3 increments. Fear resistance grows by 6% per level.
+en = "Wraithslayer (Level @1) - Even Sauron's mightiest minions fear your blade. (+4/7/11/14/18 damage to Nazgul and +6% fear resistance/level)"
+fr = "Pourfendeur (Niv. @1) : les serviteurs de Sauron craignent votre lame (+4/7/11/14/18 de dég. aux Nazgûl et +6% rés. à la peur/niv.)."
+de = "Nazgulfäller (Level @1) - Saurons Diener fürchten deine Klinge. +4/7/11/14/18 Schaden gegen Nazgul und +6% Furchtresistenz/Level."
+it = "Uccisore di spettri (livello @1) - I servi di Sauron ti temono (+4/7/11/14/18 danno ai Nazgûl e +6% resist. paura per livello)."
+es = "Mataespectros (Nivel @1) - Los siervos de Sauron temen tu espada. (+4/7/11/14/18 daño a Nazgûl y +6% resistencia al miedo/nivel)"
 
 [TEXT_ID_SKILL_WISDOM_OF_THE_AGES]
 # French understates spell damage as +1/level instead of +2/level.
