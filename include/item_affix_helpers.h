@@ -19,9 +19,14 @@ static inline void item_affix_setNameColor(u8 playerIndex, u8 gameplayColor, u8 
     }
 }
 
-static inline void item_affix_truncateNameWithEllipsis(char *dst, char *nameStart, u16 maxWidth)
+static inline void item_affix_truncateDisplayName(char *dst, char *nameStart, u16 maxWidth)
 {
-#ifdef BUGFIX
+    FontDesc *previousFont = g_FontRenderCtx.fontDesc;
+
+    // HACK: Assume the drawing font is 8px A, as used by item panels and the loot HUD.
+    //       Many callers set the correct font _after_ the truncation check, which
+    //       makes the truncation check operate with the wrong font.
+    g_FontRenderCtx.fontDesc = &g_FontDescriptors[FONT_STYLE_8PX_A];
     if (font_getStringWidth(nameStart) > maxWidth)
     {
         char *end = dst;
@@ -67,7 +72,15 @@ static inline void item_affix_truncateNameWithEllipsis(char *dst, char *nameStar
             }
         }
     }
+    g_FontRenderCtx.fontDesc = previousFont;
+}
+
+static inline void item_affix_truncateNameWithEllipsis(char *dst, char *nameStart, u16 maxWidth)
+{
+#ifdef BUGFIX
+    item_affix_truncateDisplayName(dst, nameStart, maxWidth);
 #else
+    // BUG: The active font can differ from the item name's drawing font.
     if (font_getStringWidth(nameStart) > maxWidth)
     {
         do

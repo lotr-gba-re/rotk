@@ -1,4 +1,3 @@
-#include "font.h"
 #include "game.h"
 #include "hud.h"
 #include "item.h"
@@ -10,65 +9,15 @@
 #include "text_ids.h"
 #include "variables.h"
 
-// Replace trailing words with " ..." within the original byte capacity and pixel width.
-static void truncateNameWithEllipsis(char *dst, char *nameStart, u16 maxWidth)
-{
-    if (font_getStringWidth(nameStart) > maxWidth)
-    {
-        char *end = dst;
-        u32 markerBytes = sizeof(ITEM_NAME_ELLIPSIS) - 1;
-        u32 markerWidth = font_getStringWidth(ITEM_NAME_ELLIPSIS);
-
-        while (dst > nameStart && ((u32)(end - dst) < markerBytes ||
-                                   font_getStringWidth(nameStart) + markerWidth > maxWidth))
-        {
-            do
-            {
-                dst--;
-            } while (dst > nameStart && *dst != ' ');
-            *dst = '\0';
-        }
-        if (dst > nameStart)
-        {
-            const char *marker = ITEM_NAME_ELLIPSIS;
-
-            while (*marker != '\0')
-            {
-                *dst++ = *marker++;
-            }
-            *dst = '\0';
-        }
-        else
-        {
-            u32 dots = end - nameStart;
-            u32 i;
-
-            if (dots > markerBytes - 1)
-            {
-                dots = markerBytes - 1;
-            }
-            for (i = 0; i < dots; i++)
-            {
-                nameStart[i] = '.';
-            }
-            nameStart[dots] = '\0';
-            while (dots > 0 && font_getStringWidth(nameStart) > maxWidth)
-            {
-                nameStart[--dots] = '\0';
-            }
-        }
-    }
-}
-
 /**
  * Build an item's localized display name and set the active player's HUD text color.
  * Ordinary items include affixes, a two-handed marker, and an arrow count as applicable.
  * Unique items use only their base name, without a two-handed marker or width truncation.
- * The text language package and current font must be initialized.
+ * The text language package and font descriptors must be initialized.
  *
  * @param dst Zero-filled buffer large enough for the full untruncated name and terminator.
  * @param item Valid, nonempty item handle, not a gem-stack payload.
- * @param maxWidth Pixel truncation threshold in the current font.
+ * @param maxWidth Pixel truncation threshold in the item name font.
  *
  * @return The original dst pointer.
  *
@@ -241,8 +190,7 @@ char *textFormatting_formatName(char *dst, Item item, u16 maxWidth)
         }
     }
 
-    // CHANGE: Use bounded truncation with room for the ellipsis.
-    truncateNameWithEllipsis(dst, nameStart, maxWidth);
+    item_affix_truncateDisplayName(dst, nameStart, maxWidth);
 
     if (ITEM_BASE_METADATA(item).flags.p & ITEM_FLAG_ANCIENT)
     {
