@@ -176,6 +176,9 @@ typedef struct BgGlobals
  */
 const BgTilemap *gfx_loadBgAsset(u32 layer, const void *asset, u16 tileOffset, u16 paletteOffset,
                                  u32 col, u32 row);
+/** Like gfx_loadBgAsset, but leave the palette unchanged. */
+const BgTilemap *gfx_loadBgAssetWithoutPalette(u32 layer, const void *asset, u16 tileOffset,
+                                               u16 paletteOffset, u32 col, u32 row);
 /**
  * Draw a tilemap directly to the layer's VRAM at tile coordinates (col, row).
  *

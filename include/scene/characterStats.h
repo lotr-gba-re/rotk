@@ -16,8 +16,16 @@ enum CharacterStatsRow
     CHARACTER_STATS_ROW_BLOCK = 9,
 };
 
+enum CharacterStatsArg
+{
+    CHARACTER_STATS_ARG_SELECTED_ATTRIBUTE = 1,
+    CHARACTER_STATS_ARG_CAN_SPEND_POINTS = 2,
+    CHARACTER_STATS_ARG_INPUT_REPEAT_TIMER = 4,
+};
+
 // Scene 0x0e: character stats screen.
 void scene_characterStats_enter(void);
 void scene_characterStats_tick(void);
 void scene_characterStats_exit(void);
+void scene_characterStats_draw(u8 playerIndex);
 void scene_characterStats_drawValue(s32 row);

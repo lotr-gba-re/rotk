@@ -14,6 +14,7 @@ enum MultiplayerMsgId
     // save-slot receive ack: the sender re-chunks until the peer has all 0x70 bytes,
     // then sets MP_MSG_FLAG_PEER_READY
     MP_MSG_SAVE_SLOT_ACK = 0x16,
+    MP_MSG_CHARACTER_STATS_DRAW = 0x1d,
     MP_MSG_SHOP_PURCHASE = 0x23, // scene_shop_purchaseService args
     MP_MSG_SHOP_SELL = 0x24,     // scene_shop_sellItem args
     MP_MSG_TO_MAIN_MENU = 0x28,  // both peers back out to the main menu
