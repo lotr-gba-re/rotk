@@ -45,7 +45,7 @@ void scene_gameplay_exit(void)
             gfx_disableBg(1);
             break;
         case 7:
-            gfx_setBlendControl(4, 0x10);
+            gfx_setBlendControl(GFX_BLEND_TARGET_BG2, GFX_BLEND_TARGET_OBJ);
             gfx_setBlendAlpha(8, 8);
             break;
         }
@@ -53,11 +53,11 @@ void scene_gameplay_exit(void)
             (GAME_FLAG_REQUEST_OVERLAY | GAME_FLAG_COOP_ACTIVE))
         {
             multiplayer_clearSessionFlag(0);
-            gfx_fadeOutToBlackCoop(0x3f);
+            gfx_fadeOutToBlackCoop(GFX_BLEND_ALL_TARGETS);
         }
         else
         {
-            gfx_fadeOutToBlack(0x3f);
+            gfx_fadeOutToBlack(GFX_BLEND_ALL_TARGETS);
         }
     }
     if (g_GameFlags.p & GAME_FLAG_REQUEST_OVERLAY)

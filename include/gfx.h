@@ -33,6 +33,12 @@ enum ObjPalette
 /** MOSAIC stretch steps: the register packs four 4-bit sizes, so a ramp tops out at 15. */
 #define GFX_MOSAIC_MAX 15
 
+#define GFX_BLEND_TARGET_BG0 (1 << 0)
+#define GFX_BLEND_TARGET_BG1 (1 << 1)
+#define GFX_BLEND_TARGET_BG2 (1 << 2)
+#define GFX_BLEND_TARGET_BG3 (1 << 3)
+#define GFX_BLEND_TARGET_OBJ (1 << 4)
+
 /**
  * BLDCNT first-target bits 0-5 (BG0-3, OBJ, backdrop) all set: the fade/mosaic
  * affects every layer.

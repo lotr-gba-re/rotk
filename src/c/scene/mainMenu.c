@@ -90,8 +90,8 @@ void scene_mainMenu_enter(void)
     multiplayer_endSession();
     multiplayer_resetLink();
     multiplayer_setAbortScene(5);
-    gfx_fadeSetDarken(0x3f, 0);
-    gfx_fadeInFromBlack(0x3f);
+    gfx_fadeSetDarken(GFX_BLEND_ALL_TARGETS, 0);
+    gfx_fadeInFromBlack(GFX_BLEND_ALL_TARGETS);
     gfx_registerPaletteCycles(MainMenuPaletteCycles);
 
     for (i = 0; i < 2; i++)
@@ -357,7 +357,7 @@ void scene_mainMenu_moveCursor(void)
  */
 void scene_mainMenu_exit(void)
 {
-    gfx_fadeOutToBlackWhileRunning(0x3f);
+    gfx_fadeOutToBlackWhileRunning(GFX_BLEND_ALL_TARGETS);
     sprite_flushList(&g_ActorListMain);
     gfx_commitBgs();
     gfx_clearPaletteAnims();

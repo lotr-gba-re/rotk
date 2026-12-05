@@ -407,7 +407,7 @@ void modSave_migrateSceneEnter(void)
     sprite_endFrame();
 
     // previous scene is always the boot stub (id 0): use the variant fade-in
-    gfx_fadeInFromWhite(0x3f);
+    gfx_fadeInFromWhite(GFX_BLEND_ALL_TARGETS);
 }
 
 /**
@@ -548,7 +548,7 @@ void modSave_migrateSceneTick(void)
  */
 void modSave_migrateSceneExit(void)
 {
-    gfx_fadeOutToWhite(0x3f);
+    gfx_fadeOutToWhite(GFX_BLEND_ALL_TARGETS);
     sprite_flushList(&g_ActorListMain);
     gfx_commitBgs();
     gfx_clearPaletteAnims();

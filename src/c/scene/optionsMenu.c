@@ -87,11 +87,11 @@ void scene_optionsMenu_enter(void)
     }
 
     sprite_endFrame();
-    gfx_fadeInFromBlack(0xd);
-    gfx_setBlendControl(2, 1);
+    gfx_fadeInFromBlack(GFX_BLEND_TARGET_BG0 | GFX_BLEND_TARGET_BG2 | GFX_BLEND_TARGET_BG3);
+    gfx_setBlendControl(GFX_BLEND_TARGET_BG1, GFX_BLEND_TARGET_BG0);
     gfx_setBlendAlpha(0, 0x10);
     gfx_unknown08012444(1);
-    gfx_alphaBlendIn(2, 1, 6, 4);
+    gfx_alphaBlendIn(GFX_BLEND_TARGET_BG1, GFX_BLEND_TARGET_BG0, 6, 4);
 }
 
 /**
@@ -371,7 +371,7 @@ void scene_optionsMenu_moveCursor(void)
  */
 void scene_optionsMenu_exit(void)
 {
-    gfx_alphaBlendOut(2, 1, 6, 4);
+    gfx_alphaBlendOut(GFX_BLEND_TARGET_BG1, GFX_BLEND_TARGET_BG0, 6, 4);
     gfx_disableBg(1);
     gfx_mosaicOutToBlack(GFX_BLEND_ALL_TARGETS);
     gfx_commitBgs();

@@ -161,7 +161,7 @@ void scene_shop_enter(void)
     {
         gfx_fadeInFromBlack(GFX_BLEND_ALL_TARGETS);
     }
-    gfx_setBlendControl(8, 1);
+    gfx_setBlendControl(GFX_BLEND_TARGET_BG3, GFX_BLEND_TARGET_BG0);
     gfx_setBlendAlpha(8, 8);
     g_GameFlags.p = (g_GameFlags.p | GAME_FLAG_18) & ~(GAME_FLAG_REQUEST_OVERLAY | GAME_FLAG_20);
 }
