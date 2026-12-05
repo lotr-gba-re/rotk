@@ -246,7 +246,7 @@ In this version, the game skips the intro logos and directly launches to the mai
 
 - The weapon swap damage glitch where equipping shields and two-handed weapons repeatedly could keep increasing your damage was fixed.
 - Leveling the first active skill for each hero no longer erroneously also grants one level of the "Fearless" skill (+1 melee/ranged armor, +6% fear resistance / level).
-- It is no longer possible to level past the intended level cap of level 51 (even with the "Ethereal" EXP glitch).
+- It is no longer possible to level past the intended level cap of level 52 (even with the "Ethereal" EXP glitch).
 - Corruption effects now update correctly when a large gain or reduction crosses multiple thresholds at once.
 - "Cheap" and "Valuable" modifiers now apply consistently to item sale prices and cancel each other out properly when both are present.
 - Fixed the bugged armor and shield prefix drop range for the Corsair Flagship region.
@@ -267,7 +267,6 @@ In this version, the game skips the intro logos and directly launches to the mai
 
 ### Possible Future Features
 
-- Revisit the level 51 level cap (after the bugfix) and maybe allow level 52 (after confirming that you can then get max skills and max stats)
 - More bugfixes
     - Look further into how negative armor behaves and fix any underflow issues.
     - Fix skills triggering at 1% lower or higher rate than intended

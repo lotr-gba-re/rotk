@@ -12,8 +12,8 @@
 .include "build/memmap.inc"              ; MEM_HOOK / MEM_MODCODE / ... (hacks/layout.cfg)
 .include "hacks/hook_macros.asm"         ; hookTrampoline / hookEnter / hookLeave / hookReturn
 
-; ---------------------------- Hook Handlers / MEM_HOOK code -----------------------------
-; Asm bodies, mostly used for hookTrampoline. These are all put into MEM_HOOK.
+; --------------------------- Hook Handlers and Data / MEM_HOOK ---------------------------
+; Includes that patch game addresses here must restore the MEM_HOOK position.
 .org MEM_HOOK
 .thumb
 .if HACK_bugfix_unique_weapon
@@ -31,6 +31,9 @@
 .endif
 .if HACK_mod_options
     .include "hacks/patches/mod_options/mod_options.asm"
+.endif
+.if HACK_bugfix_level_cap
+    .include "hacks/patches/bugfix/level_cap/level_cap.asm"
 .endif
 .if . > MEM_HOOK_END+1
     .error "hook region overflow - raise the HOOK budget in hacks/layout.cfg"
@@ -103,9 +106,6 @@
 .endif
 .if HACK_bugfix_hero_stats
     .include "hacks/patches/bugfix/hero_stats/hero_stats.asm"
-.endif
-.if HACK_bugfix_level_cap
-    .include "hacks/patches/bugfix/level_cap/level_cap.asm"
 .endif
 .if HACK_bugfix_corruption
     .include "hacks/patches/bugfix/corruption/corruption.asm"

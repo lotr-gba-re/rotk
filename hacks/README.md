@@ -57,7 +57,8 @@ The R3 variants need a different handler body, see `hook_macros.asm`.
 The wiring is the same for every kind: create `patches/<name>/`, list `<name>` in `patches.cfg`, and add the patch's `.if HACK_<name>` block to `hack.asm`:
 
 - a trampoline hook adds its handler asm to the "hook handlers" include list and a `hookTrampoline` line to the "trampolines" list.
-- `hookReplace`/`hookStub`/`hookTrap` calls and in-place `.org` edits go in one `.include` in the "patch includes" list (placed after the trampolines, so their `.org` never disturbs the HOOK-region layout).
+- `hookReplace`/`hookStub`/`hookTrap` calls and in-place `.org` edits normally go in the "patch includes" list, after the trampolines.
+  An include that also allocates data in `MEM_HOOK` can stay in the hook handler list if it restores the assembler position to the end of its allocation.
 - a data-table patch instead adds a `#if HACK_<name>` include to `hacks/tables.c`.
 
 An enabled patch's `.c` files (except `tables.c`) compile and link into the modcode automatically.

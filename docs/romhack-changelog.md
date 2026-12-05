@@ -113,7 +113,7 @@ English should be pretty accurate now, the other languages are provided on a bes
 
 - The weapon swap damage glitch where equipping shields and two-handed weapons repeatedly could keep increasing your damage was fixed.
 - Leveling the first active skill for each hero no longer erroneously also grants one level of the "Fearless" skill (+1 melee/ranged armor, +6% fear resistance / level).
-- It is no longer possible to level past the intended level cap of level 51 (even with the "Ethereal" EXP glitch).
+- It is no longer possible to level past the intended level cap of level 52 (even with the "Ethereal" EXP glitch).
 - Corruption effects now update correctly when a large gain or reduction crosses multiple thresholds at once.
 - "Cheap" and "Valuable" modifiers now apply consistently to item sale prices and cancel each other out properly when both are present.
 - Fixed the bugged armor and shield prefix drop range for the Corsair Flagship region.

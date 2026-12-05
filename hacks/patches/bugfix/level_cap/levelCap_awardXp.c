@@ -8,11 +8,13 @@
 #include "sfx.h"
 #include "variables.h"
 
+#include "level_cap.h"
+
 /**
  * Award initialXp split evenly among the active players: applies the difficulty and
  * STAT_EXTRA_EXP_PERCENT bonuses, doubles a share flagged by PLAYER_COMBAT_FLAG_XP_DOUBLE
  * (consuming the flag), advances the kill counter with its per-500-kill reward and 2000-kill Moria
- * unlock, and processes level-ups (displayed cap 51).
+ * unlock, and processes level-ups up to displayed level 52.
  *
  * REPLACES (whole function): player_awardXp @0x08010538.
  */
@@ -64,7 +66,9 @@ void levelCap_awardXp(s16 initialXp)
             }
         }
 
-        if (PLAYER(playerIndex).level < PLAYER_MAX_LEVEL)
+        // CHANGE START: Allow displayed level 51 to gain XP toward level 52.
+        if (PLAYER(playerIndex).level < LEVEL_CAP_MAX_LEVEL_INDEX)
+        // CHANGE END
         {
             s16 bonus;
             u32 extra;
@@ -91,8 +95,8 @@ void levelCap_awardXp(s16 initialXp)
             extra = math_percentOf(xp, PLAYER_STAT(playerIndex, STAT_EXTRA_EXP_PERCENT));
             xp += PLAYER(playerIndex).experience + (s16)extra;
             // CHANGE START: Recheck the level cap before reading the next XP threshold.
-            while (PLAYER(playerIndex).level < PLAYER_MAX_LEVEL &&
-                   (u32)xp >= XpThresholds[PLAYER(playerIndex).level])
+            while (player->level < LEVEL_CAP_MAX_LEVEL_INDEX &&
+                   (u32)xp >= XpThresholds[player->level])
             // CHANGE END
             {
                 xp -= XpThresholds[PLAYER(playerIndex).level];
@@ -116,7 +120,9 @@ void levelCap_awardXp(s16 initialXp)
                 }
                 sfx_play(SFX_LEVEL_UP);
             }
-            PLAYER(playerIndex).experience = xp;
+            // CHANGE START: Discard leftover XP on reaching the cap.
+            player->experience = player->level < LEVEL_CAP_MAX_LEVEL_INDEX ? xp : 0;
+            // CHANGE END
             PLAYER_HUD(playerIndex).flags.p |= HUD_FLAG_XP_DIRTY;
         }
     }
