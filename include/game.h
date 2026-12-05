@@ -29,6 +29,7 @@ enum GameFlag
     // by scene_mainMenu_enter; the save (de)serializer keeps the slot's story progress
     // in g_SaveParkedProgress instead of loading it, and a save does not stamp a fresh game
     GAME_FLAG_BONUS_MAP_ACTIVE = 1 << 7,
+    GAME_FLAG_9 = 1 << 9,
     // set around the scene_gameplay_exit call in the co-op pending-change path;
     // scene_gameplay_exit skips its fade-out while set
     GAME_FLAG_SKIP_TRANSITION_FADE = 1 << 10,

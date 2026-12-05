@@ -106,3 +106,8 @@ void system_endFrame(void);
 void system_clearRam(void);
 void system_initEngine(void);
 void system_initInterrupts(void);
+
+/** Start a software countdown stepped by system_tickTimer. */
+void system_startCountdown(u32 timerIndex, s32 ticks);
+/** Step a software timer and return whether it is inactive or its countdown has expired. */
+bool system_tickTimer(u32 timerIndex);

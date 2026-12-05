@@ -72,6 +72,7 @@ void gfx_fillBgRect(s32 layer, s32 col, s32 row, s32 width, s32 height, s32 para
 void gfx_initDisplay(u16 mode);
 void gfx_enableDisplayFlags(u16 mask);
 void gfx_setupBg(u32 layer, u32 bgcnt);
+void gfx_enableBg(u32 layer);
 void gfx_disableBg(u32 layer);
 void gfx_setBgOffset(u32 layer, u32 offset);
 /*
@@ -307,9 +308,6 @@ void gfx_setBgScrollSpeed(u32 layer, Vector2Fp16 speed);
 
 /** Horizontal-only gfx_setBgScrollSpeed. */
 void gfx_setBgScrollSpeedX(u32 layer, fp16_16 speedX);
-
-/** Unnamed BG/tilemap helpers (roles not yet reversed). */
-void gfx_unknown08012444(s32 a);
 
 /** Per-player camera scroll update, clamped to the level bounds. */
 void gfx_updatePlayerCameraScroll(u8 playerIndex);
